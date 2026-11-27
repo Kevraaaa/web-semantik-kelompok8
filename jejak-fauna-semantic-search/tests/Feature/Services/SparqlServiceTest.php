@@ -2,33 +2,47 @@
 
 namespace Tests\Feature\Services;
 
-use App\Services\SparqlService;
 use Tests\TestCase;
 
 class SparqlServiceTest extends TestCase
 {
-    public function test_comma_separated_objects_and_multiline_types_are_parsed(): void
+    public function test_rdf_lib_reads_multiple_relations_and_multiline_types(): void
     {
-        $service = new class extends SparqlService
-        {
-            public function parseFixture(string $path): array
-            {
-                $this->ttlPath = $path;
+        config(['services.rdf.dataset_path' => base_path('tests/Fixtures/fauna-multiple-objects.ttl')]);
 
-                return $this->parseTtl();
-            }
-        };
+        $response = $this->getJson('/api/fauna?famili[]=Muridae&per_page=10');
 
-        $fauna = $service->parseFixture(base_path('tests/Fixtures/fauna-multiple-objects.ttl'))[0];
-
-        $this->assertSame('Mamalia', $fauna['kelompok']);
+        $response
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.kelompok', 'Mamalia')
+            ->assertJsonPath('data.0.famili_key', 'Muridae')
+            ->assertJsonPath('data.0.latitude', 0.8)
+            ->assertJsonPath('data.0.longitude', 114);
         $this->assertSame(
-            ['HutanHujanTropis', 'SungaiDanRawaAirTawarKalimantan'],
-            $fauna['habitat_keys'],
+            ['Hutan Hujan Tropis', 'Sungai Dan Rawa Air Tawar Kalimantan'],
+            $response->json('data.0.habitat'),
         );
-        $this->assertSame(['BuahbuahanDaunDanSerangga', 'SeranggaKecil'], $fauna['makanan_keys']);
-        $this->assertSame(['AncamanSatu', 'AncamanDua'], $fauna['ancaman_keys']);
-        $this->assertSame('Muridae', $fauna['famili_key']);
-        $this->assertSame('Muridae', $fauna['famili']);
+        $this->assertSame(
+            ['Buahbuahan Daun Dan Serangga', 'Serangga Kecil'],
+            $response->json('data.0.makanan'),
+        );
+        $this->assertSame(
+            ['Ancaman Dua', 'Ancaman Satu'],
+            $response->json('data.0.ancaman'),
+        );
+    }
+
+    public function test_fauna_without_valid_wgs84_coordinates_returns_null_coordinates(): void
+    {
+        config(['services.rdf.dataset_path' => base_path('tests/Fixtures/fauna-multiple-objects.ttl')]);
+
+        $response = $this->getJson('/api/fauna?query=Fauna%20Tanpa%20Koordinat');
+
+        $response
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.latitude', null)
+            ->assertJsonPath('data.0.longitude', null);
     }
 }

@@ -7,7 +7,7 @@ if (page === 'home' || page === 'explore' || page === 'detail') {
     import('./search.js');
 }
 
-if (page === 'map' || page === 'report' || page === 'home' || page === 'detail' || page === 'admin') {
+if (page === 'map' || page === 'home' || page === 'detail' || page === 'admin') {
     import('./map.js');
 }
 
@@ -23,12 +23,8 @@ if (page === 'explore' || page === 'compare' || page === 'detail' || page === 'h
     import('./compare.js');
 }
 
-if (page === 'login' || page === 'register' || page === 'profile' || page === 'admin') {
+if (page === 'profile') {
     import('./account.js');
-}
-
-if (page === 'report') {
-    import('./report.js');
 }
 
 if (page === 'admin') {
@@ -52,36 +48,6 @@ document.querySelector('[data-account-toggle]')?.addEventListener('click', (even
     menu?.classList.toggle('hidden', expanded);
 });
 
-let dummyLoggedIn = localStorage.getItem('jf_logged_in') === 'true';
-
-const syncAccount = () => {
-    document.querySelectorAll('[data-auth-guest]').forEach((element) => {
-        element.classList.toggle('hidden', dummyLoggedIn);
-    });
-    document.querySelectorAll('[data-auth-user]').forEach((element) => {
-        element.classList.toggle('hidden', !dummyLoggedIn);
-    });
-};
-
-Object.defineProperty(window, '__DUMMY_LOGGED_IN__', {
-    configurable: true,
-    get: () => dummyLoggedIn,
-    set: (value) => {
-        dummyLoggedIn = Boolean(value);
-        localStorage.setItem('jf_logged_in', String(dummyLoggedIn));
-        syncAccount();
-    },
-});
-
-syncAccount();
-
-document.querySelectorAll('[data-logout]').forEach((button) => {
-    button.addEventListener('click', () => {
-        window.__DUMMY_LOGGED_IN__ = false;
-        window.location.href = '/';
-    });
-});
-
 document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     const accountMenu = document.querySelector('[data-account-menu]');
@@ -94,5 +60,4 @@ document.addEventListener('keydown', (event) => {
     mobileMenu?.classList.add('hidden');
     menuButton?.setAttribute('aria-expanded', 'false');
     document.querySelector('[data-filter-drawer]')?.classList.add('hidden');
-    document.querySelector('[data-report-success]')?.dispatchEvent(new CustomEvent('jf:modal-escape'));
 });
