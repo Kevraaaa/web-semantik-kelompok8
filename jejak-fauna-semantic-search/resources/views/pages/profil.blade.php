@@ -19,5 +19,4 @@
     <section class="mt-8 hidden" data-profile-panel="laporan-saya" id="laporan-saya" role="tabpanel"><h2 class="font-display text-2xl">Laporan saya</h2><div class="mt-5 grid gap-3" data-profile-reports></div></section>
     <section class="mt-8 hidden" data-profile-panel="aktivitas" role="tabpanel"><h2 class="font-display text-2xl">Riwayat aktivitas</h2><div class="mt-5 rounded-2xl border border-soft surface p-5" data-profile-activity></div></section>
 </section>
-<x-compare-bar />
 @endsection

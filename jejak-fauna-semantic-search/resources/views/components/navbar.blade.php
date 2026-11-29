@@ -1,20 +1,20 @@
 <header class="glass sticky top-0 z-50 border-x-0 border-t-0">
-    <nav class="container-page flex h-[4.5rem] items-center justify-between gap-5" aria-label="Navigasi utama">
-        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5" aria-label="Jejak Fauna Kalimantan, Beranda">
-            <span class="grid size-9 place-items-center rounded-full bg-fig-leaf/25 text-fresh-grown" aria-hidden="true">❧</span>
+    <nav class="container-page flex h-[4.5rem] items-center justify-between gap-0 sm:gap-5" aria-label="Navigasi utama">
+        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Jejak Fauna Kalimantan, Beranda">
+            <img class="brand-logo h-7 w-auto sm:h-10" src="{{ asset('images/jejak-fauna-logo.png') }}" alt="" decoding="async">
             <span class="hidden text-[.77rem] font-semibold tracking-wide sm:inline">Jejak <span class="text-fresh-grown">Fauna Kalimantan</span></span>
-            <span class="text-[.76rem] font-semibold sm:hidden">Jejak Fauna</span>
+            <span class="text-[.6rem] font-semibold sm:hidden">Jejak Fauna Kalimantan</span>
         </a>
         <div class="hidden items-center gap-1 lg:flex">
             <a class="nav-link {{ request()->routeIs('home') ? 'nav-active' : '' }}" href="{{ route('home') }}">Beranda</a>
-            <a class="nav-link {{ request()->routeIs('explore.*', 'compare') ? 'nav-active' : '' }}" href="{{ route('explore') }}">Eksplorasi Fauna</a>
+            <a class="nav-link {{ request()->routeIs('explore.*') ? 'nav-active' : '' }}" href="{{ route('explore') }}">Eksplorasi Fauna</a>
             <a class="nav-link {{ request()->routeIs('map') ? 'nav-active' : '' }}" href="{{ route('map') }}">Peta Persebaran</a>
             <a class="nav-link {{ request()->routeIs('graph') ? 'nav-active' : '' }}" href="{{ route('graph') }}">Knowledge Graph</a>
             <a class="nav-link" href="{{ route('home') }}#tentang">Tentang</a>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1 sm:gap-2">
             @guest
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1 sm:gap-2">
                     <a class="hidden rounded-full px-3 py-2 text-xs text-muted transition hover:text-[var(--text)] sm:inline-flex" href="{{ route('login') }}">Masuk</a>
                     <a class="btn-primary min-h-9 px-3 py-2 text-xs" href="{{ route('register') }}">Daftar</a>
                 </div>
@@ -36,16 +36,13 @@
                     </div>
                 </div>
             @endauth
-            <button class="grid size-9 place-items-center rounded-full border border-soft text-lg text-fresh-grown transition hover:bg-white/5" data-theme-toggle type="button" aria-label="Aktifkan tema terang" aria-pressed="false">
-                <span data-theme-icon aria-hidden="true">☼</span>
-            </button>
             <button class="grid size-9 place-items-center rounded-full border border-soft text-lg lg:hidden" data-menu-toggle type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Buka navigasi">☰</button>
         </div>
     </nav>
     <div class="hidden border-t border-soft px-4 pb-4 pt-2 lg:hidden" id="menu-mobile" data-mobile-menu>
         <div class="container-page grid gap-1">
             <a class="nav-link {{ request()->routeIs('home') ? 'nav-active' : '' }}" href="{{ route('home') }}">Beranda</a>
-            <a class="nav-link {{ request()->routeIs('explore.*', 'compare') ? 'nav-active' : '' }}" href="{{ route('explore') }}">Eksplorasi Fauna</a>
+            <a class="nav-link {{ request()->routeIs('explore.*') ? 'nav-active' : '' }}" href="{{ route('explore') }}">Eksplorasi Fauna</a>
             <a class="nav-link {{ request()->routeIs('map') ? 'nav-active' : '' }}" href="{{ route('map') }}">Peta Persebaran</a>
             <a class="nav-link {{ request()->routeIs('graph') ? 'nav-active' : '' }}" href="{{ route('graph') }}">Knowledge Graph</a>
             <a class="nav-link" href="{{ route('home') }}#tentang">Tentang</a>

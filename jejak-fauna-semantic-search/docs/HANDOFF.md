@@ -50,7 +50,6 @@ Nama properti response di bawah mengikuti bentuk fixture `/dummy/*.json`. Tambah
 | `GET /api/admin/laporan` | `status?`, session admin | `{ "data": [Laporan] }`; batasi field pelapor dan lokasi berdasarkan kebijakan akses. |
 | `GET /api/knowledge-graph` | `relasi[]` | `{ "nodes": [{ "id", "label", "type", "slug?" }], "edges": [{ "from", "to", "label", "type" }] }` dengan tipe relasi `hidupDi`, `memakan`, `bagianDari`, `terancamOleh`. |
 | `GET /api/fauna/{slug}/rekomendasi` | `limit` | `{ "data": [Fauna] }`. |
-| `POST /api/fauna/perbandingan` | `{ "slugs": ["bekantan", "pesut-mahakam"] }` | `{ "data": [Fauna] }` dalam urutan slug yang diminta. |
 | `POST /api/favorit/{slug}` | Session pengguna; tanpa body | `{ "favorit": true }`. |
 | `DELETE /api/favorit/{slug}` | Session pengguna; tanpa body | `{ "favorit": false }`. |
 | `GET /api/profil` | Session pengguna | `{ "nama", "email", "bergabung", "favorit": [slug], "riwayat_pencarian": [{ "kata_kunci", "waktu" }], "laporan": [id], "aktivitas": [{ "judul", "waktu", "ikon" }] }`. |
@@ -122,7 +121,6 @@ Contoh objek Fauna saat ini ada di `public/dummy/fauna.json`; contoh laporan, Ge
 | `home` | `/` | Beranda, rekomendasi, ringkasan. |
 | `explore` | `/eksplorasi` | Katalog, filter, pencarian. |
 | `explore.show` | `/eksplorasi/{slug}` | Detail fauna, sebaran, rekomendasi, sumber. |
-| `compare` | `/bandingkan` | Bandingkan 2–3 fauna. |
 | `map` | `/peta` | Peta persebaran dan laporan publik. |
 | `graph` | `/knowledge-graph` | Node dan edge. |
 | `login` | `/masuk` | Form dan alur autentikasi. |
@@ -135,13 +133,13 @@ Contoh objek Fauna saat ini ada di `public/dummy/fauna.json`; contoh laporan, Ge
 
 - Pencarian katalog, pencarian semantik, detail, rekomendasi fauna, filter, dan knowledge graph sudah membaca Turtle lewat query SPARQL RDFLib. Ini bukan embedding search dan belum memakai Fuseki.
 - Peta memakai GeoJSON/titik ilustratif dan tile basemap publik; kelimpahan serta koordinat bukan hasil survei.
-- Favorit, pilihan perbandingan, tema, status login demo (toggle `window.__DUMMY_LOGGED_IN__` di DevTools), dan keputusan moderasi disimpan di `localStorage`.
+- Favorit, tema, status login demo (toggle `window.__DUMMY_LOGGED_IN__` di DevTools), dan keputusan moderasi disimpan di `localStorage`.
 - Login/daftar hanya validasi browser dan flag demo; lupa kata sandi hanya toast.
 - Laporan warga tidak diunggah atau disimpan. Pratinjau foto memakai object URL sementara.
 - Profil, riwayat pencarian, aktivitas, serta antrean laporan hanya fixture dummy.
 - Aksi setujui/tolak tidak memiliki otorisasi dan tidak mengubah data server.
 
-Endpoint API yang belum tersedia: `/api/sebaran`, `/api/laporan-warga`, `/api/profil/laporan`, `/api/admin/laporan`, `/api/profil`, `/api/fauna/perbandingan`, `/api/favorit`, `/api/laporan-penemuan`, `/api/auth`, dan verifikasi laporan admin.
+Endpoint API yang belum tersedia: `/api/sebaran`, `/api/laporan-warga`, `/api/profil/laporan`, `/api/admin/laporan`, `/api/profil`, `/api/favorit`, `/api/laporan-penemuan`, `/api/auth`, dan verifikasi laporan admin.
 
 ## 5. Verifikasi backend
 
