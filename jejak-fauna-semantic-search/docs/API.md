@@ -250,7 +250,7 @@ Nilai relasi atau limit yang tidak valid menghasilkan `422`.
 - Cache file Laravel menyimpan hasil katalog SPARQL selama 1 jam; perubahan file dataset membentuk cache key baru.
 - Jumlah individu `jf:Fauna` saat ini 193; jumlah triple dataset 3.125. Keduanya dihitung dari file saat validasi.
 - Peta menggunakan tile OpenStreetMap. Marker laporan warga masih memakai data demo terpisah dari katalog fauna.
-- Endpoint laporan warga, autentikasi, favorit, profil, moderasi, sebaran GeoJSON, dan perbandingan belum terdaftar pada route API saat ini.
+- Endpoint laporan warga, autentikasi, favorit, profil, moderasi, dan sebaran GeoJSON belum terdaftar pada route API saat ini.
 
 ## Menyiapkan RDFLib
 

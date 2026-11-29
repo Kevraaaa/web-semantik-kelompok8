@@ -1,303 +1,570 @@
-﻿<?xml version='1.0' encoding='utf-8'?>
-<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="https://jejakfauna.org/ontology" ontologyIRI="https://jejakfauna.org/ontology">
-    <Prefix name="" IRI="http://www.w3.org/2002/07/owl#" />
-    <Prefix name="jf" IRI="https://jejakfauna.org/ontology#" />
-    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#" />
-    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#" />
-    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace" />
-    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#" />
-    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#" />
-    <Prefix name="https://jejakfauna.org/ontology#" IRI="jf:" />
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="https://jejakfauna.org/ontology"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="https://jejakfauna.org/ontology">
+    <Prefix name="" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="jf" IRI="https://jejakfauna.org/ontology#"/>
+    <Prefix name="geo" IRI="http://www.w3.org/2003/01/geo/wgs84_pos#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="https://jejakfauna.org/ontology#" IRI="jf:"/>
     <Declaration>
-        <Class IRI="#Amfibi" />
+        <Class IRI="#Amfibi"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Ancaman" />
+        <Class IRI="#Ancaman"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Burung" />
+        <Class IRI="#Burung"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Fauna" />
+        <Class IRI="#Fauna"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Habitat" />
+        <Class IRI="#Habitat"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Ikan" />
+        <Class IRI="#Ikan"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Mamalia" />
+        <Class IRI="#Lokasi"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Reptil" />
+        <Class IRI="#Makanan"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#StatusEndemisme" />
+        <Class IRI="#Mamalia"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#StatusKonservasi" />
+        <Class IRI="#Reptil"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Taksonomi" />
+        <Class IRI="#StatusEndemisme"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#UpayaKonservasi" />
+        <Class IRI="#StatusKonservasi"/>
     </Declaration>
     <Declaration>
-        <Class IRI="#Wilayah" />
+        <Class IRI="#Taksonomi"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#berstatusEndemisme" />
+        <Class IRI="#UpayaKonservasi"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#berstatusKonservasi" />
+        <Class IRI="#Wilayah"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#mempunyaiAncaman" />
+        <ObjectProperty IRI="#beradaDiWilayah"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#mempunyaiHabitat" />
+        <ObjectProperty IRI="#berstatusEndemisme"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#mempunyaiUpayaKonservasi" />
+        <ObjectProperty IRI="#berstatusKonservasi"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#termasukTaksonomi" />
+        <ObjectProperty IRI="#memakan"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="#tersebarDi" />
+        <ObjectProperty IRI="#mempunyaiAncaman"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#deskripsiKonservasi" />
+        <ObjectProperty IRI="#mempunyaiHabitat"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#beratTubuh" />
+        <ObjectProperty IRI="#mempunyaiLokasi"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#deskripsi" />
+        <ObjectProperty IRI="#mempunyaiUpayaKonservasi"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#deskripsiAncaman" />
+        <ObjectProperty IRI="#termasukTaksonomi"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#kodeIUCN" />
+        <ObjectProperty IRI="#tersebarDi"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#namaHabitat" />
+        <DataProperty abbreviatedIRI="geo:lat"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#namaIlmiah" />
+        <DataProperty abbreviatedIRI="geo:long"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#namaLokal" />
+        <DataProperty IRI="#beratTubuh"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#namaWilayah" />
+        <DataProperty IRI="#deskripsi"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="#panjangTubuh" />
+        <DataProperty IRI="#deskripsiAncaman"/>
     </Declaration>
     <Declaration>
-        <NamedIndividual IRI="#HutanHujanTropis" />
+        <DataProperty IRI="#deskripsiKonservasi"/>
     </Declaration>
     <Declaration>
-        <NamedIndividual IRI="#OrangutanKalimantan" />
+        <DataProperty IRI="#jenisLokasi"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#kodeIUCN"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#namaHabitat"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#namaIlmiah"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#namaLokal"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#namaLokasi"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#namaWilayah"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#panjangTubuh"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#sumberKoordinat"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#urlGambar"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#EndemikBorneo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#FragmentasiHabitat"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#HutanHujanTropis"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#KebakaranHutan"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#KehilanganHabitat"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#OrdoPrimata"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PemantauanPopulasi"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PerlindunganKawasan"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#StatusKritis"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#WilayahKalimantan"/>
     </Declaration>
     <SubClassOf>
-        <Class IRI="#Amfibi" />
-        <Class IRI="#Fauna" />
+        <Class IRI="#Amfibi"/>
+        <Class IRI="#Fauna"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#Burung" />
-        <Class IRI="#Fauna" />
+        <Class IRI="#Burung"/>
+        <Class IRI="#Fauna"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#Ikan" />
-        <Class IRI="#Fauna" />
+        <Class IRI="#Ikan"/>
+        <Class IRI="#Fauna"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#Mamalia" />
-        <Class IRI="#Fauna" />
+        <Class IRI="#Mamalia"/>
+        <Class IRI="#Fauna"/>
     </SubClassOf>
     <SubClassOf>
-        <Class IRI="#Reptil" />
-        <Class IRI="#Fauna" />
+        <Class IRI="#Reptil"/>
+        <Class IRI="#Fauna"/>
     </SubClassOf>
     <ClassAssertion>
-        <Class IRI="#Mamalia" />
-        <NamedIndividual IRI="#OrangutanKalimantan" />
+        <Class IRI="#StatusEndemisme"/>
+        <NamedIndividual IRI="#EndemikBorneo"/>
     </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ancaman"/>
+        <NamedIndividual IRI="#FragmentasiHabitat"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Habitat"/>
+        <NamedIndividual IRI="#HutanHujanTropis"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ancaman"/>
+        <NamedIndividual IRI="#KebakaranHutan"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Ancaman"/>
+        <NamedIndividual IRI="#KehilanganHabitat"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Fauna"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Mamalia"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Taksonomi"/>
+        <NamedIndividual IRI="#OrdoPrimata"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#UpayaKonservasi"/>
+        <NamedIndividual IRI="#PemantauanPopulasi"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#UpayaKonservasi"/>
+        <NamedIndividual IRI="#PerlindunganKawasan"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#StatusKonservasi"/>
+        <NamedIndividual IRI="#StatusKritis"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Wilayah"/>
+        <NamedIndividual IRI="#WilayahKalimantan"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#berstatusEndemisme"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#EndemikBorneo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#berstatusKonservasi"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#StatusKritis"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#mempunyaiAncaman"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#FragmentasiHabitat"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#mempunyaiAncaman"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#KebakaranHutan"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#mempunyaiAncaman"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#KehilanganHabitat"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#mempunyaiHabitat"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#HutanHujanTropis"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#mempunyaiUpayaKonservasi"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#PemantauanPopulasi"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#mempunyaiUpayaKonservasi"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#PerlindunganKawasan"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#termasukTaksonomi"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#OrdoPrimata"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#tersebarDi"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
+        <NamedIndividual IRI="#WilayahKalimantan"/>
+    </ObjectPropertyAssertion>
     <DataPropertyAssertion>
-        <DataProperty IRI="#beratTubuh" />
-        <NamedIndividual IRI="#OrangutanKalimantan" />
+        <DataProperty IRI="#deskripsiAncaman"/>
+        <NamedIndividual IRI="#FragmentasiHabitat"/>
+        <Literal>Fragmentasi habitat menjadi kawasan hutan yang terpisah.</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#namaHabitat"/>
+        <NamedIndividual IRI="#HutanHujanTropis"/>
+        <Literal>Hutan hujan tropis</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#deskripsiAncaman"/>
+        <NamedIndividual IRI="#KebakaranHutan"/>
+        <Literal>Kebakaran hutan yang merusak habitat.</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#deskripsiAncaman"/>
+        <NamedIndividual IRI="#KehilanganHabitat"/>
+        <Literal>Kehilangan dan perubahan habitat hutan.</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#beratTubuh"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
         <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">87</Literal>
     </DataPropertyAssertion>
     <DataPropertyAssertion>
-        <DataProperty IRI="#deskripsi" />
-        <NamedIndividual IRI="#OrangutanKalimantan" />
+        <DataProperty IRI="#deskripsi"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
         <Literal>Primata endemik Pulau Kalimantan</Literal>
     </DataPropertyAssertion>
     <DataPropertyAssertion>
-        <DataProperty IRI="#namaIlmiah" />
-        <NamedIndividual IRI="#OrangutanKalimantan" />
+        <DataProperty IRI="#namaIlmiah"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
         <Literal>Pongo pygmaeus</Literal>
     </DataPropertyAssertion>
     <DataPropertyAssertion>
-        <DataProperty IRI="#namaLokal" />
-        <NamedIndividual IRI="#OrangutanKalimantan" />
+        <DataProperty IRI="#namaLokal"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
         <Literal>Orangutan Kalimantan</Literal>
     </DataPropertyAssertion>
     <DataPropertyAssertion>
-        <DataProperty IRI="#panjangTubuh" />
-        <NamedIndividual IRI="#OrangutanKalimantan" />
+        <DataProperty IRI="#panjangTubuh"/>
+        <NamedIndividual IRI="#OrangutanKalimantan"/>
         <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">100</Literal>
     </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#deskripsiKonservasi"/>
+        <NamedIndividual IRI="#PemantauanPopulasi"/>
+        <Literal>Pemantauan populasi dan kondisi habitat secara berkala.</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#deskripsiKonservasi"/>
+        <NamedIndividual IRI="#PerlindunganKawasan"/>
+        <Literal>Perlindungan kawasan habitat dan pengelolaan kawasan lindung.</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#kodeIUCN"/>
+        <NamedIndividual IRI="#StatusKritis"/>
+        <Literal>CR</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#namaWilayah"/>
+        <NamedIndividual IRI="#WilayahKalimantan"/>
+        <Literal>Kalimantan</Literal>
+    </DataPropertyAssertion>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#berstatusEndemisme" />
-        <Class IRI="#Fauna" />
+        <ObjectProperty IRI="#beradaDiWilayah"/>
+        <Class IRI="#Lokasi"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#berstatusKonservasi" />
-        <Class IRI="#Fauna" />
+        <ObjectProperty IRI="#berstatusEndemisme"/>
+        <Class IRI="#Fauna"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#mempunyaiAncaman" />
-        <Class IRI="#Fauna" />
+        <ObjectProperty IRI="#berstatusKonservasi"/>
+        <Class IRI="#Fauna"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#mempunyaiHabitat" />
-        <Class IRI="#Fauna" />
+        <ObjectProperty IRI="#memakan"/>
+        <Class IRI="#Fauna"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#mempunyaiUpayaKonservasi" />
-        <Class IRI="#Fauna" />
+        <ObjectProperty IRI="#mempunyaiAncaman"/>
+        <Class IRI="#Fauna"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#termasukTaksonomi" />
-        <Class IRI="#Fauna" />
+        <ObjectProperty IRI="#mempunyaiHabitat"/>
+        <Class IRI="#Fauna"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="#tersebarDi" />
-        <Class IRI="#Fauna" />
+        <ObjectProperty IRI="#mempunyaiLokasi"/>
+        <Class IRI="#Fauna"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#mempunyaiUpayaKonservasi"/>
+        <Class IRI="#Fauna"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#termasukTaksonomi"/>
+        <Class IRI="#Fauna"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#tersebarDi"/>
+        <Class IRI="#Fauna"/>
     </ObjectPropertyDomain>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#berstatusEndemisme" />
-        <Class IRI="#StatusEndemisme" />
+        <ObjectProperty IRI="#beradaDiWilayah"/>
+        <Class IRI="#Wilayah"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#berstatusKonservasi" />
-        <Class IRI="#StatusKonservasi" />
+        <ObjectProperty IRI="#berstatusEndemisme"/>
+        <Class IRI="#StatusEndemisme"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#mempunyaiAncaman" />
-        <Class IRI="#Ancaman" />
+        <ObjectProperty IRI="#berstatusKonservasi"/>
+        <Class IRI="#StatusKonservasi"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#mempunyaiHabitat" />
-        <Class IRI="#Habitat" />
+        <ObjectProperty IRI="#memakan"/>
+        <Class IRI="#Makanan"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#mempunyaiUpayaKonservasi" />
-        <Class IRI="#UpayaKonservasi" />
+        <ObjectProperty IRI="#mempunyaiAncaman"/>
+        <Class IRI="#Ancaman"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#termasukTaksonomi" />
-        <Class IRI="#Taksonomi" />
+        <ObjectProperty IRI="#mempunyaiHabitat"/>
+        <Class IRI="#Habitat"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="#tersebarDi" />
-        <Class IRI="#Wilayah" />
+        <ObjectProperty IRI="#mempunyaiLokasi"/>
+        <Class IRI="#Lokasi"/>
     </ObjectPropertyRange>
-    <Declaration>
-        <DataProperty IRI="#urlGambar" />
-    </Declaration>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#mempunyaiUpayaKonservasi"/>
+        <Class IRI="#UpayaKonservasi"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#termasukTaksonomi"/>
+        <Class IRI="#Taksonomi"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#tersebarDi"/>
+        <Class IRI="#Wilayah"/>
+    </ObjectPropertyRange>
     <DataPropertyDomain>
-        <DataProperty IRI="#urlGambar" />
-        <Class IRI="#Fauna" />
+        <DataProperty abbreviatedIRI="geo:lat"/>
+        <Class IRI="#Lokasi"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#deskripsiKonservasi" />
-        <Class IRI="#UpayaKonservasi" />
+        <DataProperty abbreviatedIRI="geo:long"/>
+        <Class IRI="#Lokasi"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#beratTubuh" />
-        <Class IRI="#Fauna" />
+        <DataProperty IRI="#beratTubuh"/>
+        <Class IRI="#Fauna"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#deskripsi" />
-        <Class IRI="#Fauna" />
+        <DataProperty IRI="#deskripsi"/>
+        <Class IRI="#Fauna"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#deskripsiAncaman" />
-        <Class IRI="#Ancaman" />
+        <DataProperty IRI="#deskripsiAncaman"/>
+        <Class IRI="#Ancaman"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#kodeIUCN" />
-        <Class IRI="#StatusKonservasi" />
+        <DataProperty IRI="#deskripsiKonservasi"/>
+        <Class IRI="#UpayaKonservasi"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#namaHabitat" />
-        <Class IRI="#Habitat" />
+        <DataProperty IRI="#jenisLokasi"/>
+        <Class IRI="#Lokasi"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#namaIlmiah" />
-        <Class IRI="#Fauna" />
+        <DataProperty IRI="#kodeIUCN"/>
+        <Class IRI="#StatusKonservasi"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#namaLokal" />
-        <Class IRI="#Fauna" />
+        <DataProperty IRI="#namaHabitat"/>
+        <Class IRI="#Habitat"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#namaWilayah" />
-        <Class IRI="#Wilayah" />
+        <DataProperty IRI="#namaIlmiah"/>
+        <Class IRI="#Fauna"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty IRI="#panjangTubuh" />
-        <Class IRI="#Fauna" />
+        <DataProperty IRI="#namaLokal"/>
+        <Class IRI="#Fauna"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#namaLokasi"/>
+        <Class IRI="#Lokasi"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#namaWilayah"/>
+        <Class IRI="#Wilayah"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#panjangTubuh"/>
+        <Class IRI="#Fauna"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#sumberKoordinat"/>
+        <Class IRI="#Lokasi"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#urlGambar"/>
+        <Class IRI="#Fauna"/>
     </DataPropertyDomain>
     <DataPropertyRange>
-        <DataProperty IRI="#urlGambar" />
-        <Datatype abbreviatedIRI="xsd:anyURI" />
+        <DataProperty abbreviatedIRI="geo:lat"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#deskripsiKonservasi" />
-        <Datatype abbreviatedIRI="xsd:string" />
+        <DataProperty abbreviatedIRI="geo:long"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#beratTubuh" />
-        <Datatype abbreviatedIRI="xsd:decimal" />
+        <DataProperty IRI="#beratTubuh"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#deskripsi" />
-        <Datatype abbreviatedIRI="xsd:string" />
+        <DataProperty IRI="#deskripsi"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#deskripsiAncaman" />
-        <Datatype abbreviatedIRI="xsd:string" />
+        <DataProperty IRI="#deskripsiAncaman"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#kodeIUCN" />
-        <Datatype abbreviatedIRI="xsd:string" />
+        <DataProperty IRI="#deskripsiKonservasi"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#namaHabitat" />
-        <Datatype abbreviatedIRI="xsd:string" />
+        <DataProperty IRI="#jenisLokasi"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#namaIlmiah" />
-        <Datatype abbreviatedIRI="xsd:string" />
+        <DataProperty IRI="#kodeIUCN"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#namaLokal" />
-        <Datatype abbreviatedIRI="xsd:string" />
+        <DataProperty IRI="#namaHabitat"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#namaWilayah" />
-        <Datatype abbreviatedIRI="xsd:string" />
+        <DataProperty IRI="#namaIlmiah"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty IRI="#panjangTubuh" />
-        <Datatype abbreviatedIRI="xsd:decimal" />
+        <DataProperty IRI="#namaLokal"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
-<Declaration><Class IRI="#Makanan" /></Declaration><Declaration><ObjectProperty IRI="#memakan" /></Declaration><ObjectPropertyDomain><ObjectProperty IRI="#memakan" /><Class IRI="#Fauna" /></ObjectPropertyDomain><ObjectPropertyRange><ObjectProperty IRI="#memakan" /><Class IRI="#Makanan" /></ObjectPropertyRange><ClassAssertion><Class IRI="#Habitat" /><NamedIndividual IRI="#HutanHujanTropis" /></ClassAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#mempunyaiHabitat" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#HutanHujanTropis" /></ObjectPropertyAssertion><Declaration><NamedIndividual IRI="#WilayahKalimantan" /></Declaration><ClassAssertion><Class IRI="#Wilayah" /><NamedIndividual IRI="#WilayahKalimantan" /></ClassAssertion><DataPropertyAssertion><DataProperty IRI="#namaWilayah" /><NamedIndividual IRI="#WilayahKalimantan" /><Literal>Kalimantan</Literal></DataPropertyAssertion><Declaration><NamedIndividual IRI="#StatusKritis" /></Declaration><ClassAssertion><Class IRI="#StatusKonservasi" /><NamedIndividual IRI="#StatusKritis" /></ClassAssertion><DataPropertyAssertion><DataProperty IRI="#kodeIUCN" /><NamedIndividual IRI="#StatusKritis" /><Literal>CR</Literal></DataPropertyAssertion><Declaration><NamedIndividual IRI="#EndemikBorneo" /></Declaration><ClassAssertion><Class IRI="#StatusEndemisme" /><NamedIndividual IRI="#EndemikBorneo" /></ClassAssertion><Declaration><NamedIndividual IRI="#KehilanganHabitat" /></Declaration><ClassAssertion><Class IRI="#Ancaman" /><NamedIndividual IRI="#KehilanganHabitat" /></ClassAssertion><DataPropertyAssertion><DataProperty IRI="#deskripsiAncaman" /><NamedIndividual IRI="#KehilanganHabitat" /><Literal>Kehilangan dan perubahan habitat hutan.</Literal></DataPropertyAssertion><Declaration><NamedIndividual IRI="#FragmentasiHabitat" /></Declaration><ClassAssertion><Class IRI="#Ancaman" /><NamedIndividual IRI="#FragmentasiHabitat" /></ClassAssertion><DataPropertyAssertion><DataProperty IRI="#deskripsiAncaman" /><NamedIndividual IRI="#FragmentasiHabitat" /><Literal>Fragmentasi habitat menjadi kawasan hutan yang terpisah.</Literal></DataPropertyAssertion><Declaration><NamedIndividual IRI="#KebakaranHutan" /></Declaration><ClassAssertion><Class IRI="#Ancaman" /><NamedIndividual IRI="#KebakaranHutan" /></ClassAssertion><DataPropertyAssertion><DataProperty IRI="#deskripsiAncaman" /><NamedIndividual IRI="#KebakaranHutan" /><Literal>Kebakaran hutan yang merusak habitat.</Literal></DataPropertyAssertion><Declaration><NamedIndividual IRI="#PerlindunganKawasan" /></Declaration><ClassAssertion><Class IRI="#UpayaKonservasi" /><NamedIndividual IRI="#PerlindunganKawasan" /></ClassAssertion><DataPropertyAssertion><DataProperty IRI="#deskripsiKonservasi" /><NamedIndividual IRI="#PerlindunganKawasan" /><Literal>Perlindungan kawasan habitat dan pengelolaan kawasan lindung.</Literal></DataPropertyAssertion><Declaration><NamedIndividual IRI="#PemantauanPopulasi" /></Declaration><ClassAssertion><Class IRI="#UpayaKonservasi" /><NamedIndividual IRI="#PemantauanPopulasi" /></ClassAssertion><DataPropertyAssertion><DataProperty IRI="#deskripsiKonservasi" /><NamedIndividual IRI="#PemantauanPopulasi" /><Literal>Pemantauan populasi dan kondisi habitat secara berkala.</Literal></DataPropertyAssertion><Declaration><NamedIndividual IRI="#OrdoPrimata" /></Declaration><ClassAssertion><Class IRI="#Taksonomi" /><NamedIndividual IRI="#OrdoPrimata" /></ClassAssertion><DataPropertyAssertion><DataProperty IRI="#namaHabitat" /><NamedIndividual IRI="#HutanHujanTropis" /><Literal>Hutan hujan tropis</Literal></DataPropertyAssertion><ClassAssertion><Class IRI="#Fauna" /><NamedIndividual IRI="#OrangutanKalimantan" /></ClassAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#tersebarDi" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#WilayahKalimantan" /></ObjectPropertyAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#berstatusKonservasi" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#StatusKritis" /></ObjectPropertyAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#berstatusEndemisme" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#EndemikBorneo" /></ObjectPropertyAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#mempunyaiAncaman" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#KehilanganHabitat" /></ObjectPropertyAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#mempunyaiAncaman" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#FragmentasiHabitat" /></ObjectPropertyAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#mempunyaiAncaman" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#KebakaranHutan" /></ObjectPropertyAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#mempunyaiUpayaKonservasi" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#PerlindunganKawasan" /></ObjectPropertyAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#mempunyaiUpayaKonservasi" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#PemantauanPopulasi" /></ObjectPropertyAssertion><ObjectPropertyAssertion><ObjectProperty IRI="#termasukTaksonomi" /><NamedIndividual IRI="#OrangutanKalimantan" /><NamedIndividual IRI="#OrdoPrimata" /></ObjectPropertyAssertion></Ontology>
+    <DataPropertyRange>
+        <DataProperty IRI="#namaLokasi"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#namaWilayah"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#panjangTubuh"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#sumberKoordinat"/>
+        <Datatype abbreviatedIRI="xsd:anyURI"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#urlGambar"/>
+        <Datatype abbreviatedIRI="xsd:anyURI"/>
+    </DataPropertyRange>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

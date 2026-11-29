@@ -1,4 +1,3 @@
-import './theme.js';
 import './toast.js';
 
 document.addEventListener('error', (event) => {
@@ -27,10 +26,6 @@ if (page === 'graph' || page === 'home') {
 
 if (page === 'explore' || page === 'detail' || page === 'home') {
     import('./favorites.js');
-}
-
-if (page === 'explore' || page === 'compare' || page === 'detail' || page === 'home' || page === 'profile') {
-    import('./compare.js');
 }
 
 if (page === 'profile') {

@@ -16,5 +16,4 @@
     </div>
     <section class="mt-6 rounded-3xl border border-soft surface p-6 sm:p-8"><p class="eyebrow">Bacaan lanjutan</p><h2 class="font-display mt-2 text-2xl">Sumber dan referensi</h2><ul class="mt-5 grid gap-3 text-sm text-muted sm:grid-cols-2" data-detail-sources></ul></section>
 </section>
-<x-compare-bar />
 @endsection

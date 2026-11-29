@@ -22,7 +22,6 @@ class ExampleTest extends TestCase
         $paths = [
             '/eksplorasi',
             '/eksplorasi/orangutan-kalimantan',
-            '/bandingkan',
             '/peta',
             '/knowledge-graph',
             '/masuk',
@@ -37,5 +36,10 @@ class ExampleTest extends TestCase
     public function test_public_discovery_report_form_is_removed(): void
     {
         $this->get('/lapor')->assertNotFound();
+    }
+
+    public function test_comparison_page_returns_404_after_feature_removal(): void
+    {
+        $this->get('/bandingkan')->assertNotFound();
     }
 }

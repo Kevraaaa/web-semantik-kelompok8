@@ -20,19 +20,47 @@ function commonsFilePageUrl(imageUrl) {
 
 function cardMarkup(animal, semanticReasons = []) {
     const habitat = animal.habitat?.slice(0, 2).join(' · ') || 'Habitat belum tercatat';
-    return `<article class="fauna-card group overflow-hidden rounded-2xl border border-soft surface card-hover" data-fauna-card data-slug="${escapeHtml(animal.slug)}">
+    return `<article class="fauna-card group overflow-hidden rounded-2xl border border-soft surface card-hover cursor-pointer" data-fauna-card data-slug="${escapeHtml(animal.slug)}" tabindex="0" aria-label="Buka detail ${escapeHtml(animal.nama)}">
         <div class="fauna-visual relative h-52">
             <img class="absolute inset-0 size-full object-cover opacity-55 mix-blend-screen transition duration-500 group-hover:scale-105" src="${escapeHtml(animal.gambar)}" alt="Gambar ${escapeHtml(animal.nama)}" data-fauna-image loading="lazy" decoding="async">
-            <label class="absolute left-3 top-3 z-10 flex cursor-pointer items-center gap-2 rounded-full bg-black/35 px-3 py-1.5 text-xs text-white backdrop-blur"><input type="checkbox" class="accent-fresh-grown" data-compare-check value="${escapeHtml(animal.slug)}"><span>Bandingkan</span></label>
             <div class="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between"><div><p class="text-xs text-white/75">${escapeHtml(animal.kelompok)}</p><p class="mt-1 text-2xl" aria-hidden="true">${animal.ikon || '🌿'}</p></div><button type="button" class="grid size-9 place-items-center rounded-full border border-white/20 bg-black/25 text-lg text-white" data-favorite="${escapeHtml(animal.slug)}" aria-label="Tambahkan ${escapeHtml(animal.nama)} ke favorit" aria-pressed="false">♡</button></div>
         </div>
         <div class="p-5">
-            <div class="flex items-start justify-between gap-3"><div><h3 class="font-display text-xl">${escapeHtml(animal.nama)}</h3><p class="mt-1 text-xs italic text-muted">${escapeHtml(animal.nama_ilmiah)}</p></div><a class="grid size-9 shrink-0 place-items-center rounded-full border border-soft" href="/eksplorasi/${encodeURIComponent(animal.slug)}" aria-label="Lihat detail ${escapeHtml(animal.nama)}">↗</a></div>
+            <div class="flex items-start"><div><h3 class="font-display text-xl">${escapeHtml(animal.nama)}</h3><p class="mt-1 text-xs italic text-muted">${escapeHtml(animal.nama_ilmiah)}</p></div></div>
             <div class="mt-4 flex flex-wrap items-center justify-between gap-2"><span class="conservation-chip">${escapeHtml(animal.status_iucn || 'Status konservasi belum tercatat')}</span><span class="text-[.68rem] text-muted">${escapeHtml(habitat)}</span></div>
             ${semanticReasons.length ? `<div class="semantic-reasons mt-4 rounded-xl border border-azul-petroleo/25 bg-azul-petroleo/10 p-3"><p class="semantic-reasons-title text-[.65rem] font-semibold uppercase tracking-wide">Alasan kecocokan</p><ul class="mt-2 grid gap-1 text-xs text-muted">${semanticReasons.map((reason) => `<li>• ${escapeHtml(reason)}</li>`).join('')}</ul></div>` : ''}
         </div>
     </article>`;
 }
+
+// Navigasi ke halaman detail saat seluruh area card fauna diklik.
+function faunaCardUrl(card) {
+    const slug = card?.dataset.slug;
+    return slug ? `/eksplorasi/${encodeURIComponent(slug)}` : null;
+}
+
+function openFaunaCard(card) {
+    const url = faunaCardUrl(card);
+    if (url) location.href = url;
+}
+
+// Elemen di dalam card yang harus mempertahankan perilaku klik aslinya
+// dan tidak boleh memicu navigasi ke halaman detail.
+const INTERACTIVE_SELECTOR = '[data-favorite], a, button';
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest(INTERACTIVE_SELECTOR)) return;
+    openFaunaCard(event.target.closest('[data-fauna-card]'));
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (event.target.closest(INTERACTIVE_SELECTOR)) return;
+    const card = event.target.closest('[data-fauna-card]');
+    if (!card) return;
+    event.preventDefault();
+    openFaunaCard(card);
+});
 
 async function setupDiscovery() {
     const resultGrid = document.querySelector('[data-fauna-results]');
