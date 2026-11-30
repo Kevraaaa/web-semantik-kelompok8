@@ -39,8 +39,16 @@ function mapOptions(L, node, zoom = 5) {
         maxZoom: 19,
     }).addTo(map);
 
+    // ResizeObserver for container size changes (including mobile orientation changes)
     if ('ResizeObserver' in window) {
-        const resizeObserver = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+        const resizeObserver = new ResizeObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.contentBoxSize || entry.borderBoxSize) {
+                    map.invalidateSize({ pan: false });
+                    break;
+                }
+            }
+        });
         resizeObserver.observe(node);
         map.once('unload', () => resizeObserver.disconnect());
     } else {
@@ -48,6 +56,9 @@ function mapOptions(L, node, zoom = 5) {
         window.addEventListener('resize', resizeMap, { passive: true });
         map.once('unload', () => window.removeEventListener('resize', resizeMap));
     }
+
+    // Ensure map is sized correctly once Leaflet CSS is fully loaded
+    window.setTimeout(() => map.invalidateSize(), 50);
 
     return map;
 }
@@ -220,7 +231,9 @@ async function setupMainMap(node) {
     controls.forEach((control) => control.addEventListener('change', paint));
     showReports?.addEventListener('change', paint);
     await paint();
-    window.setTimeout(() => map.invalidateSize(), 100);
+    // Invalidate size after render so Leaflet recalculates bounds on mobile / orientation change
+    window.setTimeout(() => map.invalidateSize({ pan: false }), 100);
+    window.setTimeout(() => map.invalidateSize({ pan: false }), 300);
 }
 
 async function setupSimpleMap(node, slug = '', picker = false) {
