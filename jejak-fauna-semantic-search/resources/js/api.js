@@ -193,10 +193,17 @@ export async function kirimLaporan(payload) {
  */
 export async function getProfil() {
     const [profile, fauna] = await Promise.all([readJson('pengguna.json'), getFauna()]);
+    const authUser = JSON.parse(localStorage.getItem('jf_auth_user') || 'null');
+    if (!authUser?.email) {
+        throw new Error('AUTH_REQUIRED');
+    }
     const storedFavorites = localStorage.getItem('jf_favorites');
     const favorites = storedFavorites ? JSON.parse(storedFavorites) : profile.favorit;
     return {
         ...profile,
+        nama: authUser.name,
+        email: authUser.email,
+        bergabung: authUser.bergabung || profile.bergabung,
         favorit: favorites,
         faunaFavorit: fauna.filter((animal) => favorites.includes(animal.slug)),
     };
@@ -206,14 +213,18 @@ export async function getProfil() {
  * TODO(backend): ganti dengan POST /api/auth/login {email, password}; response {user: {id, name, email}, session/token}.
  */
 export async function masuk(payload) {
-    return { user: { id: 'demo-user', name: 'Ayu Lestari', email: payload.email } };
+    const user = { id: 'demo-user', name: payload.name || payload.email.split('@')[0], email: payload.email, bergabung: 'hari ini' };
+    localStorage.setItem('jf_auth_user', JSON.stringify(user));
+    return { user };
 }
 
 /**
  * TODO(backend): ganti dengan POST /api/auth/register {name, email, password, password_confirmation}; response {user, session/token}.
  */
 export async function daftar(payload) {
-    return { user: { id: 'demo-user', name: payload.name, email: payload.email } };
+    const user = { id: 'demo-user', name: payload.name, email: payload.email, bergabung: 'hari ini' };
+    localStorage.setItem('jf_auth_user', JSON.stringify(user));
+    return { user };
 }
 
 /**

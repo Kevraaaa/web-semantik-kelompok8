@@ -16,33 +16,38 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// ------------------------------------------------------------------
-// Fauna — Katalog & Detail
-// ------------------------------------------------------------------
+// Semua endpoint membaca dataset dan melakukan parsing/scoring di server.
+// Batasi trafik agar endpoint semantik dan graph tidak dapat dipakai untuk
+// menghabiskan CPU atau koneksi Fuseki tanpa batas.
+Route::middleware('throttle:60,1')->group(function (): void {
+    // ------------------------------------------------------------------
+    // Fauna — Katalog & Detail
+    // ------------------------------------------------------------------
 
-// GET /api/fauna?query=&status[]=&habitat[]=&page=&per_page=
-Route::get('/fauna', [FaunaController::class, 'index'])->name('api.fauna.index');
+    // GET /api/fauna?query=&status[]=&habitat[]=&page=&per_page=
+    Route::get('/fauna', [FaunaController::class, 'index'])->name('api.fauna.index');
 
-// GET /api/fauna/filter-options  (harus sebelum {slug} agar tidak terambiguasi)
-Route::get('/fauna/filter-options', [FaunaController::class, 'filterOptions'])->name('api.fauna.filter-options');
+    // GET /api/fauna/filter-options  (harus sebelum {slug} agar tidak terambiguasi)
+    Route::get('/fauna/filter-options', [FaunaController::class, 'filterOptions'])->name('api.fauna.filter-options');
 
-// GET /api/fauna/{slug}
-Route::get('/fauna/{slug}', [FaunaController::class, 'show'])->name('api.fauna.show');
+    // GET /api/fauna/{slug}
+    Route::get('/fauna/{slug}', [FaunaController::class, 'show'])->name('api.fauna.show');
 
-// GET /api/fauna/{slug}/rekomendasi?limit=6
-Route::get('/fauna/{slug}/rekomendasi', [FaunaController::class, 'rekomendasi'])->name('api.fauna.rekomendasi');
+    // GET /api/fauna/{slug}/rekomendasi?limit=6
+    Route::get('/fauna/{slug}/rekomendasi', [FaunaController::class, 'rekomendasi'])->name('api.fauna.rekomendasi');
 
-// ------------------------------------------------------------------
-// Pencarian Semantik
-// ------------------------------------------------------------------
+    // ------------------------------------------------------------------
+    // Pencarian Semantik
+    // ------------------------------------------------------------------
 
-// POST /api/pencarian-semantik
-// Body: { "kalimat": "satwa pemakan buah di hutan yang kritis" }
-Route::post('/pencarian-semantik', [FaunaController::class, 'pencarianSemantik'])->name('api.pencarian-semantik');
+    // POST /api/pencarian-semantik
+    // Body: { "kalimat": "satwa pemakan buah di hutan yang kritis" }
+    Route::post('/pencarian-semantik', [FaunaController::class, 'pencarianSemantik'])->name('api.pencarian-semantik');
 
-// ------------------------------------------------------------------
-// Knowledge Graph
-// ------------------------------------------------------------------
+    // ------------------------------------------------------------------
+    // Knowledge Graph
+    // ------------------------------------------------------------------
 
-// GET /api/knowledge-graph?relasi[]=hidupDi&limit=50
-Route::get('/knowledge-graph', [FaunaController::class, 'knowledgeGraph'])->name('api.knowledge-graph');
+    // GET /api/knowledge-graph?relasi[]=hidupDi&limit=50
+    Route::get('/knowledge-graph', [FaunaController::class, 'knowledgeGraph'])->name('api.knowledge-graph');
+});

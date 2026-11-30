@@ -1,6 +1,6 @@
 # Apache Jena Fuseki — Jejak Fauna
 
-Status saat ini: **Fuseki 6.3.0 dan integrasi Laravel berhasil diuji lokal**.
+Status saat ini: **Fuseki 6.3.0 dan integrasi Laravel berhasil diverifikasi nyata pada localhost**.
 
 Fuseki diunduh dari sumber resmi Apache, checksum SHA-512 diverifikasi, dan diekstrak portable. TDB2 berhasil dibuat dan diisi dengan dataset asli. Laravel berhasil melakukan query ke endpoint Fuseki; fallback parser lokal tetap tersedia melalui feature flag.
 
@@ -49,10 +49,9 @@ $database = Join-Path $runtime 'databases\jejak-fauna'
 New-Item -ItemType Directory -Force -Path $database | Out-Null
 
 # Jalankan server read-only pada localhost menggunakan database TDB2 yang sudah dibuat.
-$locArg = '--loc="' + $database + '"'
 & $java -cp (Join-Path $fusekiHome 'fuseki-server.jar') `
   org.apache.jena.fuseki.main.cmds.FusekiMainCmd `
-  --localhost $locArg /jejak-fauna
+  --localhost "--loc=$database" /jejak-fauna
 ```
 
 Loading awal dilakukan melalui endpoint Graph Store lokal sementara dengan `--update`, kemudian server dihentikan dan dijalankan ulang tanpa `--update`. Jangan mengaktifkan `--update` pada server yang dapat diakses publik.
@@ -95,6 +94,8 @@ LIMIT 5
 ```
 
 Catatan: jumlah triple bukan jumlah fauna. Jumlah fauna harus dihitung berdasarkan struktur resource aktual (`?fauna a jf:Fauna`), lalu dibandingkan dengan hasil audit dataset lokal.
+
+Hasil verifikasi terakhir pada TDB2 project: `3125` triple dan `193` resource `jf:Fauna`. Laravel dengan `FUSEKI_ENABLED=true` mengirim query POST ke endpoint yang sama dan listing API mengembalikan `meta.total=193`.
 
 ## Konfigurasi Laravel setelah Fuseki tersedia
 

@@ -2,6 +2,9 @@
 
 Dokumentasi ini hanya mencakup route API yang benar-benar terdaftar pada aplikasi saat ini. Semua endpoint mengembalikan JSON dan menggunakan dataset `dataset/fauna_kalimantan.ttl` melalui `App\Services\SparqlService`. Jika `FUSEKI_ENABLED=true`, service mengambil RDF melalui SPARQL HTTP dari Fuseki; jika `false`, service memakai parser Turtle lokal sebagai fallback eksplisit.
 
+Semua endpoint dibatasi `60` request per menit per client. Jika batas terlampaui, API mengembalikan HTTP `429`.
+Cache default menggunakan driver file agar API katalog dan rate limiting dapat berjalan tanpa database aplikasi; Fuseki tetap menjadi sumber data RDF saat `FUSEKI_ENABLED=true`.
+
 ## Ringkasan endpoint
 
 | Method | URL | Fungsi |

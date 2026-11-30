@@ -73,6 +73,10 @@ document.querySelector('[data-register-form]')?.addEventListener('submit', async
 async function setupProfile() {
     const root = document.querySelector('[data-profile-panel]');
     if (!root) return;
+    if (!window.__DUMMY_LOGGED_IN__) {
+        window.location.href = '/masuk?redirect=/profil';
+        return;
+    }
     const panels = [...document.querySelectorAll('[data-profile-panel]')];
     const tabs = [...document.querySelectorAll('[data-profile-tab]')];
 

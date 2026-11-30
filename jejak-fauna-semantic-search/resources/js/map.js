@@ -34,9 +34,8 @@ function dotIcon(L, color, emoji = '•', abundance = '') {
 
 function mapOptions(L, node, zoom = 5) {
     const map = L.map(node, { scrollWheelZoom: false, zoomControl: true }).setView(center, zoom);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19,
     }).addTo(map);
     return map;
