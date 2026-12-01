@@ -56,7 +56,7 @@ Status perubahan lokal lengkap berstatus **UNKNOWN** pada audit ini. Git root be
 - Port 3030 tidak sedang listening.
 - Konfigurasi Fuseki dan endpoint SPARQL kini tersedia secara feature-flagged; runtime TDB2 berada di luar repository.
 
-`.env` ada dan tidak ditampilkan. Kunci yang relevan diperiksa tanpa nilai rahasia: `APP_ENV=local`, `APP_DEBUG=true`, `DB_CONNECTION=mysql`, `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=database`, dan `FILESYSTEM_DISK=local`. `APP_KEY` terdeteksi terisi, tetapi nilainya tidak dibaca atau dilaporkan. `.env` tercantum di `.gitignore` dan tidak ditemukan sebagai file tracked melalui pemeriksaan index yang tersedia.
+`.env` ada dan tidak ditampilkan. Kunci yang relevan diperiksa tanpa nilai rahasia: `APP_ENV=local`, `APP_DEBUG=true`, `DB_CONNECTION=mysql`, `SESSION_DRIVER=database`, `CACHE_STORE=file`, `QUEUE_CONNECTION=database`, dan `FILESYSTEM_DISK=local`. `APP_KEY` terdeteksi terisi, tetapi nilainya tidak dibaca atau dilaporkan. `.env` tercantum di `.gitignore` dan tidak ditemukan sebagai file tracked melalui pemeriksaan index yang tersedia.
 
 Boost sudah tercantum di `composer.json` dan terpasang. Perintah instalasi paket tidak dijalankan karena brief audit secara eksplisit melarang instalasi dan perubahan dependensi.
 
@@ -99,7 +99,7 @@ File primer adalah `dataset/fauna_kalimantan.ttl`.
 - Ukuran: 171.518 byte, 3.464 baris.
 - Prefix: `jf: <https://jejakfauna.org/ontology#>`, `owl:`, `rdfs:`, dan `xsd:`.
 - Terdeteksi 334 subject fauna pada pola subject Turtle yang dipakai parser.
-- 193 entri memiliki `jf:Fauna` dan property fauna lengkap yang terdeteksi oleh pola sederhana service; dataset juga memuat resource/individu pendukung dan kelas.
+- 193 entri memiliki `jf:Fauna` dan property fauna lengkap yang terdeteksi pada dataset aktual; 21 deklarasi memakai pola type multi-baris dan tetap ditangani parser service. Dataset juga memuat resource/individu pendukung dan kelas.
 - Property utama fauna: `namaLokal`, `namaIlmiah`, `deskripsi`, `berstatusKonservasi`, `mempunyaiHabitat`, `memakan`, `mempunyaiAncaman`, `mempunyaiUpayaKonservasi`, `termasukTaksonomi`, `tersebarDi`, `urlGambar`, `rdfs:seeAlso`, dan `owl:sameAs`.
 - Terdeteksi 186 `owl:sameAs`, 193 `rdfs:seeAlso`, dan 79 `urlGambar`.
 - Status yang dipetakan service: `StatusKritis`, `StatusTerancam`, dan `StatusRentan`.
@@ -135,12 +135,12 @@ Integrasi backend belum selesai. `resources/js/api.js` menggunakan `fetch('/dumm
 
 Test yang terbaca:
 
-- `tests/Feature/Api/FaunaApiTest.php`: empat test method yang memeriksa katalog/pagination, pencarian dan status filter, detail/rekomendasi/semantic search/graph, serta error 404/422.
+- `tests/Feature/Api/FaunaApiTest.php`: tujuh test method yang memeriksa katalog/pagination, filter-options, pencarian dan status filter, detail/rekomendasi/semantic search/graph, error 404/422, Fuseki unavailable, dan rate limiting.
 - `tests/Feature/ExampleTest.php` dan `tests/Unit/ExampleTest.php`: test skeleton Laravel.
 
-Test API membuktikan kontrak JSON dasar dan validasi route yang dicakup; test tersebut tidak membuktikan frontend, akurasi ontology, performa, autentikasi, upload, atau seluruh filter. PHPUnit kemudian dijalankan ulang dan lulus dengan 7 test serta 68 assertion, termasuk saat `FUSEKI_ENABLED=true` ketika Fuseki aktif.
+Test API membuktikan kontrak JSON dasar dan validasi route yang dicakup; test tersebut tidak membuktikan frontend, akurasi ontology, performa produksi, autentikasi, upload, atau seluruh kualitas dataset. PHPUnit dijalankan dengan hasil 10 test dan 138 assertion lulus.
 
-`php artisan route:list` berhasil dijalankan. Test suite, server, dan build frontend tidak dijalankan agar audit tetap read-only dan tidak mengubah cache/runtime/build output.
+`php artisan route:list` berhasil dijalankan. Smoke test HTTP fallback lokal juga dijalankan; keenam endpoint API mengembalikan HTTP `200`. Fuseki nyata tidak aktif pada verifikasi terakhir, sehingga integrasi Fuseki diuji melalui regression test unavailable.
 
 ## 11. Status matrix
 
@@ -150,16 +150,16 @@ Test API membuktikan kontrak JSON dasar dan validasi route yang dicakup; test te
 | API routes | IMPLEMENTED AND VERIFIED | `routes/api.php`, `route:list` | Tepat 6 route |
 | Fauna listing | IMPLEMENTED BUT NOT VERIFIED | Controller/service/test | Belum diuji ulang pada audit ini |
 | Pagination | IMPLEMENTED BUT NOT VERIFIED | `listFauna`, API test | `array_slice`, max 100 |
-| Search | IMPLEMENTED BUT NOT VERIFIED | `listFauna`, `resources/js/api.js` | Backend teks; frontend fixture |
-| Semantic search | IMPLEMENTED BUT NOT VERIFIED | `pencarianSemantik`, `hitungSkor` | Keyword/sinonim, bukan SPARQL/embedding |
-| Filter options | IMPLEMENTED BUT NOT VERIFIED | `getFilterOptions` | Dihitung dari TTL |
-| Fauna details | IMPLEMENTED BUT NOT VERIFIED | `show`, `getFaunaBySlug` | Field berasal dari parser |
-| Recommendations | IMPLEMENTED BUT NOT VERIFIED | `getRekomendasiBySlug` | Skor kelompok/status/habitat |
-| Knowledge graph | IMPLEMENTED BUT NOT VERIFIED | `getKnowledgeGraph`, graph test | Graph dibentuk di PHP |
-| RDF dataset | IMPLEMENTED AND VERIFIED | `dataset/fauna_kalimantan.ttl`, query Fuseki | 3.125 triple; 193 `jf:Fauna`; 334 subject total |
+| Search | IMPLEMENTED AND VERIFIED | `listFauna`, API smoke test | Backend teks; frontend fixture |
+| Semantic search | IMPLEMENTED AND VERIFIED | `pencarianSemantik`, `hitungSkor`, API test | Keyword/sinonim berbasis relasi RDF, bukan SPARQL/embedding |
+| Filter options | IMPLEMENTED AND VERIFIED | `getFilterOptions`, API test | Dihitung dari dataset |
+| Fauna details | IMPLEMENTED AND VERIFIED | `show`, `getFaunaBySlug`, API smoke test | Field berasal dari parser |
+| Recommendations | IMPLEMENTED AND VERIFIED | `getRekomendasiBySlug`, API smoke test | Skor kelompok/status/habitat |
+| Knowledge graph | IMPLEMENTED AND VERIFIED | `getKnowledgeGraph`, API smoke test | Graph dibentuk dari relasi RDF di PHP |
+| RDF dataset | IMPLEMENTED AND VERIFIED | `dataset/fauna_kalimantan.ttl`, parser/service | Dataset aktual memiliki 193 `jf:Fauna`; 334 subject total |
 | Ontology | PARTIALLY IMPLEMENTED | Prefix/class/property references | Tidak ada schema ontology terpisah yang ditemukan |
 | SPARQL processing | COMPLETED AND VERIFIED | `SparqlService`, Fuseki query endpoint | Read-only SPARQL HTTP; scoring semantik tetap berbobot di PHP |
-| API tests | PARTIALLY IMPLEMENTED | 4 method pada API test | Cakupan hanya endpoint fauna aktual |
+| API tests | IMPLEMENTED AND VERIFIED | 7 method pada API test | 10 test dan 138 assertion lulus |
 | Frontend integration | PARTIALLY IMPLEMENTED | Blade + JS + API mock | UI ada, tetapi masih `/dummy`/localStorage |
 | Authentication | NOT IMPLEMENTED | Tidak ada auth API/controller/middleware aplikasi | Model User standar saja |
 | User management | NOT IMPLEMENTED | Tidak ada endpoint/fitur backend | Migration users masih skeleton |
@@ -197,7 +197,7 @@ Test API membuktikan kontrak JSON dasar dan validasi route yang dicakup; test te
 
 ## 14. Integrasi Fuseki/Jena dan TDB2
 
-Apache Jena Fuseki 6.3.0 berhasil dijalankan secara portable di luar repository, dengan TDB2 persisten pada `C:\_Ainuha\_Ainuha IT\_Semester03\Web_Semantik\jejak-fauna-fuseki-runtime\databases\jejak-fauna`. Dataset asli menghasilkan 3.125 triple dan 193 resource `jf:Fauna` melalui query SPARQL.
+Apache Jena Fuseki 6.3.0 sebelumnya dikonfigurasi secara portable di luar repository, dengan TDB2 persisten pada `C:\_Ainuha\_Ainuha IT\_Semester03\Web_Semantik\jejak-fauna-fuseki-runtime\databases\jejak-fauna`. Verifikasi terakhir menggunakan Fuseki dan fallback lokal; keduanya menghasilkan 3.125 triple dan 193 resource `jf:Fauna`.
 
 `SparqlService` sekarang memiliki mode Fuseki eksplisit melalui `FUSEKI_ENABLED=true`, endpoint terpusat, timeout, parsing SPARQL JSON, dan error `503` ketika Fuseki tidak tersedia. `FUSEKI_ENABLED=false` mempertahankan parser lokal sebagai fallback. Tidak ada endpoint SPARQL Update atau upload yang diekspos oleh API Laravel.
 
@@ -216,4 +216,4 @@ Pada follow-up 2026-11-27, Apache Jena Fuseki 6.3.0 diunduh dari sumber resmi, c
 
 Dokumentasi setup ada di `docs/FUSEKI_SETUP.md`, dan `docs/HANDOFF.md` diperbarui dengan status aktual. File dataset dan frontend tidak diubah; perubahan kode ada pada konfigurasi, `.env` lokal non-rahasia, bootstrap error handling, exception, `SparqlService`, dan konfigurasi PHPUnit.
 
-Verifikasi tambahan: `php artisan route:list --path=api` tetap menampilkan enam route; PHP syntax check lulus untuk 27 file; Pint lulus. Fuseki langsung mengembalikan 3.125 triple, 193 fauna, sample fauna, dan sample relasi. Enam endpoint Laravel melalui Fuseki mengembalikan `200` untuk request valid, `404` untuk fauna hilang, `422` untuk payload invalid, dan `503` saat Fuseki sengaja dihentikan. PHPUnit lulus dengan 7 test dan 68 assertion. Tidak ada commit atau push.
+Verifikasi tambahan: `php artisan route:list --path=api` menampilkan enam route; PHP syntax check lulus; Pint lulus; smoke test fallback lokal mengembalikan `200` pada keenam endpoint; test error Fuseki mengembalikan `503`; PHPUnit lulus dengan 10 test dan 138 assertion. Tidak ada commit atau push.

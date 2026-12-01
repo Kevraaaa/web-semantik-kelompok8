@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Api;
 
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class FaunaApiTest extends TestCase
@@ -69,5 +70,44 @@ class FaunaApiTest extends TestCase
         $this->getJson('/api/knowledge-graph?limit=999')
             ->assertUnprocessable()
             ->assertJsonStructure(['message', 'errors' => ['limit']]);
+    }
+
+    public function test_filter_options_endpoint_returns_dataset_values(): void
+    {
+        $this->getJson('/api/fauna/filter-options')
+            ->assertOk()
+            ->assertJsonStructure([
+                'data' => ['status', 'habitat', 'makanan', 'kelompok', 'ancaman'],
+            ]);
+    }
+
+    public function test_fuseki_unavailable_returns_structured_service_error(): void
+    {
+        config()->set('services.fuseki.enabled', true);
+        Http::fake([
+            'http://localhost:3030/*' => Http::response([], 503),
+        ]);
+
+        $this->getJson('/api/fauna?per_page=1')
+            ->assertServiceUnavailable()
+            ->assertJson([
+                'message' => 'SPARQL service tidak tersedia.',
+                'error' => 'fuseki_unavailable',
+            ]);
+    }
+
+    public function test_api_rate_limit_returns_too_many_requests(): void
+    {
+        $server = ['REMOTE_ADDR' => '198.51.100.42'];
+
+        for ($request = 0; $request < 60; $request++) {
+            $this->withServerVariables($server)
+                ->getJson('/api/fauna?per_page=1')
+                ->assertOk();
+        }
+
+        $this->withServerVariables($server)
+            ->getJson('/api/fauna?per_page=1')
+            ->assertTooManyRequests();
     }
 }

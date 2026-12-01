@@ -52,7 +52,15 @@ document.querySelector('[data-account-toggle]')?.addEventListener('click', (even
     menu?.classList.toggle('hidden', expanded);
 });
 
-let dummyLoggedIn = localStorage.getItem('jf_logged_in') === 'true';
+const authUserKey = 'jf_auth_user';
+let authUser = null;
+try {
+    authUser = JSON.parse(localStorage.getItem(authUserKey) || 'null');
+} catch {
+    authUser = null;
+}
+
+let dummyLoggedIn = Boolean(authUser?.email);
 
 const syncAccount = () => {
     document.querySelectorAll('[data-auth-guest]').forEach((element) => {
@@ -73,10 +81,24 @@ Object.defineProperty(window, '__DUMMY_LOGGED_IN__', {
     },
 });
 
+Object.defineProperty(window, '__DUMMY_USER__', {
+    configurable: true,
+    get: () => authUser,
+    set: (value) => {
+        authUser = value && value.email ? value : null;
+        if (authUser) {
+            localStorage.setItem(authUserKey, JSON.stringify(authUser));
+        } else {
+            localStorage.removeItem(authUserKey);
+        }
+    },
+});
+
 syncAccount();
 
 document.querySelectorAll('[data-logout]').forEach((button) => {
     button.addEventListener('click', () => {
+        window.__DUMMY_USER__ = null;
         window.__DUMMY_LOGGED_IN__ = false;
         window.location.href = '/';
     });

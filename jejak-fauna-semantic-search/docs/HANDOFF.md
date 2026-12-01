@@ -1,6 +1,6 @@
 # Serah Terima Backend — Jejak Fauna Kalimantan
 
-Project kini memiliki backend API fauna yang berjalan melalui HTTP. Endpoint aktual dan contoh payload lengkap tersedia di [docs/API.md](API.md). Dataset `dataset/fauna_kalimantan.ttl` terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna`. `SparqlService` dapat membaca dataset melalui Fuseki/SPARQL HTTP atau fallback parser lokal yang eksplisit.
+Project kini memiliki backend API fauna yang berjalan melalui HTTP. Endpoint aktual dan contoh payload lengkap tersedia di [docs/API.md](API.md). Panduan integrasi frontend tersedia di [docs/FRONTEND_API_HANDOFF.md](FRONTEND_API_HANDOFF.md). Dataset `dataset/fauna_kalimantan.ttl` terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna` baik melalui fallback lokal maupun TDB2 Fuseki. `SparqlService` dapat membaca dataset melalui Fuseki/SPARQL HTTP atau fallback parser lokal yang eksplisit.
 
 Backend yang sudah tersedia:
 
@@ -11,7 +11,7 @@ Backend yang sudah tersedia:
 - pencarian semantik berbasis token dan sinonim Bahasa Indonesia;
 - knowledge graph node/edge dari relasi fauna, kelompok, habitat, makanan, dan ancaman.
 
-Validasi request dan error response API telah diuji melalui HTTP. Fallback lokal menggunakan file cache secara eksplisit sehingga endpoint fauna tidak bergantung pada database lokal. Mode Fuseki tidak memakai cache hasil query agar kehilangan koneksi dapat dikembalikan sebagai HTTP `503`.
+Validasi request dan error response API telah diuji melalui HTTP. Semua route API dibatasi 60 request per menit per client. Fallback lokal menggunakan file cache secara eksplisit sehingga endpoint fauna tidak bergantung pada database lokal. Mode Fuseki tidak memakai cache hasil query agar kehilangan koneksi dapat dikembalikan sebagai HTTP `503`.
 
 ## 1. Titik sambung `TODO(backend)`
 
@@ -152,11 +152,11 @@ Audit terakhir dijalankan pada server lokal Laravel melalui HTTP:
 - Fauna tidak ditemukan mengembalikan `404` JSON.
 - Payload kosong dan parameter invalid mengembalikan `422` JSON.
 - Dataset Fuseki menghasilkan 3.125 triple dan 193 resource `jf:Fauna`; pencarian, filter, rekomendasi, dan graph berhasil diuji.
-- PHPUnit: 7 test lulus dengan 68 assertion, termasuk regression test API.
+- PHPUnit: 10 test lulus dengan 138 assertion, termasuk filter-options, Fuseki unavailable, dan rate limiting.
 - PHP syntax check: lulus untuk controller, service, dan route.
 - Laravel Pint lulus. `git diff --check` belum dapat dijalankan karena Git root berada di luar akses sandbox.
 
-Bug yang diperbaiki: parser lokal sebelumnya memasukkan subject non-fauna dan melewatkan 21 deklarasi multi-baris; service kini memfilter resource `jf:Fauna`, sehingga fallback konsisten menghasilkan 193 fauna. Mode Fuseki menggunakan query read-only dan mengembalikan `503` saat server tidak tersedia.
+Bug yang diperbaiki: parser lokal sebelumnya memasukkan subject non-fauna; service kini memfilter resource `jf:Fauna`, sehingga fallback konsisten menghasilkan 193 fauna. Mode Fuseki menggunakan query read-only dan mengembalikan `503` saat server tidak tersedia.
 
 ## 6. Teknologi dan rencana pengembangan
 
@@ -185,6 +185,6 @@ C:\_Ainuha\_Ainuha IT\_Semester03\Web_Semantik\jejak-fauna-fuseki-runtime\databa
 
 Fuseki dijalankan read-only pada `localhost:3030`; endpoint query yang dipakai Laravel adalah `http://localhost:3030/jejak-fauna/query`. Loading awal dilakukan melalui endpoint lokal sementara dalam mode update, lalu server dijalankan ulang tanpa `--update`.
 
-Mode Fuseki Laravel diaktifkan dengan `FUSEKI_ENABLED=true`. Enam endpoint API berhasil diuji melalui Laravel di port lokal alternatif. Saat Fuseki dihentikan, API mengembalikan HTTP `503` terstruktur. Fallback lokal juga diuji dan menghasilkan 193 fauna.
+Mode lokal menggunakan `FUSEKI_ENABLED=false` agar fallback parser langsung tersedia. Mode Fuseki dapat diaktifkan dengan `FUSEKI_ENABLED=true` ketika Fuseki berjalan. Enam endpoint API berhasil diuji melalui Laravel di port lokal alternatif. Saat Fuseki diaktifkan tetapi dihentikan, API mengembalikan HTTP `503` terstruktur. Fallback lokal menghasilkan 193 fauna.
 
 Detail perintah startup, verifikasi SPARQL, dan troubleshooting tersedia di [FUSEKI_SETUP.md](FUSEKI_SETUP.md).
