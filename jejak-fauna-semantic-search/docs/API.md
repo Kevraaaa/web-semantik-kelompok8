@@ -1,6 +1,10 @@
 # Jejak Fauna API
 
+<<<<<<< HEAD
 Dokumentasi ini mencakup route API yang terdaftar pada aplikasi. Endpoint fauna menjalankan SPARQL melalui RDFLib pada `dataset/fauna_kalimantan.ttl`; Laravel memanggil adapter `scripts/rdf_semantic.py`. Validasi membaca `dataset/JejakFauna_Ontology_Final.owl` sebagai OWL/XML dengan XML parser, bukan parser RDF/XML.
+=======
+Dokumentasi ini hanya mencakup route API yang benar-benar terdaftar pada aplikasi saat ini. Semua endpoint mengembalikan JSON dan menggunakan dataset `dataset/fauna_kalimantan.ttl` melalui `App\Services\SparqlService`. Jika `FUSEKI_ENABLED=true`, service mengambil RDF melalui SPARQL HTTP dari Fuseki; jika `false`, service memakai parser Turtle lokal sebagai fallback eksplisit.
+>>>>>>> 0457008e3aaf681d118ff84b8be0f8109b4a02e5
 
 ## Ringkasan endpoint
 
@@ -27,7 +31,7 @@ Validasi gagal menggunakan HTTP `422` dengan bentuk umum:
 
 ## `GET /api/fauna`
 
-Mengambil katalog fauna dari Turtle dengan pencarian teks, filter ontologi, dan paginasi.
+Mengambil katalog fauna dari resource `jf:Fauna` dengan pencarian teks, filter property RDF, dan paginasi.
 
 Query parameters:
 
@@ -141,7 +145,11 @@ Slug yang tidak ada menghasilkan `404` dengan format error detail fauna; `limit`
 
 ## `POST /api/pencarian-semantik`
 
+<<<<<<< HEAD
 Mencari fauna dengan mencocokkan istilah query terhadap literal nama/deskripsi serta objek relasi RDF (habitat, makanan, ancaman, wilayah, upaya konservasi, status, dan kelompok). Relasi yang cocok dikembalikan pada `alasan_kecocokan`. Token query juga ditoleransi terhadap typo kecil.
+=======
+Mencari fauna berdasarkan token, sinonim habitat/makanan/status/kelompok, nama, dan deskripsi dari data RDF yang sudah dimuat melalui Fuseki atau fallback lokal. Pengambilan data dilakukan dari resource/property dataset; scoring semantik masih berupa aturan berbobot di PHP, bukan embedding atau reasoner.
+>>>>>>> 0457008e3aaf681d118ff84b8be0f8109b4a02e5
 
 Request JSON wajib:
 
@@ -244,6 +252,7 @@ Nilai relasi atau limit yang tidak valid menghasilkan `422`.
 ## Sumber data dan batasan
 
 - Sumber data: `dataset/fauna_kalimantan.ttl`.
+<<<<<<< HEAD
 - Laravel menjalankan RDFLib `7.6.0` sebagai subprocess dan seluruh pengambilan katalog, pencarian semantik, detail, rekomendasi, graph, serta filter menggunakan query SPARQL terhadap Turtle.
 - OWL/XML hanya dipakai untuk validasi vocabulary dan constraint. Dataset tidak diubah atau dipaksakan menjadi RDF/XML.
 - Koordinat peta dibaca dari properti WGS84 `geo:lat` dan `geo:long` pada individu fauna. Koordinat kosong, non-finite, atau di luar rentang latitude/longitude dikembalikan sebagai `null` dan tidak dijadikan marker. Dataset saat ini belum memuat koordinat fauna valid, sehingga marker fauna tidak ditampilkan sampai data ditambahkan.
@@ -261,3 +270,11 @@ python -m pip install -r requirements.txt
 ```
 
 Secara default Laravel menjalankan `python`, membaca file dataset/ontology di folder `dataset`, dan memberi waktu operasi maksimal 30 detik. Atur `RDF_PYTHON_BINARY`, `RDF_DATASET_PATH`, `RDF_ONTOLOGY_PATH`, atau `RDF_TIMEOUT` pada environment deployment jika lokasi/runtime berbeda.
+=======
+- Dataset terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna`.
+- Mode Fuseki menggunakan query SPARQL HTTP read-only pada endpoint yang dikonfigurasi; hasil tidak dicache agar kegagalan Fuseki segera terlihat sebagai `503`.
+- Mode fallback lokal menggunakan parser Turtle dan cache file Laravel selama 1 jam.
+- Jika Fuseki aktif tetapi tidak tersedia, API mengembalikan `503` dengan `error: fuseki_unavailable`, bukan diam-diam beralih ke parser lokal.
+- Konfigurasi Fuseki: `FUSEKI_ENABLED`, `FUSEKI_URL`, `FUSEKI_DATASET`, `FUSEKI_QUERY_ENDPOINT`, dan `FUSEKI_TIMEOUT`.
+- Endpoint laporan warga, autentikasi, favorit, profil, moderasi, sebaran GeoJSON, dan perbandingan belum terdaftar pada route API saat ini.
+>>>>>>> 0457008e3aaf681d118ff84b8be0f8109b4a02e5

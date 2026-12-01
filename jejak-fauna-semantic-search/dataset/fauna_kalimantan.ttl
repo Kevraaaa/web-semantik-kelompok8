@@ -12,11 +12,13 @@ jf:AdeleanaForcarti a jf:Fauna ;
     jf:memakan jf:DetritusOrganikDanSeranggaAir ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:SungaiDanRawaAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Adeleana forcarti"^^xsd:string ;
-    jf:namaLokal "Adeleana forcarti"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Gecarcinucidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:AetobatusFlagellum a jf:Fauna ;
     rdfs:label "Longheaded eagle ray"^^xsd:string ;
@@ -27,6 +29,7 @@ jf:AetobatusFlagellum a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Aetobatus flagellum"^^xsd:string ;
     jf:namaLokal "Longheaded eagle ray"^^xsd:string ;
@@ -43,6 +46,7 @@ jf:AetomylaeusVespertilio a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Aetomylaeus vespertilio"^^xsd:string ;
     jf:namaLokal "Ornate eagle ray"^^xsd:string ;
@@ -59,11 +63,13 @@ jf:AmphicnemisMadelenae a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Amphicnemis madelenae"^^xsd:string ;
-    jf:namaLokal "Amphicnemis madelenae"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Coenagrionidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:AmphicnemisMariae a jf:Fauna ;
     rdfs:label "Amphicnemis mariae"^^xsd:string ;
@@ -74,11 +80,13 @@ jf:AmphicnemisMariae a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Amphicnemis mariae"^^xsd:string ;
-    jf:namaLokal "Amphicnemis mariae"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Coenagrionidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:AmphicnemisPandanicola a jf:Fauna ;
     rdfs:label "Amphicnemis pandanicola"^^xsd:string ;
@@ -89,11 +97,13 @@ jf:AmphicnemisPandanicola a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Amphicnemis pandanicola"^^xsd:string ;
-    jf:namaLokal "Amphicnemis pandanicola"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Coenagrionidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:AnsoniaLatidisca a jf:Amfibi,
         jf:Fauna ;
@@ -105,11 +115,13 @@ jf:AnsoniaLatidisca a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ansonia latidisca"^^xsd:string ;
-    jf:namaLokal "Ansonia latidisca"^^xsd:string ;
+    jf:namaLokal "Bornean Rainbow Toad"^^xsd:string ;
     jf:termasukTaksonomi jf:Bufonidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:AonyxCinereus a jf:Fauna,
         jf:Mamalia ;
@@ -121,11 +133,13 @@ jf:AonyxCinereus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Aonyx cinereus"^^xsd:string ;
     jf:namaLokal "sero ambrang"^^xsd:string ;
     jf:termasukTaksonomi jf:AonyxGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ArachnothelphusaMelanippe a jf:Fauna ;
     rdfs:label "Arachnothelphusa melanippe"^^xsd:string ;
@@ -136,11 +150,13 @@ jf:ArachnothelphusaMelanippe a jf:Fauna ;
     jf:memakan jf:DetritusOrganikDanSeranggaAir ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:SungaiDanRawaAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Arachnothelphusa melanippe"^^xsd:string ;
-    jf:namaLokal "Arachnothelphusa melanippe"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Gecarcinucidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ArctictisBinturong a jf:Fauna,
         jf:Mamalia ;
@@ -152,6 +168,7 @@ jf:ArctictisBinturong a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:LahanPerdu ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Arctictis binturong"^^xsd:string ;
     jf:namaLokal "binturong"^^xsd:string ;
@@ -168,6 +185,7 @@ jf:BalantiocheilosMelanopterus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Balantiocheilos melanopterus"^^xsd:string ;
     jf:namaLokal "Ikan balashark"^^xsd:string ;
@@ -184,11 +202,13 @@ jf:BalitoropsisOphiolepis a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Balitoropsis ophiolepis"^^xsd:string ;
-    jf:namaLokal "Balitoropsis ophiolepis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:HillstreamLoach ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BarbodesBunau a jf:Fauna ;
     rdfs:label "Barbodes bunau"^^xsd:string ;
@@ -199,11 +219,13 @@ jf:BarbodesBunau a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMalinau ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Barbodes bunau"^^xsd:string ;
-    jf:namaLokal "Barbodes bunau"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Cyprinidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BarbourulaKalimantanensis a jf:Amfibi,
         jf:Fauna ;
@@ -215,11 +237,15 @@ jf:BarbourulaKalimantanensis a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMelawi,
+        jf:SungaiMendawai,
+        jf:SungaiSeruyan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Barbourula kalimantanensis"^^xsd:string ;
     jf:namaLokal "Katak kepala-pipih kalimantan"^^xsd:string ;
     jf:termasukTaksonomi jf:Bombinatoridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BatagurBorneoensis a jf:Fauna,
         jf:Reptil ;
@@ -231,11 +257,13 @@ jf:BatagurBorneoensis a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Batagur borneoensis"^^xsd:string ;
     jf:namaLokal "Tuntong laut"^^xsd:string ;
     jf:termasukTaksonomi jf:BatagurGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaAlbimarginata a jf:Fauna ;
     rdfs:label "Betta albimarginata"^^xsd:string ;
@@ -246,11 +274,13 @@ jf:BettaAlbimarginata a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiSebuku ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta albimarginata"^^xsd:string ;
-    jf:namaLokal "Betta albimarginata"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaAntoni a jf:Fauna ;
     rdfs:label "Betta antoni"^^xsd:string ;
@@ -261,11 +291,13 @@ jf:BettaAntoni a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta antoni"^^xsd:string ;
-    jf:namaLokal "Betta antoni"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaBreviobesa a jf:Fauna ;
     rdfs:label "Betta breviobesa"^^xsd:string ;
@@ -276,11 +308,13 @@ jf:BettaBreviobesa a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta breviobesa"^^xsd:string ;
-    jf:namaLokal "Betta breviobesa"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaBrownorum a jf:Fauna ;
     rdfs:label "Betta brownorum"^^xsd:string ;
@@ -291,11 +325,13 @@ jf:BettaBrownorum a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta brownorum"^^xsd:string ;
-    jf:namaLokal "Betta brownorum"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaChannoides a jf:Fauna ;
     rdfs:label "Betta channoides"^^xsd:string ;
@@ -306,9 +342,10 @@ jf:BettaChannoides a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta channoides"^^xsd:string ;
-    jf:namaLokal "Betta channoides"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Betta%20channoides%20female%2009-07-2025.jpg"^^xsd:anyURI .
@@ -322,9 +359,10 @@ jf:BettaDimidiata a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta dimidiata"^^xsd:string ;
-    jf:namaLokal "Betta dimidiata"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Betta%20dimidiata%20M005.jpg"^^xsd:anyURI .
@@ -338,11 +376,14 @@ jf:BettaFoerschi a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiJelai,
+        jf:SungaiKahayan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta foerschi"^^xsd:string ;
-    jf:namaLokal "Betta foerschi"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaHendra a jf:Fauna ;
     rdfs:label "Betta hendra"^^xsd:string ;
@@ -353,11 +394,13 @@ jf:BettaHendra a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiSebangau ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta hendra"^^xsd:string ;
-    jf:namaLokal "Betta hendra"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaLehi a jf:Fauna ;
     rdfs:label "Betta lehi"^^xsd:string ;
@@ -368,11 +411,13 @@ jf:BettaLehi a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta lehi"^^xsd:string ;
-    jf:namaLokal "Betta lehi"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaMandor a jf:Fauna ;
     rdfs:label "Betta mandor"^^xsd:string ;
@@ -383,11 +428,13 @@ jf:BettaMandor a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta mandor"^^xsd:string ;
-    jf:namaLokal "Betta mandor"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaMidas a jf:Fauna ;
     rdfs:label "Betta midas"^^xsd:string ;
@@ -398,11 +445,13 @@ jf:BettaMidas a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta midas"^^xsd:string ;
-    jf:namaLokal "Betta midas"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaPatoti a jf:Fauna ;
     rdfs:label "Betta patoti"^^xsd:string ;
@@ -413,11 +462,13 @@ jf:BettaPatoti a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta patoti"^^xsd:string ;
-    jf:namaLokal "Betta patoti"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaPinguis a jf:Fauna ;
     rdfs:label "Betta pinguis"^^xsd:string ;
@@ -428,11 +479,13 @@ jf:BettaPinguis a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta pinguis"^^xsd:string ;
-    jf:namaLokal "Betta pinguis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaRutilans a jf:Fauna ;
     rdfs:label "Betta rutilans"^^xsd:string ;
@@ -443,11 +496,13 @@ jf:BettaRutilans a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta rutilans"^^xsd:string ;
-    jf:namaLokal "Betta rutilans"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BettaSimorum a jf:Fauna ;
     rdfs:label "Betta simorum"^^xsd:string ;
@@ -458,9 +513,10 @@ jf:BettaSimorum a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta simorum"^^xsd:string ;
-    jf:namaLokal "Betta simorum"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Betta%20simorum%20male1.jpg"^^xsd:anyURI .
@@ -474,9 +530,10 @@ jf:BettaUberis a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiSampit ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Betta uberis"^^xsd:string ;
-    jf:namaLokal "Betta uberis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:BettaGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Betta%20uberis.jpg"^^xsd:anyURI .
@@ -491,6 +548,7 @@ jf:BosJavanicus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:Hutan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Bos javanicus"^^xsd:string ;
     jf:namaLokal "Banteng"^^xsd:string ;
@@ -507,11 +565,13 @@ jf:BrachygoniaOphelia a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Brachygonia ophelia"^^xsd:string ;
-    jf:namaLokal "Brachygonia ophelia"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Libellulidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BrachygoniaPuella a jf:Fauna ;
     rdfs:label "Brachygonia puella"^^xsd:string ;
@@ -522,11 +582,13 @@ jf:BrachygoniaPuella a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Brachygonia puella"^^xsd:string ;
-    jf:namaLokal "Brachygonia puella"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Libellulidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:BrevitrygonHeterura a jf:Fauna ;
     rdfs:label "Pari toka-toka"^^xsd:string ;
@@ -537,6 +599,7 @@ jf:BrevitrygonHeterura a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Brevitrygon heterura"^^xsd:string ;
     jf:namaLokal "Pari toka-toka"^^xsd:string ;
@@ -553,11 +616,13 @@ jf:BrotiaPageli a jf:Fauna ;
     jf:memakan jf:AlgaDanMikroorganisme ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanPayauKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Brotia pageli"^^xsd:string ;
-    jf:namaLokal "Brotia pageli"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Pachychilidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:CarcharhinusAlbimarginatus a jf:Fauna ;
     rdfs:label "Carcharhinus albimarginatus"^^xsd:string ;
@@ -568,9 +633,10 @@ jf:CarcharhinusAlbimarginatus a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Carcharhinus albimarginatus"^^xsd:string ;
-    jf:namaLokal "Carcharhinus albimarginatus"^^xsd:string ;
+    jf:namaLokal "Silvertip Shark"^^xsd:string ;
     jf:termasukTaksonomi jf:CarcharhinusGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Silvertip%20shark.jpg"^^xsd:anyURI .
@@ -584,6 +650,7 @@ jf:CarcharhinusBorneensis a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Carcharhinus borneensis"^^xsd:string ;
     jf:namaLokal "Hiu kalimantan"^^xsd:string ;
@@ -600,6 +667,7 @@ jf:CarcharhinusHemiodon a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Carcharhinus hemiodon"^^xsd:string ;
     jf:namaLokal "Pondicherry shark"^^xsd:string ;
@@ -617,6 +685,7 @@ jf:CatopumaBadia a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Catopuma badia"^^xsd:string ;
     jf:namaLokal "Kucing merah"^^xsd:string ;
@@ -627,16 +696,19 @@ jf:CatopumaBadia a jf:Fauna,
 jf:CaudiculatusCaudiculatus a jf:Fauna ;
     rdfs:label "Caudiculatus caudiculatus"^^xsd:string ;
     rdfs:seeAlso <https://www.iucnredlist.org/species/173112/279203639> ;
+    owl:sameAs <https://jejakfauna.org/data-tidak-ada/wikidata/CaudiculatusCaudiculatus> ;  # data tidak ada
     jf:berstatusKonservasi jf:StatusRentan ;
     jf:deskripsi "Spesies satwa langka dari kelas Bivalvia yang berhabitat di wilayah Kalimantan."^^xsd:string ;
     jf:memakan jf:PlanktonDanPartikelOrganik ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:DasarSungaiAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Caudiculatus caudiculatus"^^xsd:string ;
-    jf:namaLokal "Caudiculatus caudiculatus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:CaudiculatusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:CephaloscylliumSarawakensis a jf:Fauna ;
     rdfs:label "Sarawak pygmy swellshark"^^xsd:string ;
@@ -647,11 +719,13 @@ jf:CephaloscylliumSarawakensis a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Cephaloscyllium sarawakensis"^^xsd:string ;
     jf:namaLokal "Sarawak pygmy swellshark"^^xsd:string ;
     jf:termasukTaksonomi jf:CephaloscylliumGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ChacaSerica a jf:Fauna ;
     rdfs:label "Chaca serica"^^xsd:string ;
@@ -662,11 +736,13 @@ jf:ChacaSerica a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Chaca serica"^^xsd:string ;
-    jf:namaLokal "Chaca serica"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Chacidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ChendolLubricus a jf:Fauna ;
     rdfs:label "Chendol lubricus"^^xsd:string ;
@@ -677,11 +753,13 @@ jf:ChendolLubricus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Chendol lubricus"^^xsd:string ;
-    jf:namaLokal "Chendol lubricus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Chaudhuriidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ChiloscylliumIndicum a jf:Fauna ;
     rdfs:label "Slender bamboo shark"^^xsd:string ;
@@ -692,6 +770,7 @@ jf:ChiloscylliumIndicum a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Chiloscyllium indicum"^^xsd:string ;
     jf:namaLokal "Slender bamboo shark"^^xsd:string ;
@@ -708,11 +787,13 @@ jf:ClariasKapuasensis a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Clarias kapuasensis"^^xsd:string ;
-    jf:namaLokal "Clarias kapuasensis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:AirbreathingCatfish ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ClariasPseudonieuhofii a jf:Fauna ;
     rdfs:label "Clarias pseudonieuhofii"^^xsd:string ;
@@ -723,11 +804,14 @@ jf:ClariasPseudonieuhofii a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:DanauSentarum,
+        jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Clarias pseudonieuhofii"^^xsd:string ;
-    jf:namaLokal "Clarias pseudonieuhofii"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:AirbreathingCatfish ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ClupeichthysBleekeri a jf:Fauna ;
     rdfs:label "Clupeichthys bleekeri"^^xsd:string ;
@@ -738,11 +822,13 @@ jf:ClupeichthysBleekeri a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Clupeichthys bleekeri"^^xsd:string ;
-    jf:namaLokal "Clupeichthys bleekeri"^^xsd:string ;
+    jf:namaLokal "Kapuas River Sprat"^^xsd:string ;
     jf:termasukTaksonomi jf:ClupeichthysGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ColumbaArgentina a jf:Burung,
         jf:Fauna ;
@@ -754,6 +840,7 @@ jf:ColumbaArgentina a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Columba argentina"^^xsd:string ;
     jf:namaLokal "merpati-hutan perak"^^xsd:string ;
@@ -771,53 +858,64 @@ jf:CrocodylusSiamensis a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:Danau ;
+    jf:mempunyaiLokasi jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Crocodylus siamensis"^^xsd:string ;
     jf:namaLokal "Buaya Siam"^^xsd:string ;
     jf:termasukTaksonomi jf:CrocodylusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:CtenodesmaBersinara a jf:Fauna ;
     rdfs:label "Ctenodesma bersinara"^^xsd:string ;
     rdfs:seeAlso <https://www.iucnredlist.org/species/273524681/273526517> ;
+    owl:sameAs <https://jejakfauna.org/data-tidak-ada/wikidata/CtenodesmaBersinara> ;  # data tidak ada
     jf:berstatusKonservasi jf:StatusRentan ;
     jf:deskripsi "Spesies satwa langka dari kelas Bivalvia yang berhabitat di wilayah Kalimantan."^^xsd:string ;
     jf:memakan jf:PlanktonDanPartikelOrganik ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:DasarSungaiAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiPawan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ctenodesma bersinara"^^xsd:string ;
-    jf:namaLokal "Ctenodesma bersinara"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:CtenodesmaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:CtenodesmaBorneensis a jf:Fauna ;
     rdfs:label "Ctenodesma borneensis"^^xsd:string ;
     rdfs:seeAlso <https://www.iucnredlist.org/species/173117/150733086> ;
+    owl:sameAs <https://jejakfauna.org/data-tidak-ada/wikidata/CtenodesmaBorneensis> ;  # data tidak ada
     jf:berstatusKonservasi jf:StatusRentan ;
     jf:deskripsi "Spesies satwa langka dari kelas Bivalvia yang berhabitat di wilayah Kalimantan."^^xsd:string ;
     jf:memakan jf:PlanktonDanPartikelOrganik ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:DasarSungaiAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ctenodesma borneensis"^^xsd:string ;
-    jf:namaLokal "Ctenodesma borneensis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:CtenodesmaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:CtenodesmaScheibeneri a jf:Fauna ;
     rdfs:label "Ctenodesma scheibeneri"^^xsd:string ;
     rdfs:seeAlso <https://www.iucnredlist.org/species/277120808/289634967> ;
+    owl:sameAs <https://jejakfauna.org/data-tidak-ada/wikidata/CtenodesmaScheibeneri> ;  # data tidak ada
     jf:berstatusKonservasi jf:StatusRentan ;
     jf:deskripsi "Spesies satwa langka dari kelas Bivalvia yang berhabitat di wilayah Kalimantan."^^xsd:string ;
     jf:memakan jf:PlanktonDanPartikelOrganik ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:DasarSungaiAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMentaya ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ctenodesma scheibeneri"^^xsd:string ;
-    jf:namaLokal "Ctenodesma scheibeneri"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:CtenodesmaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:CynogaleBennettii a jf:Fauna,
         jf:Mamalia ;
@@ -829,6 +927,7 @@ jf:CynogaleBennettii a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:Rawa ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Cynogale bennettii"^^xsd:string ;
     jf:namaLokal "Musang air"^^xsd:string ;
@@ -846,6 +945,7 @@ jf:CyornisCaerulatus a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Cyornis caerulatus"^^xsd:string ;
     jf:namaLokal "sikatan biru-langit"^^xsd:string ;
@@ -863,6 +963,7 @@ jf:DiplogaleHosei a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Diplogale hosei"^^xsd:string ;
     jf:namaLokal "Musang gunung"^^xsd:string ;
@@ -873,16 +974,19 @@ jf:DiplogaleHosei a jf:Fauna,
 jf:DiscomyaRadulosa a jf:Fauna ;
     rdfs:label "Discomya radulosa"^^xsd:string ;
     rdfs:seeAlso <https://www.iucnredlist.org/species/173119/289634647> ;
+    owl:sameAs <https://jejakfauna.org/data-tidak-ada/wikidata/DiscomyaRadulosa> ;  # data tidak ada
     jf:berstatusKonservasi jf:StatusRentan ;
     jf:deskripsi "Spesies satwa langka dari kelas Bivalvia yang berhabitat di wilayah Kalimantan."^^xsd:string ;
     jf:memakan jf:PlanktonDanPartikelOrganik ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:DasarSungaiAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Discomya radulosa"^^xsd:string ;
-    jf:namaLokal "Discomya radulosa"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:DiscomyaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:DrepanostictaDrusilla a jf:Fauna ;
     rdfs:label "Drepanosticta drusilla"^^xsd:string ;
@@ -893,11 +997,13 @@ jf:DrepanostictaDrusilla a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Drepanosticta drusilla"^^xsd:string ;
-    jf:namaLokal "Drepanosticta drusilla"^^xsd:string ;
+    jf:namaLokal "Capung jarum"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Platystictidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://upload.wikimedia.org/wikipedia/commons/9/9f/Drepanosticta_carmichaeli_%28Laidlaw%2C1915%29_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"^^xsd:anyURI .
 
 jf:ElephasMaximus a jf:Fauna,
         jf:Mamalia ;
@@ -909,6 +1015,7 @@ jf:ElephasMaximus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:Hutan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Elephas maximus"^^xsd:string ;
     jf:namaLokal "Gajah Asia"^^xsd:string ;
@@ -925,9 +1032,10 @@ jf:EllopostomaMegalomycter a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ellopostoma megalomycter"^^xsd:string ;
-    jf:namaLokal "Ellopostoma megalomycter"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Ellopostomatidae ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Ellopostoma%20megalomycter.jpg"^^xsd:anyURI .
@@ -935,16 +1043,19 @@ jf:EllopostomaMegalomycter a jf:Fauna ;
 jf:ElongariaTrompi a jf:Fauna ;
     rdfs:label "Elongaria trompi"^^xsd:string ;
     rdfs:seeAlso <https://www.iucnredlist.org/species/277133255/279203654> ;
+    owl:sameAs <https://jejakfauna.org/data-tidak-ada/wikidata/ElongariaTrompi> ;  # data tidak ada
     jf:berstatusKonservasi jf:StatusRentan ;
     jf:deskripsi "Spesies satwa langka dari kelas Bivalvia yang berhabitat di wilayah Kalimantan."^^xsd:string ;
     jf:memakan jf:PlanktonDanPartikelOrganik ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:DasarSungaiAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Elongaria trompi"^^xsd:string ;
-    jf:namaLokal "Elongaria trompi"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ElongariaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:EncheloclariasMedialis a jf:Fauna ;
     rdfs:label "Encheloclarias medialis"^^xsd:string ;
@@ -955,11 +1066,13 @@ jf:EncheloclariasMedialis a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMentaya ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Encheloclarias medialis"^^xsd:string ;
-    jf:namaLokal "Encheloclarias medialis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:AirbreathingCatfish ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:EusphyraBlochii a jf:Ikan,
         jf:Fauna ;
@@ -971,6 +1084,7 @@ jf:EusphyraBlochii a jf:Ikan,
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKahayan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Eusphyra blochii"^^xsd:string ;
     jf:namaLokal "Cucut ronggeng"^^xsd:string ;
@@ -987,11 +1101,13 @@ jf:FluvitrygonKittipongi a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Fluvitrygon kittipongi"^^xsd:string ;
-    jf:namaLokal "Fluvitrygon kittipongi"^^xsd:string ;
+    jf:namaLokal "Roughback Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:Dasyatidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:FluvitrygonOxyrhynchus a jf:Fauna ;
     rdfs:label "Fluvitrygon oxyrhynchus"^^xsd:string ;
@@ -1002,11 +1118,14 @@ jf:FluvitrygonOxyrhynchus a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas,
+        jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Fluvitrygon oxyrhynchus"^^xsd:string ;
-    jf:namaLokal "Fluvitrygon oxyrhynchus"^^xsd:string ;
+    jf:namaLokal "Marbled Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:FluvitrygonGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:FluvitrygonSignifer a jf:Fauna ;
     rdfs:label "Fluvitrygon signifer"^^xsd:string ;
@@ -1017,11 +1136,15 @@ jf:FluvitrygonSignifer a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiBarito,
+        jf:SungaiKahayan,
+        jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Fluvitrygon signifer"^^xsd:string ;
-    jf:namaLokal "Fluvitrygon signifer"^^xsd:string ;
+    jf:namaLokal "White-edge Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:FluvitrygonGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:GlyptothoraxExodon a jf:Fauna ;
     rdfs:label "Glyptothorax exodon"^^xsd:string ;
@@ -1032,11 +1155,13 @@ jf:GlyptothoraxExodon a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Glyptothorax exodon"^^xsd:string ;
-    jf:namaLokal "Glyptothorax exodon"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:GlyptothoraxGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:GryllacrisBarabensis a jf:Fauna ;
     rdfs:label "Gryllacris barabensis"^^xsd:string ;
@@ -1047,11 +1172,13 @@ jf:GryllacrisBarabensis a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Gryllacris barabensis"^^xsd:string ;
-    jf:namaLokal "Gryllacris barabensis"^^xsd:string ;
+    jf:namaLokal "Barabei Raspy Cricket"^^xsd:string ;
     jf:termasukTaksonomi jf:GryllacrisGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:GymnuraPoecilura a jf:Fauna ;
     rdfs:label "Longtail butterfly ray"^^xsd:string ;
@@ -1062,6 +1189,7 @@ jf:GymnuraPoecilura a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Gymnura poecilura"^^xsd:string ;
     jf:namaLokal "Longtail butterfly ray"^^xsd:string ;
@@ -1078,11 +1206,13 @@ jf:GymnuraZonura a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Gymnura zonura"^^xsd:string ;
-    jf:namaLokal "Gymnura zonura"^^xsd:string ;
+    jf:namaLokal "Zonetail Butterfly Ray"^^xsd:string ;
     jf:termasukTaksonomi jf:Gymnuridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:HarpactesOrrhophaeus a jf:Burung,
         jf:Fauna ;
@@ -1094,6 +1224,7 @@ jf:HarpactesOrrhophaeus a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Harpactes orrhophaeus"^^xsd:string ;
     jf:namaLokal "Luntur tunggir-coklat"^^xsd:string ;
@@ -1110,11 +1241,13 @@ jf:HeliaeschnaBartelsi a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Heliaeschna bartelsi"^^xsd:string ;
-    jf:namaLokal "Heliaeschna bartelsi"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Aeshnidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:HeliogomphusBlandulus a jf:Fauna ;
     rdfs:label "Heliogomphus blandulus"^^xsd:string ;
@@ -1125,11 +1258,13 @@ jf:HeliogomphusBlandulus a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Heliogomphus blandulus"^^xsd:string ;
-    jf:namaLokal "Heliogomphus blandulus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Gomphidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:HemirhamphodonKecil a jf:Fauna ;
     rdfs:label "Hemirhamphodon kecil"^^xsd:string ;
@@ -1140,11 +1275,13 @@ jf:HemirhamphodonKecil a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hemirhamphodon kecil"^^xsd:string ;
-    jf:namaLokal "Hemirhamphodon kecil"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Hemiramphidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:HeosemysSpinosa a jf:Fauna,
         jf:Reptil ;
@@ -1156,6 +1293,7 @@ jf:HeosemysSpinosa a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Heosemys spinosa"^^xsd:string ;
     jf:namaLokal "Spiny turtle"^^xsd:string ;
@@ -1172,6 +1310,7 @@ jf:HimanturaUndulata a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Himantura undulata"^^xsd:string ;
     jf:namaLokal "honeycomb whipray"^^xsd:string ;
@@ -1188,6 +1327,7 @@ jf:HippocampusBarbouri a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hippocampus barbouri"^^xsd:string ;
     jf:namaLokal "Kuda laut barbour"^^xsd:string ;
@@ -1204,6 +1344,7 @@ jf:HippocampusComes a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hippocampus comes"^^xsd:string ;
     jf:namaLokal "Kuda laut ekor harimau"^^xsd:string ;
@@ -1220,6 +1361,7 @@ jf:HippocampusTrimaculatus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hippocampus trimaculatus"^^xsd:string ;
     jf:namaLokal "Flat-faced seahorse"^^xsd:string ;
@@ -1236,6 +1378,7 @@ jf:HolothuriaFuscogilva a jf:Fauna ;
     jf:memakan jf:DetritusOrganikDasarLaut ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTerumbuKarangKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Holothuria fuscogilva"^^xsd:string ;
     jf:namaLokal "Teripang susu putih"^^xsd:string ;
@@ -1252,11 +1395,13 @@ jf:HolothuriaLessoni a jf:Fauna ;
     jf:memakan jf:DetritusOrganikDasarLaut ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTerumbuKarangKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Holothuria lessoni"^^xsd:string ;
     jf:namaLokal "Holothuria (Metriatyla) lessoni"^^xsd:string ;
     jf:termasukTaksonomi jf:HolothuriaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:HolothuriaScabra a jf:Fauna ;
     rdfs:label "Teripang pasir"^^xsd:string ;
@@ -1267,6 +1412,7 @@ jf:HolothuriaScabra a jf:Fauna ;
     jf:memakan jf:DetritusOrganikDasarLaut ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTerumbuKarangKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Holothuria scabra"^^xsd:string ;
     jf:namaLokal "Teripang pasir"^^xsd:string ;
@@ -1284,6 +1430,7 @@ jf:HydrornisBaudii a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hydrornis baudii"^^xsd:string ;
     jf:namaLokal "paok kepala-biru"^^xsd:string ;
@@ -1301,11 +1448,13 @@ jf:HylobatesAbbotti a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hylobates abbotti"^^xsd:string ;
     jf:namaLokal "Owa kelempiau barat"^^xsd:string ;
     jf:termasukTaksonomi jf:Gibbon ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:HylobatesAlbibarbis a jf:Fauna,
         jf:Mamalia ;
@@ -1317,6 +1466,9 @@ jf:HylobatesAlbibarbis a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:GunungPalung,
+        jf:SungaiBarito,
+        jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hylobates albibarbis"^^xsd:string ;
     jf:namaLokal "Owa kalimantan"^^xsd:string ;
@@ -1334,6 +1486,7 @@ jf:HylobatesFunereus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hylobates funereus"^^xsd:string ;
     jf:namaLokal "Owa kelempiau utara"^^xsd:string ;
@@ -1351,6 +1504,9 @@ jf:HylobatesMuelleri a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:SungaiBarito,
+        jf:SungaiMahakam,
+        jf:TamanNasionalKutai ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Hylobates muelleri"^^xsd:string ;
     jf:namaLokal "owa-owa"^^xsd:string ;
@@ -1367,11 +1523,13 @@ jf:IctinogomphusAcutus a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ictinogomphus acutus"^^xsd:string ;
-    jf:namaLokal "Ictinogomphus acutus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Gomphidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:KottelatlimiaPristes a jf:Fauna ;
     rdfs:label "Kottelatlimia pristes"^^xsd:string ;
@@ -1382,11 +1540,13 @@ jf:KottelatlimiaPristes a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Kottelatlimia pristes"^^xsd:string ;
-    jf:namaLokal "Kottelatlimia pristes"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:KottelatlimiaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:KurixalusAbsconditus a jf:Amfibi,
         jf:Fauna ;
@@ -1398,11 +1558,13 @@ jf:KurixalusAbsconditus a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Kurixalus absconditus"^^xsd:string ;
-    jf:namaLokal "Kurixalus absconditus"^^xsd:string ;
+    jf:namaLokal "Katak-renda piasak"^^xsd:string ;
     jf:termasukTaksonomi jf:KurixalusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:LanthanotusBorneensis a jf:Fauna,
         jf:Reptil ;
@@ -1414,6 +1576,7 @@ jf:LanthanotusBorneensis a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Lanthanotus borneensis"^^xsd:string ;
     jf:namaLokal "Biawak tak bertelinga"^^xsd:string ;
@@ -1431,11 +1594,13 @@ jf:LeiocassisRudicula a jf:Ikan,
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Leiocassis rudicula"^^xsd:string ;
-    jf:namaLokal "Leiocassis rudicula"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Bagridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:LepidocephalichthysLorentzi a jf:Fauna ;
     rdfs:label "Lepidocephalichthys lorentzi"^^xsd:string ;
@@ -1446,11 +1611,13 @@ jf:LepidocephalichthysLorentzi a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Lepidocephalichthys lorentzi"^^xsd:string ;
-    jf:namaLokal "Lepidocephalichthys lorentzi"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Cobitidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:LepidocephalusSpectrum a jf:Fauna ;
     rdfs:label "Lepidocephalus spectrum"^^xsd:string ;
@@ -1461,11 +1628,14 @@ jf:LepidocephalusSpectrum a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas,
+        jf:SungaiMelawi ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Lepidocephalus spectrum"^^xsd:string ;
-    jf:namaLokal "Lepidocephalus spectrum"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:LepidocephalusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:LeptobrachellaMarmorata a jf:Amfibi,
         jf:Fauna ;
@@ -1477,11 +1647,13 @@ jf:LeptobrachellaMarmorata a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Leptobrachella marmorata"^^xsd:string ;
-    jf:namaLokal "Leptobrachella marmorata"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Megophryidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:LestesPraevius a jf:Fauna ;
     rdfs:label "Lestes praevius"^^xsd:string ;
@@ -1492,11 +1664,13 @@ jf:LestesPraevius a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Lestes praevius"^^xsd:string ;
-    jf:namaLokal "Lestes praevius"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Lestidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:LimnonectesKenepaiensis a jf:Amfibi,
         jf:Fauna ;
@@ -1508,11 +1682,13 @@ jf:LimnonectesKenepaiensis a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Limnonectes kenepaiensis"^^xsd:string ;
-    jf:namaLokal "Limnonectes kenepaiensis"^^xsd:string ;
+    jf:namaLokal "Bangkong Kenepai"^^xsd:string ;
     jf:termasukTaksonomi jf:LimnonectesGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:LimnonectesSinuatodorsalis a jf:Amfibi,
         jf:Fauna ;
@@ -1524,11 +1700,13 @@ jf:LimnonectesSinuatodorsalis a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Limnonectes sinuatodorsalis"^^xsd:string ;
-    jf:namaLokal "Limnonectes sinuatodorsalis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:LimnonectesGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:MacacaNemestrina a jf:Fauna,
         jf:Mamalia ;
@@ -1540,9 +1718,10 @@ jf:MacacaNemestrina a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Macaca nemestrina"^^xsd:string ;
-    jf:namaLokal "Macaca nemestrina"^^xsd:string ;
+    jf:namaLokal "beruk"^^xsd:string ;
     jf:termasukTaksonomi jf:MacacaGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Macaca%20nemestrina%20349257747.jpg"^^xsd:anyURI .
@@ -1556,11 +1735,13 @@ jf:MacromiaMnemosyne a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Macromia mnemosyne"^^xsd:string ;
-    jf:namaLokal "Macromia mnemosyne"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Macromiidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:MaculabatisGerrardi a jf:Fauna ;
     rdfs:label "Maculabatis gerrardi"^^xsd:string ;
@@ -1571,11 +1752,13 @@ jf:MaculabatisGerrardi a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Maculabatis gerrardi"^^xsd:string ;
-    jf:namaLokal "Maculabatis gerrardi"^^xsd:string ;
+    jf:namaLokal "Whitespotted Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:Dasyatidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:MaculabatisMacrura a jf:Fauna ;
     rdfs:label "Maculabatis macrura"^^xsd:string ;
@@ -1586,11 +1769,13 @@ jf:MaculabatisMacrura a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Maculabatis macrura"^^xsd:string ;
-    jf:namaLokal "Maculabatis macrura"^^xsd:string ;
+    jf:namaLokal "Sharpnose Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:Dasyatidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:MaculabatisPastinacoides a jf:Fauna ;
     rdfs:label "Maculabatis pastinacoides"^^xsd:string ;
@@ -1601,11 +1786,13 @@ jf:MaculabatisPastinacoides a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Maculabatis pastinacoides"^^xsd:string ;
-    jf:namaLokal "Maculabatis pastinacoides"^^xsd:string ;
+    jf:namaLokal "Round Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:Dasyatidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:MeristogenysJerboa a jf:Amfibi,
         jf:Fauna ;
@@ -1617,9 +1804,10 @@ jf:MeristogenysJerboa a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Meristogenys jerboa"^^xsd:string ;
-    jf:namaLokal "Meristogenys jerboa"^^xsd:string ;
+    jf:namaLokal "Gunther's Borneo Frog"^^xsd:string ;
     jf:termasukTaksonomi jf:Ranidae ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Meristogenys%20jerboa.jpg"^^xsd:anyURI .
@@ -1634,11 +1822,13 @@ jf:MeristogenysPenrissenensis a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Meristogenys penrissenensis"^^xsd:string ;
-    jf:namaLokal "Meristogenys penrissenensis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Ranidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:MetaphyaMicans a jf:Fauna ;
     rdfs:label "Metaphya micans"^^xsd:string ;
@@ -1649,11 +1839,13 @@ jf:MetaphyaMicans a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Metaphya micans"^^xsd:string ;
-    jf:namaLokal "Metaphya micans"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Corduliidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:MurinaAenea a jf:Fauna,
         jf:Mamalia ;
@@ -1665,11 +1857,13 @@ jf:MurinaAenea a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Murina aenea"^^xsd:string ;
     jf:namaLokal "Bronze tube-nosed bat"^^xsd:string ;
     jf:termasukTaksonomi jf:MurinaGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:NannophyopsisChalcosoma a jf:Fauna ;
     rdfs:label "Nannophyopsis chalcosoma"^^xsd:string ;
@@ -1680,11 +1874,13 @@ jf:NannophyopsisChalcosoma a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Nannophyopsis chalcosoma"^^xsd:string ;
-    jf:namaLokal "Nannophyopsis chalcosoma"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Libellulidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:NanobagrusImmaculatus a jf:Fauna ;
     rdfs:label "Nanobagrus immaculatus"^^xsd:string ;
@@ -1695,11 +1891,13 @@ jf:NanobagrusImmaculatus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKahayan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Nanobagrus immaculatus"^^xsd:string ;
-    jf:namaLokal "Nanobagrus immaculatus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Bagridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:NasalisLarvatus a jf:Fauna,
         jf:Mamalia ;
@@ -1711,6 +1909,7 @@ jf:NasalisLarvatus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Nasalis larvatus"^^xsd:string ;
     jf:namaLokal "bekantan"^^xsd:string ;
@@ -1727,11 +1926,13 @@ jf:NemacheilusTebo a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Nemacheilus tebo"^^xsd:string ;
-    jf:namaLokal "Nemacheilus tebo"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:NemacheilusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:NeofelisDiardi a jf:Fauna,
         jf:Mamalia ;
@@ -1743,6 +1944,7 @@ jf:NeofelisDiardi a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Neofelis diardi"^^xsd:string ;
     jf:namaLokal "Macan dahan Sunda"^^xsd:string ;
@@ -1760,6 +1962,7 @@ jf:NotochelysPlatynota a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Notochelys platynota"^^xsd:string ;
     jf:namaLokal "Malayan flat-shelled turtle"^^xsd:string ;
@@ -1777,6 +1980,8 @@ jf:NycticebusBorneanus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:SungaiBarito,
+        jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Nycticebus borneanus"^^xsd:string ;
     jf:namaLokal "Kukang kalimantan"^^xsd:string ;
@@ -1794,6 +1999,8 @@ jf:NycticebusKayan a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:SungaiKayan,
+        jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Nycticebus kayan"^^xsd:string ;
     jf:namaLokal "Kungkang kayan"^^xsd:string ;
@@ -1811,6 +2018,7 @@ jf:NycticebusMenagensis a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Nycticebus menagensis"^^xsd:string ;
     jf:namaLokal "Kungkang filipina"^^xsd:string ;
@@ -1827,11 +2035,13 @@ jf:OkamejeiCairae a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Okamejei cairae"^^xsd:string ;
-    jf:namaLokal "Okamejei cairae"^^xsd:string ;
+    jf:namaLokal "Borneo Sand Skate"^^xsd:string ;
     jf:termasukTaksonomi jf:Rajidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:OkamejeiHollandi a jf:Fauna ;
     rdfs:label "Okamejei hollandi"^^xsd:string ;
@@ -1842,9 +2052,10 @@ jf:OkamejeiHollandi a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Okamejei hollandi"^^xsd:string ;
-    jf:namaLokal "Okamejei hollandi"^^xsd:string ;
+    jf:namaLokal "Yellow Spotted Skate"^^xsd:string ;
     jf:termasukTaksonomi jf:Rajidae ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Raja%20hollandi.jpg"^^xsd:anyURI .
@@ -1858,11 +2069,13 @@ jf:OligoaeschnaMutata a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Oligoaeschna mutata"^^xsd:string ;
-    jf:namaLokal "Oligoaeschna mutata"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Aeshnidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:OligoaeschnaPlatyura a jf:Fauna ;
     rdfs:label "Oligoaeschna platyura"^^xsd:string ;
@@ -1873,11 +2086,13 @@ jf:OligoaeschnaPlatyura a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:TamanNasionalKutai ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Oligoaeschna platyura"^^xsd:string ;
-    jf:namaLokal "Oligoaeschna platyura"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Aeshnidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:OmpokBinotatus a jf:Fauna ;
     rdfs:label "Ompok binotatus"^^xsd:string ;
@@ -1888,11 +2103,13 @@ jf:OmpokBinotatus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ompok binotatus"^^xsd:string ;
-    jf:namaLokal "Ompok binotatus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Siluridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:OmpokPluriradiatus a jf:Fauna ;
     rdfs:label "Ompok pluriradiatus"^^xsd:string ;
@@ -1903,11 +2120,13 @@ jf:OmpokPluriradiatus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ompok pluriradiatus"^^xsd:string ;
-    jf:namaLokal "Ompok pluriradiatus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Siluridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:OmpokSupernus a jf:Fauna ;
     rdfs:label "Ompok supernus"^^xsd:string ;
@@ -1918,11 +2137,13 @@ jf:OmpokSupernus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKahayan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ompok supernus"^^xsd:string ;
-    jf:namaLokal "Ompok supernus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Siluridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:OphiophagusHannah a jf:Fauna,
         jf:Reptil ;
@@ -1934,6 +2155,7 @@ jf:OphiophagusHannah a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ophiophagus hannah"^^xsd:string ;
     jf:namaLokal "Ular lanang"^^xsd:string ;
@@ -1951,6 +2173,7 @@ jf:OrangutanKalimantan a jf:Fauna,
     jf:memakan jf:TelurBurung ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pongo pygmaeus"^^xsd:string ;
     jf:namaLokal "Orangutan kalimantan"^^xsd:string ;
@@ -1968,6 +2191,7 @@ jf:OrlitiaBorneensis a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Orlitia borneensis"^^xsd:string ;
     jf:namaLokal "Kura-kura Sungai Kalimantan"^^xsd:string ;
@@ -1984,11 +2208,13 @@ jf:PachycyphaAurea a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:TamanNasionalDanauSentarum ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pachycypha aurea"^^xsd:string ;
-    jf:namaLokal "Pachycypha aurea"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Chlorocyphidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PaludomusSubfasciata a jf:Fauna ;
     rdfs:label "Paludomus subfasciata"^^xsd:string ;
@@ -1999,11 +2225,13 @@ jf:PaludomusSubfasciata a jf:Fauna ;
     jf:memakan jf:AlgaDanMikroorganisme ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanPayauKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Paludomus subfasciata"^^xsd:string ;
-    jf:namaLokal "Paludomus subfasciata"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:PaludomusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PangioAlternans a jf:Fauna ;
     rdfs:label "Pangio alternans"^^xsd:string ;
@@ -2014,11 +2242,13 @@ jf:PangioAlternans a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pangio alternans"^^xsd:string ;
-    jf:namaLokal "Pangio alternans"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Cobitidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PangioPulla a jf:Fauna ;
     rdfs:label "Pangio pulla"^^xsd:string ;
@@ -2029,11 +2259,13 @@ jf:PangioPulla a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pangio pulla"^^xsd:string ;
-    jf:namaLokal "Pangio pulla"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Cobitidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParagaleusRandalli a jf:Fauna ;
     rdfs:label "slender weasel shark"^^xsd:string ;
@@ -2044,11 +2276,13 @@ jf:ParagaleusRandalli a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Paragaleus randalli"^^xsd:string ;
     jf:namaLokal "slender weasel shark"^^xsd:string ;
     jf:termasukTaksonomi jf:Hemigaleidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParakysisAnomalopteryx a jf:Fauna ;
     rdfs:label "Parakysis anomalopteryx"^^xsd:string ;
@@ -2059,11 +2293,13 @@ jf:ParakysisAnomalopteryx a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parakysis anomalopteryx"^^xsd:string ;
-    jf:namaLokal "Parakysis anomalopteryx"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParakysisGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParakysisNotialis a jf:Fauna ;
     rdfs:label "Parakysis notialis"^^xsd:string ;
@@ -2074,11 +2310,13 @@ jf:ParakysisNotialis a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiBarito ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parakysis notialis"^^xsd:string ;
-    jf:namaLokal "Parakysis notialis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParakysisGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParosphromenusAnjunganensis a jf:Fauna ;
     rdfs:label "Parosphromenus anjunganensis"^^xsd:string ;
@@ -2089,11 +2327,13 @@ jf:ParosphromenusAnjunganensis a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus anjunganensis"^^xsd:string ;
-    jf:namaLokal "Parosphromenus anjunganensis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParosphromenusFilamentosus a jf:Fauna ;
     rdfs:label "Parosphromenus filamentosus"^^xsd:string ;
@@ -2104,11 +2344,13 @@ jf:ParosphromenusFilamentosus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus filamentosus"^^xsd:string ;
-    jf:namaLokal "Parosphromenus filamentosus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParosphromenusLinkei a jf:Fauna ;
     rdfs:label "Parosphromenus linkei"^^xsd:string ;
@@ -2119,11 +2361,13 @@ jf:ParosphromenusLinkei a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus linkei"^^xsd:string ;
-    jf:namaLokal "Parosphromenus linkei"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParosphromenusOpallios a jf:Fauna ;
     rdfs:label "Parosphromenus opallios"^^xsd:string ;
@@ -2134,9 +2378,10 @@ jf:ParosphromenusOpallios a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiArut ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus opallios"^^xsd:string ;
-    jf:namaLokal "Parosphromenus opallios"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Parosphromenus%20opallios.png"^^xsd:anyURI .
@@ -2150,11 +2395,13 @@ jf:ParosphromenusOrnaticauda a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus ornaticauda"^^xsd:string ;
-    jf:namaLokal "Parosphromenus ornaticauda"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParosphromenusPahuensis a jf:Fauna ;
     rdfs:label "Parosphromenus pahuensis"^^xsd:string ;
@@ -2165,11 +2412,13 @@ jf:ParosphromenusPahuensis a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMahakam ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus pahuensis"^^xsd:string ;
-    jf:namaLokal "Parosphromenus pahuensis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParosphromenusParvulus a jf:Fauna ;
     rdfs:label "Parosphromenus parvulus"^^xsd:string ;
@@ -2180,11 +2429,13 @@ jf:ParosphromenusParvulus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiMentaya ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus parvulus"^^xsd:string ;
-    jf:namaLokal "Parosphromenus parvulus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ParosphromenusQuindecim a jf:Fauna ;
     rdfs:label "Parosphromenus quindecim"^^xsd:string ;
@@ -2195,9 +2446,10 @@ jf:ParosphromenusQuindecim a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiPawan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus quindecim"^^xsd:string ;
-    jf:namaLokal "Parosphromenus quindecim"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Parosphromenus%20quindecim.png"^^xsd:anyURI .
@@ -2211,11 +2463,13 @@ jf:PastinachusGracilicaudus a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pastinachus gracilicaudus"^^xsd:string ;
-    jf:namaLokal "Pastinachus gracilicaudus"^^xsd:string ;
+    jf:namaLokal "Narrow Cowtail Ray"^^xsd:string ;
     jf:termasukTaksonomi jf:PastinachusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PastinachusSolocirostris a jf:Ikan,
         jf:Fauna ;
@@ -2227,11 +2481,13 @@ jf:PastinachusSolocirostris a jf:Ikan,
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pastinachus solocirostris"^^xsd:string ;
     jf:namaLokal "roughnose stingray"^^xsd:string ;
     jf:termasukTaksonomi jf:Dasyatidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PastinachusStellurostris a jf:Fauna ;
     rdfs:label "Pastinachus stellurostris"^^xsd:string ;
@@ -2242,11 +2498,13 @@ jf:PastinachusStellurostris a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pastinachus stellurostris"^^xsd:string ;
-    jf:namaLokal "Pastinachus stellurostris"^^xsd:string ;
+    jf:namaLokal "Starrynose Cowtail Ray"^^xsd:string ;
     jf:termasukTaksonomi jf:PastinachusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PateobatisUarnacoides a jf:Fauna ;
     rdfs:label "Pateobatis uarnacoides"^^xsd:string ;
@@ -2257,11 +2515,13 @@ jf:PateobatisUarnacoides a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pateobatis uarnacoides"^^xsd:string ;
-    jf:namaLokal "Pateobatis uarnacoides"^^xsd:string ;
+    jf:namaLokal "Whitenose Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:Dasyatidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PelochelysCantorii a jf:Fauna,
         jf:Reptil ;
@@ -2273,6 +2533,7 @@ jf:PelochelysCantorii a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pelochelys cantorii"^^xsd:string ;
     jf:namaLokal "Asian giant softshell turtle"^^xsd:string ;
@@ -2290,11 +2551,13 @@ jf:PelophryneRhopophilia a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pelophryne rhopophilia"^^xsd:string ;
-    jf:namaLokal "Pelophryne rhopophilia"^^xsd:string ;
+    jf:namaLokal "Lowland Dwarf Toad"^^xsd:string ;
     jf:termasukTaksonomi jf:Bufonidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PetinomysGenibarbis a jf:Fauna,
         jf:Mamalia ;
@@ -2306,11 +2569,13 @@ jf:PetinomysGenibarbis a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Petinomys genibarbis"^^xsd:string ;
     jf:namaLokal "Whiskered flying squirrel"^^xsd:string ;
     jf:termasukTaksonomi jf:PetinomysGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PetinomysSetosus a jf:Fauna,
         jf:Mamalia ;
@@ -2322,11 +2587,13 @@ jf:PetinomysSetosus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Petinomys setosus"^^xsd:string ;
-    jf:namaLokal "Petinomys setosus"^^xsd:string ;
+    jf:namaLokal "Temminck's Flying Squirrel"^^xsd:string ;
     jf:termasukTaksonomi jf:PetinomysGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PetinomysVordermanni a jf:Fauna,
         jf:Mamalia ;
@@ -2338,11 +2605,13 @@ jf:PetinomysVordermanni a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Petinomys vordermanni"^^xsd:string ;
-    jf:namaLokal "Petinomys vordermanni"^^xsd:string ;
+    jf:namaLokal "Vordermann's Flying Squirrel"^^xsd:string ;
     jf:termasukTaksonomi jf:PetinomysGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PhilautusErythrophthalmus a jf:Amfibi,
         jf:Fauna ;
@@ -2354,11 +2623,13 @@ jf:PhilautusErythrophthalmus a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Philautus erythrophthalmus"^^xsd:string ;
-    jf:namaLokal "Philautus erythrophthalmus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:PhilautusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PhilautusIngeri a jf:Amfibi,
         jf:Fauna ;
@@ -2370,11 +2641,13 @@ jf:PhilautusIngeri a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Philautus ingeri"^^xsd:string ;
-    jf:namaLokal "Philautus ingeri"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:PhilautusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PhilautusLongicrus a jf:Amfibi,
         jf:Fauna ;
@@ -2386,11 +2659,13 @@ jf:PhilautusLongicrus a jf:Amfibi,
     jf:memakan jf:SeranggaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanLembapDanAliranSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Philautus longicrus"^^xsd:string ;
-    jf:namaLokal "Philautus longicrus"^^xsd:string ;
+    jf:namaLokal "Palawan Bubble-nest Frog"^^xsd:string ;
     jf:termasukTaksonomi jf:PhilautusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PodolestesChrysopus a jf:Fauna ;
     rdfs:label "Podolestes chrysopus"^^xsd:string ;
@@ -2401,11 +2676,13 @@ jf:PodolestesChrysopus a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Podolestes chrysopus"^^xsd:string ;
-    jf:namaLokal "Podolestes chrysopus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Argiolestidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PolyplectronSchleiermacheri a jf:Burung,
         jf:Fauna ;
@@ -2417,6 +2694,7 @@ jf:PolyplectronSchleiermacheri a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Polyplectron schleiermacheri"^^xsd:string ;
     jf:namaLokal "kuau-kerdil kalimantan"^^xsd:string ;
@@ -2434,6 +2712,7 @@ jf:PresbytisCanicrus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Presbytis canicrus"^^xsd:string ;
     jf:namaLokal "Lutung kutai"^^xsd:string ;
@@ -2451,6 +2730,7 @@ jf:PresbytisChrysomelas a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Presbytis chrysomelas"^^xsd:string ;
     jf:namaLokal "Surili sarawak"^^xsd:string ;
@@ -2468,6 +2748,9 @@ jf:PresbytisFrontata a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:GunungPalung,
+        jf:SungaiBarito,
+        jf:SungaiTelen ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Presbytis frontata"^^xsd:string ;
     jf:namaLokal "lutung jirangan"^^xsd:string ;
@@ -2485,6 +2768,7 @@ jf:PresbytisHosei a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:TamanNasionalKutai ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Presbytis hosei"^^xsd:string ;
     jf:namaLokal "Lutung banggat"^^xsd:string ;
@@ -2502,6 +2786,11 @@ jf:PresbytisRubicunda a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:PulauKarimata,
+        jf:SungaiBarito,
+        jf:SungaiKapuas,
+        jf:SungaiMahakam,
+        jf:TamanNasionalGunungPalung ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Presbytis rubicunda"^^xsd:string ;
     jf:namaLokal "Lutung Merah"^^xsd:string ;
@@ -2519,6 +2808,7 @@ jf:PrionailurusPlaniceps a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Prionailurus planiceps"^^xsd:string ;
     jf:namaLokal "Kucing kepala datar"^^xsd:string ;
@@ -2535,6 +2825,7 @@ jf:PristisClavata a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pristis clavata"^^xsd:string ;
     jf:namaLokal "dwarf sawfish"^^xsd:string ;
@@ -2551,11 +2842,13 @@ jf:ProdasineuraAbbreviata a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Prodasineura abbreviata"^^xsd:string ;
-    jf:namaLokal "Prodasineura abbreviata"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Platycnemididae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:ProdasineuraQuadristigma a jf:Fauna ;
     rdfs:label "Prodasineura quadristigma"^^xsd:string ;
@@ -2566,11 +2859,13 @@ jf:ProdasineuraQuadristigma a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Prodasineura quadristigma"^^xsd:string ;
-    jf:namaLokal "Prodasineura quadristigma"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Platycnemididae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PseudagrionopteraDiotima a jf:Fauna ;
     rdfs:label "Pseudagrionoptera diotima"^^xsd:string ;
@@ -2581,11 +2876,13 @@ jf:PseudagrionopteraDiotima a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pseudagrionoptera diotima"^^xsd:string ;
-    jf:namaLokal "Pseudagrionoptera diotima"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Libellulidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PseudodonWalpolei a jf:Fauna ;
     rdfs:label "Pseudodon walpolei"^^xsd:string ;
@@ -2596,11 +2893,13 @@ jf:PseudodonWalpolei a jf:Fauna ;
     jf:memakan jf:PlanktonDanPartikelOrganik ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:DasarSungaiAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pseudodon walpolei"^^xsd:string ;
-    jf:namaLokal "Pseudodon walpolei"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:PseudodonGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PseudomystusFunebris a jf:Fauna ;
     rdfs:label "Pseudomystus funebris"^^xsd:string ;
@@ -2611,11 +2910,13 @@ jf:PseudomystusFunebris a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKahayan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pseudomystus funebris"^^xsd:string ;
-    jf:namaLokal "Pseudomystus funebris"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Bagridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PseudomystusMyersi a jf:Fauna ;
     rdfs:label "Pseudomystus myersi"^^xsd:string ;
@@ -2626,11 +2927,13 @@ jf:PseudomystusMyersi a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pseudomystus myersi"^^xsd:string ;
-    jf:namaLokal "Pseudomystus myersi"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Bagridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:PteromyscusPulverulentus a jf:Fauna,
         jf:Mamalia ;
@@ -2642,9 +2945,10 @@ jf:PteromyscusPulverulentus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Pteromyscus pulverulentus"^^xsd:string ;
-    jf:namaLokal "Pteromyscus pulverulentus"^^xsd:string ;
+    jf:namaLokal "Smoky Flying Squirrel"^^xsd:string ;
     jf:termasukTaksonomi jf:PteromyscusGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/SciuropterusPulverulentusWolf.jpg"^^xsd:anyURI .
@@ -2659,6 +2963,7 @@ jf:PtilocichlaLeucogrammica a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:Hutan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ptilocichla leucogrammica"^^xsd:string ;
     jf:namaLokal "berencet kalimantan"^^xsd:string ;
@@ -2676,11 +2981,13 @@ jf:RamphiculusJambu a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Ramphiculus jambu"^^xsd:string ;
     jf:namaLokal "jambu fruit-dove"^^xsd:string ;
     jf:termasukTaksonomi jf:RamphiculusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:RaphismiaInermis a jf:Fauna ;
     rdfs:label "Raphismia inermis"^^xsd:string ;
@@ -2691,25 +2998,31 @@ jf:RaphismiaInermis a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Raphismia inermis"^^xsd:string ;
-    jf:namaLokal "Raphismia inermis"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Libellulidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:RectidensLauris a jf:Fauna ;
     rdfs:label "Rectidens lauris"^^xsd:string ;
     rdfs:seeAlso <https://www.iucnredlist.org/species/273524815/273526522> ;
+    owl:sameAs <https://jejakfauna.org/data-tidak-ada/wikidata/RectidensLauris> ;  # data tidak ada
     jf:berstatusKonservasi jf:StatusRentan ;
     jf:deskripsi "Spesies satwa langka dari kelas Bivalvia yang berhabitat di wilayah Kalimantan."^^xsd:string ;
     jf:memakan jf:PlanktonDanPartikelOrganik ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:DasarSungaiAirTawarKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiKapuas,
+        jf:SungaiPawan ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Rectidens lauris"^^xsd:string ;
-    jf:namaLokal "Rectidens lauris"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:RectidensGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:RheithrosciurusMacrotis a jf:Fauna,
         jf:Mamalia ;
@@ -2721,6 +3034,7 @@ jf:RheithrosciurusMacrotis a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Rheithrosciurus macrotis"^^xsd:string ;
     jf:namaLokal "Papun babu"^^xsd:string ;
@@ -2737,6 +3051,7 @@ jf:RhinopteraJavanica a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Rhinoptera javanica"^^xsd:string ;
     jf:namaLokal "Flapnose ray"^^xsd:string ;
@@ -2754,11 +3069,13 @@ jf:RhynchobatusSpringeri a jf:Ikan,
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Rhynchobatus springeri"^^xsd:string ;
     jf:namaLokal "broadnose wedgefish"^^xsd:string ;
     jf:termasukTaksonomi jf:Rhinidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:RollulusRouloul a jf:Burung,
         jf:Fauna ;
@@ -2770,6 +3087,7 @@ jf:RollulusRouloul a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:Hutan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Rollulus rouloul"^^xsd:string ;
     jf:namaLokal "puyuh sengayan"^^xsd:string ;
@@ -2787,6 +3105,7 @@ jf:RusaTimorensis a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Rusa timorensis"^^xsd:string ;
     jf:namaLokal "Rusa Jawa"^^xsd:string ;
@@ -2803,11 +3122,13 @@ jf:ScleropagesFormosus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Scleropages formosus"^^xsd:string ;
     jf:namaLokal "Arwana Asia"^^xsd:string ;
     jf:termasukTaksonomi jf:Osteoglossidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:SetornisCriniger a jf:Burung,
         jf:Fauna ;
@@ -2819,6 +3140,7 @@ jf:SetornisCriniger a jf:Burung,
     jf:memakan jf:SeranggaDanBuahHutan ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Setornis criniger"^^xsd:string ;
     jf:namaLokal "empuloh paruh-kait"^^xsd:string ;
@@ -2836,6 +3158,7 @@ jf:SiebenrockiellaCrassicollis a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Siebenrockiella crassicollis"^^xsd:string ;
     jf:namaLokal "Kura-kura pipi-putih"^^xsd:string ;
@@ -2852,11 +3175,13 @@ jf:SilurichthysLigneolus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Silurichthys ligneolus"^^xsd:string ;
-    jf:namaLokal "Silurichthys ligneolus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Siluridae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:SphaerichthysAcrostoma a jf:Fauna ;
     rdfs:label "Sphaerichthys acrostoma"^^xsd:string ;
@@ -2867,11 +3192,13 @@ jf:SphaerichthysAcrostoma a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Sphaerichthys acrostoma"^^xsd:string ;
-    jf:namaLokal "Sphaerichthys acrostoma"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:SphaerichthysGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:SphaerichthysVaillanti a jf:Fauna ;
     rdfs:label "Sphaerichthys vaillanti"^^xsd:string ;
@@ -2882,9 +3209,10 @@ jf:SphaerichthysVaillanti a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Sphaerichthys vaillanti"^^xsd:string ;
-    jf:namaLokal "Sphaerichthys vaillanti"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:SphaerichthysGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Sphaerichthys%20vaillanti%20above%20Java%20moss.jpg"^^xsd:anyURI .
@@ -2898,11 +3226,13 @@ jf:StigmatogobiusSignifer a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiSambas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Stigmatogobius signifer"^^xsd:string ;
-    jf:namaLokal "Stigmatogobius signifer"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Gobiidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:SundadanioEchinus a jf:Fauna ;
     rdfs:label "Sundadanio echinus"^^xsd:string ;
@@ -2913,11 +3243,13 @@ jf:SundadanioEchinus a jf:Fauna ;
     jf:memakan jf:PlanktonDanIkanKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanTawarDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Sundadanio echinus"^^xsd:string ;
-    jf:namaLokal "Sundadanio echinus"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Cyprinidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:SusBarbatus a jf:Fauna,
         jf:Mamalia ;
@@ -2929,6 +3261,7 @@ jf:SusBarbatus a jf:Fauna,
     jf:memakan jf:BuahbuahanDaunDanSerangga ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Sus barbatus"^^xsd:string ;
     jf:namaLokal "Babi berjenggot"^^xsd:string ;
@@ -2945,11 +3278,13 @@ jf:TelatrygonBiasa a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Telatrygon biasa"^^xsd:string ;
-    jf:namaLokal "Telatrygon biasa"^^xsd:string ;
+    jf:namaLokal "Indonesian Sharpnose Ray"^^xsd:string ;
     jf:termasukTaksonomi jf:TelatrygonGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:TelostictaGading a jf:Fauna ;
     rdfs:label "Telosticta gading"^^xsd:string ;
@@ -2960,11 +3295,13 @@ jf:TelostictaGading a jf:Fauna ;
     jf:memakan jf:NektarDanDaun ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanHujanTropis ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Telosticta gading"^^xsd:string ;
-    jf:namaLokal "Telosticta gading"^^xsd:string ;
+    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Platystictidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:TomistomaSchlegelii a jf:Fauna,
         jf:Reptil ;
@@ -2976,6 +3313,7 @@ jf:TomistomaSchlegelii a jf:Fauna,
     jf:memakan jf:IkanAmfibiDanMamaliaKecil ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:HutanRawaDanSungaiKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Tomistoma schlegelii"^^xsd:string ;
     jf:namaLokal "Buaya sepit"^^xsd:string ;
@@ -2992,9 +3330,10 @@ jf:UrogymnusGranulatus a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Urogymnus granulatus"^^xsd:string ;
-    jf:namaLokal "Urogymnus granulatus"^^xsd:string ;
+    jf:namaLokal "Mangrove Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:UrogymnusGenus ;
     jf:tersebarDi jf:WilayahKalimantan ;
     jf:urlGambar "http://commons.wikimedia.org/wiki/Special:FilePath/Urogymnus%20granulatus%20352815503.jpg"^^xsd:anyURI .
@@ -3008,11 +3347,13 @@ jf:UrogymnusLobistoma a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Urogymnus lobistoma"^^xsd:string ;
-    jf:namaLokal "Urogymnus lobistoma"^^xsd:string ;
+    jf:namaLokal "Tubemouth Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:Dasyatidae ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:UrogymnusPolylepis a jf:Fauna ;
     rdfs:label "Urogymnus polylepis"^^xsd:string ;
@@ -3023,11 +3364,14 @@ jf:UrogymnusPolylepis a jf:Fauna ;
     jf:memakan jf:IkanDanKrustasea ;
     jf:mempunyaiAncaman jf:KehilanganDanDegradasiHabitatAlami ;
     jf:mempunyaiHabitat jf:PerairanPesisirDanMuaraKalimantan ;
+    jf:mempunyaiLokasi jf:SungaiBerau,
+        jf:SungaiKapuas ;
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Urogymnus polylepis"^^xsd:string ;
-    jf:namaLokal "Urogymnus polylepis"^^xsd:string ;
+    jf:namaLokal "Giant Freshwater Whipray"^^xsd:string ;
     jf:termasukTaksonomi jf:UrogymnusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
 
 jf:Aetobatidae a jf:Taksonomi ;
     rdfs:label "Aetobatidae"^^xsd:string .
@@ -3458,3 +3802,207 @@ jf:PerlindunganKawasanHabitatDanPemantauanPopulasi a jf:UpayaKonservasi ;
 jf:WilayahKalimantan a jf:Wilayah ;
     jf:namaWilayah "Kalimantan"^^xsd:string .
 
+jf:LokasiDataTidakAda a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "data tidak ada"^^xsd:string ;
+    jf:namaLokasi "data tidak ada"^^xsd:string .
+
+jf:DanauSentarum a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Danau"^^xsd:string ;
+    jf:namaLokasi "Danau Sentarum"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:GunungPalung a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Gunung"^^xsd:string ;
+    jf:namaLokasi "Gunung Palung"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:PulauKarimata a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Pulau"^^xsd:string ;
+    jf:namaLokasi "Pulau Karimata"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiArut a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Arut"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiBarito a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Barito"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiBerau a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Berau"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiJelai a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Jelai"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiKahayan a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Kahayan"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiKapuas a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Kapuas"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiKayan a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Kayan"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiMahakam a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Mahakam"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiMalinau a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Malinau"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiMelawi a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Melawi"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiMendawai a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Mendawai"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiMentaya a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Mentaya"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiPawan a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Pawan"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiSambas a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Sambas"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiSampit a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Sampit"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiSebangau a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Sebangau"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiSebuku a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Sebuku"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiSeruyan a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Seruyan"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiTelen a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Sungai"^^xsd:string ;
+    jf:namaLokasi "Sungai Telen"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:TamanNasionalDanauSentarum a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Taman Nasional"^^xsd:string ;
+    jf:namaLokasi "Taman Nasional Danau Sentarum"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:TamanNasionalGunungPalung a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Taman Nasional"^^xsd:string ;
+    jf:namaLokasi "Taman Nasional Gunung Palung"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:TamanNasionalKutai a jf:Lokasi ;
+    jf:beradaDiWilayah jf:WilayahKalimantan ;
+    jf:jenisLokasi "Taman Nasional"^^xsd:string ;
+    jf:namaLokasi "Taman Nasional Kutai"^^xsd:string ;
+    jf:sumberKoordinat "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
