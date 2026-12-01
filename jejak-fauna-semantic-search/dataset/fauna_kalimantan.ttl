@@ -1000,10 +1000,10 @@ jf:DrepanostictaDrusilla a jf:Fauna ;
     jf:mempunyaiLokasi jf:LokasiDataTidakAda ;  # data tidak ada
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Drepanosticta drusilla"^^xsd:string ;
-    jf:namaLokal "data tidak ada"^^xsd:string ;  # data tidak ada
+    jf:namaLokal "Capung jarum"^^xsd:string ;  # data tidak ada
     jf:termasukTaksonomi jf:Platystictidae ;
     jf:tersebarDi jf:WilayahKalimantan ;
-    jf:urlGambar "https://jejakfauna.org/data-tidak-ada"^^xsd:anyURI .  # data tidak ada
+    jf:urlGambar "https://upload.wikimedia.org/wikipedia/commons/9/9f/Drepanosticta_carmichaeli_%28Laidlaw%2C1915%29_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"^^xsd:anyURI .
 
 jf:ElephasMaximus a jf:Fauna,
         jf:Mamalia ;

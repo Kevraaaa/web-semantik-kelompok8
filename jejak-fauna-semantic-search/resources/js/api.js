@@ -1,4 +1,5 @@
 const DUMMY = '/dummy';
+const API = '/api';
 
 export async function askJejakFaunaAssistant(question) {
     const response = await fetch('/api/assistant', {
@@ -32,109 +33,219 @@ async function readJson(file) {
     return response.json();
 }
 
-function includesAny(values, selected, partial = false) {
-    return selected.length === 0 || selected.some((selectedValue) => values.some((value) => partial
-        ? value.toLocaleLowerCase('id').includes(selectedValue.toLocaleLowerCase('id'))
-        : value === selectedValue));
-}
-
-/**
- * TODO(backend): ganti dengan GET /api/fauna?query=&status=&habitat=&makanan=&kelompok=&ancaman=; response {data: Fauna[], meta}.
- */
-export async function getFauna(filters = {}) {
-    const fauna = await readJson('fauna.json');
-    const query = (filters.query || '').toLocaleLowerCase('id');
-    const statuses = filters.status ? [].concat(filters.status) : [];
-    const habitats = filters.habitat ? [].concat(filters.habitat) : [];
-    const foods = filters.makanan ? [].concat(filters.makanan) : [];
-    const groups = filters.kelompok ? [].concat(filters.kelompok) : [];
-    const threats = filters.ancaman ? [].concat(filters.ancaman) : [];
-
-    return fauna.filter((animal) => {
-        const searchable = `${animal.nama} ${animal.nama_ilmiah} ${animal.deskripsi}`.toLocaleLowerCase('id');
-        return (!query || searchable.includes(query))
-            && includesAny([animal.status_iucn], statuses)
-            && includesAny(animal.habitat, habitats)
-            && includesAny(animal.makanan, foods)
-            && includesAny([animal.kelompok], groups, true)
-            && includesAny(animal.ancaman, threats, true);
+async function requestApi(path, options = {}) {
+    const { body, ...requestOptions } = options;
+    const response = await fetch(`${API}${path}`, {
+        ...requestOptions,
+        headers: {
+            Accept: 'application/json',
+            ...(body ? { 'Content-Type': 'application/json' } : {}),
+            ...requestOptions.headers,
+        },
+        ...(body ? { body: typeof body === 'string' ? body : JSON.stringify(body) } : {}),
     });
-}
-
-/**
- * TODO(backend): ganti dengan GET /api/fauna/{slug}; response satu objek Fauna atau 404.
- */
-export async function getFaunaDetail(slug) {
-    const fauna = await readJson('fauna.json');
-    const match = fauna.find((animal) => animal.slug === slug);
-    if (!match) {
-        throw new Error('Fauna tidak ditemukan pada data dummy.');
+    const payload = await response.json();
+    if (!response.ok) {
+        throw new Error(payload.message || `Permintaan API gagal (${response.status}).`);
     }
-    return match;
+
+    return payload;
 }
 
-const synonymGroups = [
-    { terms: ['buah', 'buah-buahan', 'fruit'], values: ['buah', 'Ficus', 'Buah hutan'] },
-    { terms: ['ikan', 'perairan', 'air tawar'], values: ['Ikan', 'Udang', 'Moluska'] },
-    { terms: ['daun', 'dedaunan', 'herbivora'], values: ['Daun', 'Daun muda', 'Rumput', 'Tunas'] },
-    { terms: ['sungai', 'air', 'mahakam'], values: ['Sungai', 'Sungai Mahakam', 'Danau air tawar', 'Tepi sungai'] },
-    { terms: ['rawa', 'gambut'], values: ['Hutan rawa gambut', 'Hutan rawa'] },
-    { terms: ['mangrove', 'bakau', 'pesisir'], values: ['Hutan mangrove', 'Mangrove'] },
-    { terms: ['hutan', 'kanopi', 'pepohonan'], values: ['Hutan hujan tropis', 'Hutan dataran rendah', 'Kanopi hutan'] },
-    { terms: ['mamalia', 'hewan menyusui'], values: ['Mamalia'] },
-    { terms: ['primata', 'monyet', 'kera', 'bergantung'], values: ['Primata', 'buah', 'Hutan hujan tropis'] },
-    { terms: ['burung', 'terbang'], values: ['Burung'] },
-    { terms: ['terancam', 'langka', 'kritis', 'punah'], values: ['Kritis', 'Terancam', 'Rentan', 'Sangat Jarang'] },
-];
+function queryString(filters = {}) {
+    const params = new URLSearchParams();
 
-/**
- * TODO(backend): ganti dengan POST /api/pencarian-semantik {kalimat}; response {data: [{fauna, skor, alasan_kecocokan}]}.
- * Status konservasi dummy wajib diverifikasi terhadap sumber IUCN Red List terbaru sebelum ditayangkan sebagai data faktual.
- */
+    for (const [key, value] of Object.entries(filters)) {
+        if (value === undefined || value === null || value === '') {
+            continue;
+        }
+
+        if (Array.isArray(value)) {
+            value.forEach((item) => params.append(`${key}[]`, item));
+        } else {
+            params.set(key, value);
+        }
+    }
+
+    return params.toString();
+}
+
+const ICON_BY_GROUP = {
+    Mamalia: '🐾',
+    Burung: '🐦',
+    Reptil: '🦎',
+    Amfibi: '🐸',
+    Ikan: '🐟',
+    Krustasea: '🦀',
+    Serangga: '🦋',
+    Moluska: '🐚',
+    Echinodermata: '⭐',
+};
+
+function optimizeFaunaImage(image) {
+    if (typeof image !== 'string' || !image.trim()) {
+        return '/images/fauna-placeholder.svg';
+    }
+
+    const commonsFilePath = 'http://commons.wikimedia.org/wiki/Special:FilePath/';
+    const secureCommonsFilePath = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+    const url = image.startsWith(commonsFilePath)
+        ? image.replace('http://', 'https://')
+        : image;
+
+    if (!url.startsWith(secureCommonsFilePath) || /[?&]width=/.test(url)) {
+        return url;
+    }
+
+    return `${url}${url.includes('?') ? '&' : '?'}width=800`;
+}
+
+function normalizeAnimal(animal) {
+    const habitat = Array.isArray(animal.habitat) ? animal.habitat : [];
+
+    return {
+        ...animal,
+        ikon: animal.ikon || ICON_BY_GROUP[animal.kelompok] || '🌿',
+        ekosistem: animal.ekosistem || habitat[0] || 'Habitat belum diketahui',
+        karakteristik: Array.isArray(animal.karakteristik) ? animal.karakteristik : [],
+        sumber: Array.isArray(animal.sumber)
+            ? animal.sumber
+            : [animal.url_iucn, animal.wikidata].filter(Boolean),
+        serupa: Array.isArray(animal.serupa) ? animal.serupa : [],
+        habitat,
+        makanan: Array.isArray(animal.makanan) ? animal.makanan : [],
+        ancaman: Array.isArray(animal.ancaman) ? animal.ancaman : [],
+        gambar: optimizeFaunaImage(animal.gambar),
+        status_iucn: animal.status_iucn || 'Status belum diketahui',
+    };
+}
+
+export async function getFaunaPage(filters = {}) {
+    const params = queryString(filters);
+    const response = await requestApi(`/fauna${params ? `?${params}` : ''}`);
+
+    if (!Array.isArray(response.data) || !response.meta || !Number.isInteger(response.meta.total)) {
+        throw new Error('Format respons /api/fauna tidak valid.');
+    }
+
+    return { ...response, data: response.data.map(normalizeAnimal) };
+}
+
+export async function getFauna(filters = {}) {
+    const { page: _page, per_page: _perPage, ...queryFilters } = filters;
+    const fauna = [];
+    let page = 1;
+    let total = Number.POSITIVE_INFINITY;
+
+    while (fauna.length < total) {
+        const response = await getFaunaPage({ ...queryFilters, page, per_page: 100 });
+        fauna.push(...response.data);
+        total = response.meta.total;
+
+        if (response.data.length === 0 && fauna.length < total) {
+            throw new Error('Paginasi /api/fauna berhenti sebelum seluruh hasil diterima.');
+        }
+
+        page += 1;
+    }
+
+    return fauna;
+}
+
+export async function getFilterOptions() {
+    const response = await requestApi('/fauna/filter-options');
+
+    if (!response.data || typeof response.data !== 'object') {
+        throw new Error('Format respons /api/fauna/filter-options tidak valid.');
+    }
+
+    return response.data;
+}
+
+export async function getFaunaDetail(slug) {
+    const response = await requestApi(`/fauna/${encodeURIComponent(slug)}`);
+
+    if (!response.data || typeof response.data !== 'object') {
+        throw new Error('Format respons detail fauna tidak valid.');
+    }
+
+    return normalizeAnimal(response.data);
+}
+
 export async function cariSemantik(kalimat) {
-    const fauna = await getFauna();
-    const normalized = (kalimat || '').toLocaleLowerCase('id').trim();
-    const terms = synonymGroups.filter((group) => group.terms.some((term) => normalized.includes(term)));
-
-    if (!normalized) {
+    if (!kalimat?.trim()) {
         return [];
     }
 
-    return fauna.map((animal) => {
-        const reasons = [];
-        for (const group of terms) {
-            const habitatMatch = animal.habitat.find((item) => group.values.some((value) => item.toLocaleLowerCase('id').includes(value.toLocaleLowerCase('id'))));
-            if (habitatMatch) reasons.push(`habitat: ${habitatMatch}`);
-            const foodMatch = animal.makanan.find((item) => group.values.some((value) => item.toLocaleLowerCase('id').includes(value.toLocaleLowerCase('id'))));
-            if (foodMatch) reasons.push(`makanan: ${foodMatch}`);
-            if (group.values.some((value) => animal.kelompok.toLocaleLowerCase('id').includes(value.toLocaleLowerCase('id')))) {
-                reasons.push(`kelompok: ${animal.kelompok}`);
-            }
-        }
-        const exactHits = `${animal.nama} ${animal.nama_ilmiah}`.toLocaleLowerCase('id').split(/\s+/).filter((word) => word.length > 3 && normalized.includes(word));
-        if (exactHits.length) {
-            reasons.push(`nama: ${animal.nama}`);
-        }
-        return { fauna: animal, alasan_kecocokan: [...new Set(reasons)], skor: new Set(reasons).size };
-    }).filter((result) => result.skor > 0).sort((a, b) => b.skor - a.skor);
+    const response = await requestApi('/pencarian-semantik', {
+        method: 'POST',
+        body: { kalimat },
+    });
+
+    if (!Array.isArray(response.data)) {
+        throw new Error('Format respons /api/pencarian-semantik tidak valid.');
+    }
+
+    return response.data.map((result) => ({
+        ...result,
+        fauna: normalizeAnimal(result.fauna),
+    }));
 }
 
-/**
- * TODO(backend): ganti dengan GET /api/sebaran?fauna=&status=&habitat=; response GeoJSON FeatureCollection.
- */
 export async function getSebaran(filters = {}) {
-    const [geojson, fauna] = await Promise.all([readJson('sebaran.json'), getFauna()]);
-    const bySlug = new Map(fauna.map((animal) => [animal.slug, animal]));
+    const fauna = await getFauna();
+
     return {
-        ...geojson,
-        features: geojson.features.filter((feature) => {
-            const animal = bySlug.get(feature.properties.slug);
-            return animal
+        type: 'FeatureCollection',
+        features: fauna
+            .filter((animal) => (
+                Number.isFinite(animal.latitude)
+                && Number.isFinite(animal.longitude)
+                && animal.latitude >= -90
+                && animal.latitude <= 90
+                && animal.longitude >= -180
+                && animal.longitude <= 180
                 && (!filters.slug || filters.slug === animal.slug)
                 && (!filters.status || filters.status === animal.status_iucn)
-                && (!filters.habitat || animal.habitat.includes(filters.habitat));
-        }),
+                && (!filters.habitat || animal.habitat.includes(filters.habitat))
+            ))
+            .map((animal) => ({
+                type: 'Feature',
+                geometry: {
+                    type: 'Point',
+                    coordinates: [animal.longitude, animal.latitude],
+                },
+                properties: {
+                    slug: animal.slug,
+                    kelimpahan: animal.kelimpahan || 'Belum diketahui',
+                },
+            })),
     };
+}
+
+export async function getKalimantanBoundary() {
+    const response = await fetch('/data/kalimantan-admin1.geojson', {
+        headers: { Accept: 'application/geo+json, application/json' },
+    });
+
+    if (!response.ok) {
+        throw new Error(`Batas wilayah Kalimantan gagal dimuat (${response.status}).`);
+    }
+
+    const boundary = await response.json();
+    if (
+        boundary?.type !== 'FeatureCollection'
+        || !Array.isArray(boundary.features)
+        || boundary.features.length === 0
+        || boundary.features.some((feature) => (
+            feature?.type !== 'Feature'
+            || !['Polygon', 'MultiPolygon'].includes(feature.geometry?.type)
+        ))
+    ) {
+        throw new Error('Format GeoJSON batas wilayah Kalimantan tidak valid.');
+    }
+
+    return boundary;
 }
 
 /**
@@ -145,14 +256,6 @@ export async function getLaporanWarga() {
 }
 
 /**
- * TODO(backend): ganti dengan GET /api/profil/laporan; response {data: Laporan[]} khusus pengguna aktif.
- */
-export async function getLaporanSaya() {
-    const [profile, reports] = await Promise.all([readJson('pengguna.json'), getLaporanWarga()]);
-    return reports.filter((report) => profile.laporan.includes(report.id));
-}
-
-/**
  * TODO(backend): ganti dengan GET /api/admin/laporan?status=; response {data: Laporan[]} dengan data pelapor terbatas untuk admin berizin.
  */
 export async function getLaporanAdmin(filters = {}) {
@@ -160,83 +263,56 @@ export async function getLaporanAdmin(filters = {}) {
     return reports.filter((report) => !filters.status || report.status === filters.status);
 }
 
-/**
- * TODO(backend): ganti dengan GET /api/knowledge-graph?relasi[]; response {nodes: Node[], edges: Edge[]}.
- */
 export async function getGraph(filter = {}) {
-    const graph = await readJson('graph.json');
-    if (!filter.relasi || filter.relasi.length === 0) {
-        return graph;
+    const params = queryString(filter);
+    const response = await requestApi(`/knowledge-graph${params ? `?${params}` : ''}`);
+
+    if (!Array.isArray(response.nodes) || !Array.isArray(response.edges)) {
+        throw new Error('Format respons /api/knowledge-graph tidak valid.');
     }
-    const edges = graph.edges.filter((edge) => filter.relasi.includes(edge.type));
-    const ids = new Set(edges.flatMap((edge) => [edge.from, edge.to]));
-    return { nodes: graph.nodes.filter((node) => ids.has(node.id)), edges };
+
+    return response;
 }
 
-/**
- * TODO(backend): ganti dengan GET /api/fauna/{slug}/rekomendasi?limit=6; response {data: Fauna[]}.
- */
-export async function getRekomendasi(slug) {
-    const animal = await getFaunaDetail(slug);
-    const fauna = await getFauna();
-    return fauna.filter((item) => animal.serupa.includes(item.slug));
+export async function getRekomendasi(slug, limit = 6) {
+    const params = queryString({ limit });
+    const response = await requestApi(`/fauna/${encodeURIComponent(slug)}/rekomendasi?${params}`);
+
+    if (!Array.isArray(response.data)) {
+        throw new Error('Format respons rekomendasi fauna tidak valid.');
+    }
+
+    return response.data.map(normalizeAnimal);
 }
 
-/**
- * TODO(backend): ganti dengan POST /api/fauna/perbandingan {slugs: string[]}; response {data: Fauna[]}.
- */
-export async function bandingkan(slugs) {
-    const fauna = await getFauna();
-    return slugs.map((slug) => fauna.find((animal) => animal.slug === slug)).filter(Boolean);
+function favoritesStorageKey() {
+    return `jf_favorites:${document.body.dataset.userScope || 'guest'}`;
+}
+
+export function getFavoriteSlugs() {
+    const stored = localStorage.getItem(favoritesStorageKey());
+    if (stored === null) return [];
+
+    const favorites = JSON.parse(stored);
+    if (!Array.isArray(favorites) || favorites.some((slug) => typeof slug !== 'string')) {
+        throw new Error('Format data favorit lokal tidak valid.');
+    }
+
+    return favorites;
 }
 
 /**
  * TODO(backend): ganti dengan POST /api/favorit/{slug} dan DELETE /api/favorit/{slug}; response {favorit: boolean}.
  */
 export async function toggleFavorit(slug) {
-    const favorites = new Set(JSON.parse(localStorage.getItem('jf_favorites') || '[]'));
+    const favorites = new Set(getFavoriteSlugs());
     if (favorites.has(slug)) {
         favorites.delete(slug);
     } else {
         favorites.add(slug);
     }
-    localStorage.setItem('jf_favorites', JSON.stringify([...favorites]));
+    localStorage.setItem(favoritesStorageKey(), JSON.stringify([...favorites]));
     return favorites.has(slug);
-}
-
-/**
- * TODO(backend): ganti dengan POST /api/laporan-penemuan multipart/form-data {fauna_slug?, nama_bebas, deskripsi, tanggal, latitude, longitude, lokasi, foto[]}; response {data: Laporan}.
- */
-export async function kirimLaporan(payload) {
-    return { ...payload, id: `mock-${Date.now()}`, status: 'menunggu', created_at: new Date().toISOString() };
-}
-
-/**
- * TODO(backend): ganti dengan GET /api/profil; response {pengguna, favorit, riwayat_pencarian, laporan, aktivitas}.
- */
-export async function getProfil() {
-    const [profile, fauna] = await Promise.all([readJson('pengguna.json'), getFauna()]);
-    const storedFavorites = localStorage.getItem('jf_favorites');
-    const favorites = storedFavorites ? JSON.parse(storedFavorites) : profile.favorit;
-    return {
-        ...profile,
-        favorit: favorites,
-        faunaFavorit: fauna.filter((animal) => favorites.includes(animal.slug)),
-    };
-}
-
-/**
- * TODO(backend): ganti dengan POST /api/auth/login {email, password}; response {user: {id, name, email}, session/token}.
- */
-export async function masuk(payload) {
-    return { user: { id: 'demo-user', name: 'Ayu Lestari', email: payload.email } };
-}
-
-/**
- * TODO(backend): ganti dengan POST /api/auth/register {name, email, password, password_confirmation}; response {user, session/token}.
- */
-export async function daftar(payload) {
-    return { user: { id: 'demo-user', name: payload.name, email: payload.email } };
 }
 
 /**

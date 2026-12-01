@@ -27,6 +27,13 @@ class JejakFaunaAssistantService
     {
         $normalizedQuestion = $this->normalize($question);
 
+        if (mb_strlen($normalizedQuestion) <= 2) {
+            return $this->makeResponse(
+                'clarification',
+                'Pertanyaan terlalu singkat untuk dipahami. Sebutkan nama fauna atau informasi yang ingin dicari, seperti habitat atau makanan.',
+            );
+        }
+
         if (preg_match('/\b(endemik|endemis|persebaran|sebaran|lokasi)\b/u', $normalizedQuestion) === 1) {
             return $this->makeResponse(
                 'unsupported',

@@ -108,6 +108,10 @@ class JejakFaunaAssistantControllerTest extends TestCase
 
     public function test_ambiguous_short_query_requests_clarification_without_unrelated_matches(): void
     {
+        $this->mock(SparqlService::class, function (MockInterface $mock): void {
+            $mock->shouldNotReceive('pencarianSemantik');
+        });
+
         $response = $this->postJson('/api/assistant', [
             'question' => 'hi',
         ]);

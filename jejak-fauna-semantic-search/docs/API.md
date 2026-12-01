@@ -1,6 +1,6 @@
 # Jejak Fauna API
 
-Dokumentasi ini mencakup route API yang terdaftar pada aplikasi. Endpoint fauna dan Jejak Fauna Assistant menggunakan dataset `dataset/fauna_kalimantan_final.ttl` melalui `App\Services\SparqlService`. Jika `FUSEKI_ENABLED=true`, service mengambil RDF melalui SPARQL HTTP dari Fuseki; jika `false`, service memakai parser Turtle lokal sebagai fallback eksplisit.
+Dokumentasi ini mencakup route API yang terdaftar pada aplikasi. Semua endpoint mengembalikan JSON. Endpoint fauna dan Jejak Fauna Assistant menggunakan dataset `dataset/fauna_kalimantan.ttl` melalui `App\Services\SparqlService`. Laravel memanggil adapter `scripts/rdf_semantic.py` untuk menjalankan pencarian SPARQL melalui RDFLib. Validasi membaca `dataset/JejakFauna_Ontology_Final.owl` sebagai OWL/XML dengan XML parser, bukan parser RDF/XML.
 
 ## Ringkasan endpoint
 
@@ -11,6 +11,7 @@ Dokumentasi ini mencakup route API yang terdaftar pada aplikasi. Endpoint fauna 
 | `GET` | `/api/fauna/{slug}` | Detail satu fauna |
 | `GET` | `/api/fauna/{slug}/rekomendasi` | Rekomendasi fauna serupa |
 | `POST` | `/api/pencarian-semantik` | Pencarian berdasarkan kalimat Bahasa Indonesia |
+| `GET` | `/api/ontology/validation` | Validasi vocabulary dan data RDF terhadap OWL/XML |
 | `GET` | `/api/knowledge-graph` | Node dan edge knowledge graph |
 | `POST` | `/api/assistant` | Tanya jawab berdasarkan knowledge base fauna |
 
@@ -33,12 +34,13 @@ Query parameters:
 
 | Parameter | Tipe | Aturan |
 |---|---|---|
-| `query` | string | Opsional, maksimal 200 karakter; dicocokkan dengan nama, nama ilmiah, dan deskripsi |
-| `status[]` | string[] | Opsional; key status seperti `StatusKritis`, `StatusTerancam`, `StatusRentan` |
-| `habitat[]` | string[] | Opsional; key habitat dari dataset |
-| `makanan[]` | string[] | Opsional; key makanan dari dataset |
-| `kelompok[]` | string[] | Opsional; misalnya `Mamalia`, `Burung`, `Reptil`, `Amfibi` |
-| `ancaman[]` | string[] | Opsional; key ancaman dari dataset |
+| `query` | string | Opsional, maksimal 200 karakter; pencocokan nama, nama ilmiah, deskripsi dan toleransi typo pada nama |
+| `status[]` | string[] | Opsional; key status seperti `StatusKritis` atau label tampilan `Kritis (CR)` |
+| `habitat[]` | string[] | Opsional; key atau label habitat dari dataset |
+| `makanan[]` | string[] | Opsional; key atau istilah yang cocok dengan label makanan |
+| `kelompok[]` | string[] | Opsional; misalnya `Mamalia`, `Burung`, `Reptil`, `Amfibi`, `Ikan`, `Krustasea`, `Serangga`, `Moluska`, atau `Echinodermata` |
+| `famili[]` | string[] | Opsional; key famili hasil relasi taksonomi, misalnya `Bufonidae` |
+| `ancaman[]` | string[] | Opsional; key atau label ancaman dari dataset |
 | `page` | integer | Opsional, minimal 1; default `1` |
 | `per_page` | integer | Opsional, 1–100; default `12` |
 
@@ -57,19 +59,33 @@ Contoh response `200`:
       "slug": "orangutan-kalimantan",
       "nama": "Orangutan kalimantan",
       "nama_ilmiah": "Pongo pygmaeus",
-      "kelompok": "Lainnya",
+      "kelompok": "Mamalia",
       "deskripsi": "Spesies orang utan asli pulau Kalimantan",
       "status_iucn": "Kritis (CR)",
-      "habitat": ["Hutan Hujan Tropis"],
-      "makanan": ["Telur Burung"],
+      "habitat": ["Hutan Hujan Dataran Rendah Kalimantan"],
+      "makanan": ["Telur burung"],
       "ancaman": ["Kehilangan Dan Degradasi Habitat Alami"],
-      "taksonomi": "Pongo Genus",
+      "taksonomi": ["Pongo (Genus)"],
+      "famili_key": null,
+      "famili": null,
+      "wilayah": ["Kalimantan"],
+      "upaya_konservasi": ["Perlindungan kawasan habitat dan pemantauan populasi"],
+      "latitude": null,
+      "longitude": null,
       "gambar": "http://commons.wikimedia.org/wiki/Special:FilePath/Nanga%20with%20male%20baby.jpg",
       "url_iucn": "https://www.iucnredlist.org/species/17975/259043172",
-      "wikidata": "http://www.wikidata.org/entity/Q599672"
+      "wikidata": "http://www.wikidata.org/entity/Q599672",
+      "sumber": [
+        "https://www.iucnredlist.org/species/17975/259043172",
+        "http://www.wikidata.org/entity/Q599672"
+      ]
     }
   ],
-  "meta": {"page": 1, "per_page": 2, "total": 1}
+  "meta": {
+    "page": 1,
+    "per_page": 2,
+    "total": 1
+  }
 }
 ```
 
@@ -84,11 +100,24 @@ Response `200`:
 ```json
 {
   "data": {
-    "status": {"StatusKritis": "Kritis (CR)", "StatusTerancam": "Terancam (EN)", "StatusRentan": "Rentan (VU)"},
-    "habitat": {"HutanHujanTropis": "Hutan Hujan Tropis"},
-    "makanan": {"BuahbuahanDaunDanSerangga": "Buahbuahan Daun Dan Serangga"},
-    "kelompok": ["Amfibi", "Burung"],
-    "ancaman": {"KehilanganDanDegradasiHabitatAlami": "Kehilangan Dan Degradasi Habitat Alami"}
+    "status": {
+      "StatusKritis": "Kritis (CR)",
+      "StatusTerancam": "Terancam (EN)",
+      "StatusRentan": "Rentan (VU)"
+    },
+    "habitat": {
+      "HutanHujanTropis": "Hutan Hujan Tropis"
+    },
+    "makanan": {
+      "BuahbuahanDaunDanSerangga": "Buahbuahan Daun Dan Serangga"
+    },
+    "kelompok": ["Amfibi", "Burung", "Ikan"],
+    "famili": {
+      "Bufonidae": "Bufonidae"
+    },
+    "ancaman": {
+      "KehilanganDanDegradasiHabitatAlami": "Kehilangan Dan Degradasi Habitat Alami"
+    }
   }
 }
 ```
@@ -103,7 +132,9 @@ Contoh request:
 GET /api/fauna/orangutan-kalimantan
 ```
 
-Response `200` berbentuk `{ "data": Fauna }` dengan field yang sama seperti item katalog. Jika slug tidak ada, response `404`:
+Response `200` berbentuk `{ "data": Fauna }` dengan field yang sama seperti item katalog, termasuk habitat, makanan, ancaman, wilayah, dan upaya konservasi.
+
+Jika slug tidak ada, response `404`:
 
 ```json
 {
@@ -114,7 +145,7 @@ Response `200` berbentuk `{ "data": Fauna }` dengan field yang sama seperti item
 
 ## `GET /api/fauna/{slug}/rekomendasi`
 
-Mengambil fauna lain yang memiliki kesamaan kelompok, status konservasi, atau habitat.
+Mengambil fauna lain melalui relasi SPARQL yang berbagi habitat, makanan, taksonomi, status konservasi, atau kelas kelompok.
 
 Query parameter `limit` opsional, integer 1–20, default `6`.
 
@@ -125,30 +156,47 @@ GET /api/fauna/orangutan-kalimantan/rekomendasi?limit=2
 Response `200`:
 
 ```json
-{"data": [{"slug": "...", "nama": "..."}]}
+{
+  "data": [
+    {
+      "slug": "...",
+      "nama": "..."
+    }
+  ]
+}
 ```
 
 Slug yang tidak ada menghasilkan `404` dengan format error detail fauna; `limit` invalid menghasilkan `422`.
 
 ## `POST /api/pencarian-semantik`
 
-Mencari fauna berdasarkan token, sinonim habitat/makanan/status/kelompok, nama, dan deskripsi dari data RDF yang sudah dimuat melalui Fuseki atau fallback lokal. Pengambilan data dilakukan dari resource/property dataset; scoring semantik masih berupa aturan berbobot di PHP, bukan embedding atau reasoner.
+Mencari fauna berdasarkan token, sinonim habitat/makanan/status/kelompok, nama, deskripsi, dan objek relasi RDF. Laravel memanggil adapter `scripts/rdf_semantic.py` untuk menjalankan pencarian SPARQL melalui RDFLib. Scoring semantik menggunakan aturan berbobot, bukan embedding atau reasoner.
 
 Request JSON wajib:
 
 ```json
-{"kalimat": "satwa pemakan buah di hutan"}
+{
+  "kalimat": "satwa pemakan buah di hutan"
+}
 ```
 
-`kalimat` harus berupa string dengan panjang 2–500 karakter. Response `200`:
+`kalimat` harus berupa string dengan panjang 2–500 karakter.
+
+Response `200`:
 
 ```json
 {
   "data": [
     {
-      "fauna": {"slug": "...", "nama": "..."},
+      "fauna": {
+        "slug": "...",
+        "nama": "..."
+      },
       "skor": 2,
-      "alasan_kecocokan": ["makanan: ...", "habitat: ..."]
+      "alasan_kecocokan": [
+        "makanan: ...",
+        "habitat: ..."
+      ]
     }
   ]
 }
@@ -158,12 +206,14 @@ Payload kosong, terlalu pendek, atau terlalu panjang menghasilkan `422`.
 
 ## `POST /api/assistant`
 
-Jejak Fauna Assistant mengidentifikasi maksud pertanyaan dan menggunakan hasil `SparqlService::pencarianSemantik()` untuk menyusun jawaban dari data fauna yang ditemukan. Endpoint ini menerima maksimal 10 request per menit per IP dan memvalidasi `question` sebagai string sepanjang 2–500 karakter.
+Jejak Fauna Assistant mengidentifikasi maksud pertanyaan dan menggunakan hasil pencarian semantik untuk menyusun jawaban dari data fauna yang ditemukan. Endpoint ini menerima maksimal 10 request per menit per IP dan memvalidasi `question` sebagai string sepanjang 2–500 karakter.
 
 Request JSON:
 
 ```json
-{"question": "Di mana habitat bekantan?"}
+{
+  "question": "Di mana habitat bekantan?"
+}
 ```
 
 Response `200` jika fauna ditemukan:
@@ -172,17 +222,134 @@ Response `200` jika fauna ditemukan:
 {
   "status": "answered",
   "answer": "Menurut knowledge base Jejak Fauna, habitat bekantan adalah Hutan Hujan Tropis.",
-  "matches": [{"slug": "nasalis-larvatus", "nama": "bekantan", "nama_ilmiah": "Nasalis larvatus"}],
+  "matches": [
+    {
+      "slug": "nasalis-larvatus",
+      "nama": "bekantan",
+      "nama_ilmiah": "Nasalis larvatus"
+    }
+  ],
   "sources": [
-    {"fauna": "bekantan", "name": "Knowledge base Jejak Fauna", "url": null},
-    {"fauna": "bekantan", "name": "IUCN Red List", "url": "https://www.iucnredlist.org/species/14352/195372486"}
+    {
+      "fauna": "bekantan",
+      "name": "Knowledge base Jejak Fauna",
+      "url": null
+    },
+    {
+      "fauna": "bekantan",
+      "name": "IUCN Red List",
+      "url": "https://www.iucnredlist.org/species/14352/195372486"
+    }
   ]
 }
 ```
 
-`status` dapat bernilai `answered`, `clarification`, `not_found`, atau `unsupported`. `clarification` berarti semantic search menemukan kandidat tetapi tidak dapat mengidentifikasi satu spesies dengan pasti. Pertanyaan tentang endemisme atau persebaran/lokasi dijawab sebagai `unsupported` karena properti tersebut tidak tersedia dalam bentuk yang dapat digunakan pada data publik `SparqlService`. Pertanyaan valid yang tidak menghasilkan fauna memberikan `not_found`; input invalid menghasilkan `422`. Kegagalan Fuseki mengikuti error API `503` yang sudah digunakan aplikasi.
+`status` dapat bernilai `answered`, `clarification`, `not_found`, atau `unsupported`.
 
-Jawaban untuk karakteristik menggunakan deskripsi yang tersedia, bukan inferensi ontology. Pencarian mengandalkan semantic matching berbobot yang ada di PHP; endpoint ini tidak menjalankan SPARQL bebas, reasoner, atau layanan AI eksternal.
+- `answered`: jawaban berhasil disusun dari data fauna yang ditemukan.
+- `clarification`: pencarian menemukan kandidat tetapi belum dapat mengidentifikasi satu spesies dengan pasti.
+- `not_found`: pertanyaan valid tetapi tidak menghasilkan fauna yang cocok.
+- `unsupported`: jenis pertanyaan belum didukung oleh data atau kemampuan assistant.
+
+Input invalid menghasilkan `422`. Kegagalan akses knowledge base menghasilkan HTTP `503`.
+
+Jawaban untuk karakteristik menggunakan deskripsi yang tersedia, bukan inferensi ontology. Endpoint ini menggunakan hasil pencarian dari knowledge base dan tidak menjalankan layanan AI eksternal.
+
+## `GET /api/ontology/validation`
+
+Memvalidasi dataset Turtle terhadap ontology OWL/XML tanpa memodifikasi kedua file. Response memisahkan vocabulary yang belum didefinisikan dari vocabulary OWL yang sudah didefinisikan tetapi belum digunakan. Pemeriksaan mencakup namespace, datatype literal, dan integrity check project untuk domain/range serta hubungan fauna; endpoint ini bukan OWL reasoner.
+
+Response `200`:
+
+```json
+{
+  "data": {
+    "triple_count": 3594,
+    "fauna_count": 193,
+    "class_count": 14,
+    "property_count": 21,
+    "valid_count": 2463,
+    "vocabulary": {
+      "namespace": "https://jejakfauna.org/ontology#",
+      "namespace_matches": true
+    },
+    "classes": {
+      "used": [
+        "Amfibi",
+        "Ancaman",
+        "Burung",
+        "Fauna",
+        "Habitat",
+        "Ikan",
+        "Lokasi",
+        "Makanan",
+        "Mamalia",
+        "Reptil",
+        "StatusKonservasi",
+        "Taksonomi",
+        "UpayaKonservasi",
+        "Wilayah"
+      ],
+      "undefined": [],
+      "unused": ["AreaHabitat", "Observasi", "StatusEndemisme", "WilayahPersebaran"]
+    },
+    "properties": {
+      "used": [
+        "beradaDiWilayah",
+        "berstatusKonservasi",
+        "deskripsi",
+        "deskripsiAncaman",
+        "deskripsiKonservasi",
+        "jenisLokasi",
+        "kodeIUCN",
+        "memakan",
+        "mempunyaiAncaman",
+        "mempunyaiHabitat",
+        "mempunyaiLokasi",
+        "mempunyaiUpayaKonservasi",
+        "namaHabitat",
+        "namaIlmiah",
+        "namaLokal",
+        "namaLokasi",
+        "namaWilayah",
+        "sumberKoordinat",
+        "termasukTaksonomi",
+        "tersebarDi",
+        "urlGambar"
+      ],
+      "undefined": [],
+      "unused": [
+        "asWKT",
+        "beratTubuh",
+        "berstatusEndemisme",
+        "coordinateUncertaintyInMeters",
+        "hasGeometry",
+        "lat",
+        "long",
+        "memilikiHabitatTerverifikasi",
+        "memilikiObservasi",
+        "memilikiWilayahPersebaran",
+        "namaSumber",
+        "panjangTubuh",
+        "sumberData",
+        "tanggalObservasi",
+        "terjadiDiLokasi"
+      ]
+    },
+    "errors": [],
+    "warnings": [
+      "OWL classes defined but unused by RDF: AreaHabitat, Observasi, StatusEndemisme, WilayahPersebaran.",
+      "OWL properties defined but unused by RDF: asWKT, beratTubuh, berstatusEndemisme, coordinateUncertaintyInMeters, hasGeometry, lat, long, memilikiHabitatTerverifikasi, memilikiObservasi, memilikiWilayahPersebaran, namaSumber, panjangTubuh, sumberData, tanggalObservasi, terjadiDiLokasi."
+    ]
+  }
+}
+```
+
+`valid_count` menghitung triple unik yang predikatnya berada pada namespace Jejak Fauna dan tidak ditandai invalid oleh integrity check. Satu triple dihitung invalid satu kali walaupun beberapa pemeriksaan melaporkannya. Triple `rdf:type` dan predicate di luar namespace Jejak Fauna tidak masuk hitungan; warning juga tidak mengurangi angka ini. Jadi `valid_count` bukan jumlah seluruh triple yang diinferensikan OWL.
+
+Dalam semantik OWL, beberapa deklarasi domain atau range pada property berlaku secara konjungtif (intersection). Validator tidak menjalankan OWL reasoner. Sebagai kebijakan integritas project, untuk subject/object yang mempunyai tipe eksplisit, semua domain/range deklarasi harus tercakup oleh tipe eksplisit beserta closure `rdfs:subClassOf`; kekurangan dilaporkan sebagai integrity error, bukan pelanggaran inferensi OWL. Subject/object tanpa tipe eksplisit hanya menghasilkan warning sesuai open-world semantics. Object property juga harus menunjuk resource RDF (`URIRef` atau blank node), bukan `Literal`. Dataset kosong menghasilkan hitungan nol dan warning, bukan response sukses berbentuk error.
+
+Kesalahan runtime Python/RDFLib atau file dataset/ontology yang tidak tersedia menghasilkan HTTP `503` JSON, dan detail teknis dicatat pada log server.
 
 ## `GET /api/knowledge-graph`
 
@@ -194,11 +361,13 @@ Query parameters:
 |---|---|---|
 | `relasi[]` | string[] | Opsional; `hidupDi`, `memakan`, `terancamOleh`, `bagianDari` |
 | `limit` | integer | Opsional, 1–200 fauna; default `50` |
+| `kelompok` | string | Opsional; batasi graph pada satu kelompok fauna |
+| `habitat` | string | Opsional; key habitat dari dataset |
 
 Contoh request:
 
 ```text
-GET /api/knowledge-graph?relasi[]=hidupDi&limit=2
+GET /api/knowledge-graph?relasi[]=hidupDi&kelompok=Amfibi&limit=2
 ```
 
 Response `200`:
@@ -206,10 +375,20 @@ Response `200`:
 ```json
 {
   "nodes": [
-    {"id": "fauna:orangutan-kalimantan", "label": "Orangutan kalimantan", "type": "fauna", "slug": "orangutan-kalimantan"}
+    {
+      "id": "fauna:orangutan-kalimantan",
+      "label": "Orangutan kalimantan",
+      "type": "fauna",
+      "slug": "orangutan-kalimantan"
+    }
   ],
   "edges": [
-    {"from": "fauna:orangutan-kalimantan", "to": "habitat:HutanHujanTropis", "label": "hidup di", "type": "hidupDi"}
+    {
+      "from": "fauna:orangutan-kalimantan",
+      "to": "habitat:HutanHujanTropis",
+      "label": "hidup di",
+      "type": "hidupDi"
+    }
   ]
 }
 ```
@@ -218,10 +397,20 @@ Nilai relasi atau limit yang tidak valid menghasilkan `422`.
 
 ## Sumber data dan batasan
 
-- Sumber data: `dataset/fauna_kalimantan_final.ttl`.
-- Dataset terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna`.
-- Mode Fuseki menggunakan query SPARQL HTTP read-only pada endpoint yang dikonfigurasi; hasil tidak dicache agar kegagalan Fuseki segera terlihat sebagai `503`.
-- Mode fallback lokal menggunakan parser Turtle dan cache file Laravel selama 1 jam.
-- Jika Fuseki aktif tetapi tidak tersedia, API mengembalikan `503` dengan `error: fuseki_unavailable`, bukan diam-diam beralih ke parser lokal.
-- Konfigurasi Fuseki: `FUSEKI_ENABLED`, `FUSEKI_URL`, `FUSEKI_DATASET`, `FUSEKI_QUERY_ENDPOINT`, dan `FUSEKI_TIMEOUT`.
-- Endpoint laporan warga, autentikasi, favorit, profil, moderasi, sebaran GeoJSON, dan perbandingan belum terdaftar pada route API saat ini.
+- Sumber data: `dataset/fauna_kalimantan.ttl`.
+- Laravel menjalankan RDFLib sebagai subprocess melalui `scripts/rdf_semantic.py` untuk pengambilan katalog, pencarian semantik, detail, rekomendasi, graph, dan filter.
+- OWL/XML digunakan untuk validasi vocabulary dan constraint. Dataset tidak diubah atau dipaksakan menjadi RDF/XML.
+- Koordinat peta dibaca dari properti WGS84 `geo:lat` dan `geo:long` pada individu fauna. Koordinat kosong, non-finite, atau di luar rentang latitude/longitude dikembalikan sebagai `null`.
+- Dataset yang didokumentasikan berisi 193 resource `jf:Fauna` dan 3.125 triple.
+- Peta menggunakan tile OpenStreetMap. Marker laporan warga masih memakai data demo terpisah dari katalog fauna.
+- Endpoint laporan warga, autentikasi, favorit, profil, moderasi, dan sebaran GeoJSON belum terdaftar pada route API saat ini.
+
+## Menyiapkan RDFLib
+
+Pasang dependency Python dari root proyek:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Secara default Laravel menjalankan `python`, membaca file dataset dan ontology di folder `dataset`, dan memberi waktu operasi maksimal 30 detik. Atur `RDF_PYTHON_BINARY`, `RDF_DATASET_PATH`, `RDF_ONTOLOGY_PATH`, atau `RDF_TIMEOUT` pada environment deployment jika lokasi/runtime berbeda.
