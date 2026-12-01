@@ -10,14 +10,14 @@ use Illuminate\Support\Facades\Http;
 /**
  * SparqlService
  *
- * Menyediakan query semantik terhadap dataset RDF/Turtle fauna Kalimantan
- * secara in-process (tanpa Fuseki / library RDF eksternal).
+ * Menyediakan akses ke dataset RDF/Turtle melalui Fuseki atau parser lokal.
  *
  * Strategi:
- *   - Parse file TTL sekali → cache via Laravel Cache (file driver, 1 jam)
- *   - Semua filter, paginasi, dan pencarian semantik dijalankan di PHP
+ *   - Mode Fuseki menjalankan query SPARQL read-only.
+ *   - Mode lokal mem-parse file TTL dan menyimpan hasilnya di file cache selama 1 jam.
+ *   - Filter, paginasi, dan pencarian semantik tetap dijalankan di PHP.
  *
- * Dataset: dataset/fauna_kalimantan.ttl
+ * Dataset: dataset/fauna_kalimantan_final.ttl
  * Namespace: https://jejakfauna.org/ontology#  (prefix jf:)
  */
 class SparqlService
@@ -27,7 +27,7 @@ class SparqlService
     // ------------------------------------------------------------------
 
     /** Cache key untuk hasil parsing TTL. */
-    protected const CACHE_KEY = 'jejak_fauna_parsed_ttl_v2';
+    protected const CACHE_KEY = 'jejak_fauna_parsed_ttl_v3';
 
     /** Durasi cache dalam detik (1 jam). Dataset bersifat statis. */
     protected const CACHE_TTL = 3600;
@@ -47,7 +47,7 @@ class SparqlService
 
     public function __construct()
     {
-        $this->ttlPath = base_path('dataset/fauna_kalimantan.ttl');
+        $this->ttlPath = base_path('dataset/fauna_kalimantan_final.ttl');
     }
 
     // ==================================================================
@@ -550,6 +550,7 @@ SPARQL;
                 }
                 $current = $this->newFaunaEntry($m[1]);
                 $current['is_fauna'] = str_contains($m[2], 'jf:Fauna');
+                $current['reading_types'] = str_ends_with(rtrim($m[2]), ',');
                 $this->parseTypes($current, $m[2]);
                 // Jika ada predikasi lain di baris yang sama setelah " ;"
                 $this->parseProperty($current, $trimmed);
@@ -559,6 +560,13 @@ SPARQL;
 
             // Baris properti (indented)
             if ($current !== null && preg_match('/^\s+(jf:|rdfs:|owl:)/', $line)) {
+                if ($current['reading_types']) {
+                    $this->parseTypes($current, $trimmed);
+                    $current['reading_types'] = str_ends_with(rtrim($trimmed), ',');
+
+                    continue;
+                }
+
                 if (str_contains($trimmed, 'jf:Fauna')) {
                     $current['is_fauna'] = true;
                 }
@@ -583,6 +591,7 @@ SPARQL;
         return [
             'subject' => $subject,
             'is_fauna' => false,
+            'reading_types' => false,
             'slug' => $this->subjectToSlug($subject),
             'nama' => null,
             'nama_ilmiah' => null,

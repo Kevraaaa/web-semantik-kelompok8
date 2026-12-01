@@ -1,6 +1,6 @@
 # Serah Terima Backend — Jejak Fauna Kalimantan
 
-Project kini memiliki backend API fauna yang berjalan melalui HTTP. Endpoint aktual dan contoh payload lengkap tersedia di [docs/API.md](API.md). Dataset `dataset/fauna_kalimantan.ttl` terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna`. `SparqlService` dapat membaca dataset melalui Fuseki/SPARQL HTTP atau fallback parser lokal yang eksplisit.
+Project kini memiliki backend API fauna yang berjalan melalui HTTP. Endpoint aktual dan contoh payload lengkap tersedia di [docs/API.md](API.md). Dataset `dataset/fauna_kalimantan_final.ttl` terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna`. `SparqlService` dapat membaca dataset melalui Fuseki/SPARQL HTTP atau fallback parser lokal yang eksplisit.
 
 Backend yang sudah tersedia:
 
@@ -9,6 +9,7 @@ Backend yang sudah tersedia:
 - detail fauna berdasarkan slug;
 - rekomendasi berbasis kesamaan kelompok, status, dan habitat;
 - pencarian semantik berbasis token dan sinonim Bahasa Indonesia;
+- Jejak Fauna Assistant dengan jawaban berbasis semantic search dan sumber knowledge base;
 - knowledge graph node/edge dari relasi fauna, kelompok, habitat, makanan, dan ancaman.
 
 Validasi request dan error response API telah diuji melalui HTTP. Fallback lokal menggunakan file cache secara eksplisit sehingga endpoint fauna tidak bergantung pada database lokal. Mode Fuseki tidak memakai cache hasil query agar kehilangan koneksi dapat dikembalikan sebagai HTTP `503`.

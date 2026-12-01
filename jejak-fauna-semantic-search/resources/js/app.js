@@ -1,5 +1,6 @@
 import './theme.js';
 import './toast.js';
+import './assistant.js';
 
 const page = document.body.dataset.page;
 

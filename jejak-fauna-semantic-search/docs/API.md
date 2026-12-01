@@ -1,6 +1,6 @@
 # Jejak Fauna API
 
-Dokumentasi ini hanya mencakup route API yang benar-benar terdaftar pada aplikasi saat ini. Semua endpoint mengembalikan JSON dan menggunakan dataset `dataset/fauna_kalimantan.ttl` melalui `App\Services\SparqlService`. Jika `FUSEKI_ENABLED=true`, service mengambil RDF melalui SPARQL HTTP dari Fuseki; jika `false`, service memakai parser Turtle lokal sebagai fallback eksplisit.
+Dokumentasi ini mencakup route API yang terdaftar pada aplikasi. Endpoint fauna dan Jejak Fauna Assistant menggunakan dataset `dataset/fauna_kalimantan_final.ttl` melalui `App\Services\SparqlService`. Jika `FUSEKI_ENABLED=true`, service mengambil RDF melalui SPARQL HTTP dari Fuseki; jika `false`, service memakai parser Turtle lokal sebagai fallback eksplisit.
 
 ## Ringkasan endpoint
 
@@ -12,6 +12,7 @@ Dokumentasi ini hanya mencakup route API yang benar-benar terdaftar pada aplikas
 | `GET` | `/api/fauna/{slug}/rekomendasi` | Rekomendasi fauna serupa |
 | `POST` | `/api/pencarian-semantik` | Pencarian berdasarkan kalimat Bahasa Indonesia |
 | `GET` | `/api/knowledge-graph` | Node dan edge knowledge graph |
+| `POST` | `/api/assistant` | Tanya jawab berdasarkan knowledge base fauna |
 
 Validasi gagal menggunakan HTTP `422` dengan bentuk umum:
 
@@ -155,6 +156,34 @@ Request JSON wajib:
 
 Payload kosong, terlalu pendek, atau terlalu panjang menghasilkan `422`.
 
+## `POST /api/assistant`
+
+Jejak Fauna Assistant mengidentifikasi maksud pertanyaan dan menggunakan hasil `SparqlService::pencarianSemantik()` untuk menyusun jawaban dari data fauna yang ditemukan. Endpoint ini menerima maksimal 10 request per menit per IP dan memvalidasi `question` sebagai string sepanjang 2–500 karakter.
+
+Request JSON:
+
+```json
+{"question": "Di mana habitat bekantan?"}
+```
+
+Response `200` jika fauna ditemukan:
+
+```json
+{
+  "status": "answered",
+  "answer": "Menurut knowledge base Jejak Fauna, habitat bekantan adalah Hutan Hujan Tropis.",
+  "matches": [{"slug": "nasalis-larvatus", "nama": "bekantan", "nama_ilmiah": "Nasalis larvatus"}],
+  "sources": [
+    {"fauna": "bekantan", "name": "Knowledge base Jejak Fauna", "url": null},
+    {"fauna": "bekantan", "name": "IUCN Red List", "url": "https://www.iucnredlist.org/species/14352/195372486"}
+  ]
+}
+```
+
+`status` dapat bernilai `answered`, `clarification`, `not_found`, atau `unsupported`. `clarification` berarti semantic search menemukan kandidat tetapi tidak dapat mengidentifikasi satu spesies dengan pasti. Pertanyaan tentang endemisme atau persebaran/lokasi dijawab sebagai `unsupported` karena properti tersebut tidak tersedia dalam bentuk yang dapat digunakan pada data publik `SparqlService`. Pertanyaan valid yang tidak menghasilkan fauna memberikan `not_found`; input invalid menghasilkan `422`. Kegagalan Fuseki mengikuti error API `503` yang sudah digunakan aplikasi.
+
+Jawaban untuk karakteristik menggunakan deskripsi yang tersedia, bukan inferensi ontology. Pencarian mengandalkan semantic matching berbobot yang ada di PHP; endpoint ini tidak menjalankan SPARQL bebas, reasoner, atau layanan AI eksternal.
+
 ## `GET /api/knowledge-graph`
 
 Menghasilkan graph dari fauna, kelompok, habitat, makanan, dan ancaman pada dataset.
@@ -189,7 +218,7 @@ Nilai relasi atau limit yang tidak valid menghasilkan `422`.
 
 ## Sumber data dan batasan
 
-- Sumber data: `dataset/fauna_kalimantan.ttl`.
+- Sumber data: `dataset/fauna_kalimantan_final.ttl`.
 - Dataset terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna`.
 - Mode Fuseki menggunakan query SPARQL HTTP read-only pada endpoint yang dikonfigurasi; hasil tidak dicache agar kegagalan Fuseki segera terlihat sebagai `503`.
 - Mode fallback lokal menggunakan parser Turtle dan cache file Laravel selama 1 jam.

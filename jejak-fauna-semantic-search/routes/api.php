@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\FaunaController;
+use App\Http\Controllers\Api\JejakFaunaAssistantController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 | di bootstrap/app.php dengan ->withRouting(api: __DIR__.'/../routes/api.php').
 |
 | Data bersumber dari SparqlService yang mem-parse dataset RDF/Turtle:
-|   dataset/fauna_kalimantan.ttl
+|   dataset/fauna_kalimantan_final.ttl
 |
 */
 
@@ -46,3 +47,9 @@ Route::post('/pencarian-semantik', [FaunaController::class, 'pencarianSemantik']
 
 // GET /api/knowledge-graph?relasi[]=hidupDi&limit=50
 Route::get('/knowledge-graph', [FaunaController::class, 'knowledgeGraph'])->name('api.knowledge-graph');
+
+// POST /api/assistant
+// Body: { "question": "Di mana habitat bekantan?" }
+Route::post('/assistant', [JejakFaunaAssistantController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('api.assistant.store');

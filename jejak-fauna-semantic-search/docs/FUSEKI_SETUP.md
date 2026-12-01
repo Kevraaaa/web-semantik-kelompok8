@@ -9,7 +9,7 @@ Fuseki diunduh dari sumber resmi Apache, checksum SHA-512 diverifikasi, dan diek
 Fuseki akan menjadi server SPARQL lokal untuk dataset `jejak-fauna`, dengan TDB2 sebagai penyimpanan persisten. Dataset sumber tetap:
 
 ```text
-dataset/fauna_kalimantan.ttl
+dataset/fauna_kalimantan_final.ttl
 ```
 
 Jangan mengubah atau mengganti file Turtle tersebut. Database TDB2 adalah runtime data dan tidak boleh disimpan ke Git.
@@ -117,7 +117,7 @@ Jangan menghapus direktori database untuk sekadar restart. Buat backup sebelum r
 ## Troubleshooting
 
 - Port 3030 sibuk: periksa `Get-NetTCPConnection -LocalPort 3030`; jangan menghentikan proses yang tidak dikenal.
-- Dataset kosong: pastikan loader memakai file `dataset/fauna_kalimantan.ttl` yang sama dan query diarahkan ke dataset `jejak-fauna`.
+- Dataset kosong: pastikan loader memakai file `dataset/fauna_kalimantan_final.ttl` yang sama dan query diarahkan ke dataset `jejak-fauna`.
 - Loader gagal: jalankan validasi RIOT dan periksa versi Java/Fuseki.
 - Database terkunci: pastikan tidak ada proses Fuseki/Jena lain yang sedang memakai direktori TDB2.
 - Laravel mendapat timeout: pastikan Fuseki aktif, URL dataset benar, dan endpoint query sesuai UI versi Fuseki.
