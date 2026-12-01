@@ -87,6 +87,9 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
     background-size: 7px 7px, cover, cover;
     background-repeat: repeat, no-repeat, no-repeat;
 }
+.home-hero-image {
+    background-image: radial-gradient(rgb(239 244 189 / 5%) .7px, transparent .7px), linear-gradient(90deg, rgb(12 22 12 / 88%) 0%, rgb(20 30 18 / 73%) 45%, rgb(20 30 18 / 30%) 100%), url('../../public/images/beranda-background.jpg');
+}
 .hero-insight { border-color: rgb(239 244 189 / 22%); background: linear-gradient(145deg, rgb(29 44 26 / 90%), rgb(20 32 22 / 78%)); box-shadow: 0 28px 80px rgb(7 13 6 / 38%); }
 .hero-insight-icon { border: 1px solid rgb(239 244 189 / 22%); background: rgb(239 244 189 / 10%); color: var(--highlight); }
 .hero-kicker { border-color: rgb(239 244 189 / 25%); background: rgb(10 20 12 / 45%); }

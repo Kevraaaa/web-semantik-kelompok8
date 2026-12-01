@@ -2,7 +2,7 @@
 @section('title', 'Jejak Fauna Kalimantan — Jelajahi, Pelajari, Lindungi')
 @section('page', 'home')
 @section('content')
-    <section class="hero-image hero-grain relative flex min-h-[min(760px,88svh)] items-center overflow-hidden">
+    <section class="hero-image home-hero-image hero-grain relative flex min-h-[min(760px,88svh)] items-center overflow-hidden">
         <div class="container-page relative z-10 grid w-full grid-cols-1 gap-12 py-16 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
             <div class="hero-copy min-w-0 max-w-3xl" data-hero-copy>
                 <div class="hero-kicker mb-7 inline-flex items-center gap-2 rounded-full border border-fresh-grown/20 bg-black/20 px-3 py-1.5 text-xs text-fresh-grown backdrop-blur"><span aria-hidden="true">✦</span> Ensiklopedia satwa liar Borneo</div>
