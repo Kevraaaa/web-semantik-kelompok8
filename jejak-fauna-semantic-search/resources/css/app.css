@@ -401,9 +401,32 @@ label.flex.items-center.gap-3 span {
 }
 
 .fauna-visual { position: relative; overflow: hidden; background: linear-gradient(145deg, #435837, #243525 55%, #516f7a); }
-.fauna-visual::before, .fauna-visual::after { position: absolute; content: ''; pointer-events: none; }
-.fauna-visual::before { width: 13rem; height: 13rem; right: -4rem; top: -5rem; border: 1px solid rgb(239 244 189 / 17%); border-radius: 50%; box-shadow: 0 0 0 20px rgb(239 244 189 / 4%), 0 0 0 42px rgb(239 244 189 / 4%); }
-.fauna-visual::after { inset: auto -1rem -3rem auto; width: 15rem; height: 7rem; border-radius: 50% 50% 0 0; background: rgb(8 20 12 / 25%); transform: rotate(-15deg); }
+/* Foto fauna tampil natural: tidak ada lapisan transparan, gradient, maupun pseudo-element di atasnya. */
+.fauna-visual > img { display: block; opacity: 1; mix-blend-mode: normal; filter: none; }
+.fauna-card { background: var(--surface); }
+.fauna-visual::before, .fauna-visual::after { content: none; }
+/* Placeholder ikon fauna: tampil selama foto belum termuat atau gagal dimuat.
+   Setelah foto termuat, foto menutupinya sehingga warna asli terlihat penuh. */
+.fauna-visual > img { transition: opacity .4s ease; }
+.fauna-visual > img[data-placeholder] { opacity: 0; }
+.fauna-visual > img:not([data-placeholder]) + .fauna-visual-placeholder { display: none; }
+.fauna-visual-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: rgb(239 244 189 / 70%); }
+.fauna-visual-placeholder .fauna-icon { width: 3.2rem; height: 3.2rem; border-radius: 1rem; border-color: rgb(239 244 189 / 22%); background: rgb(10 20 12 / 30%); }
+.fauna-visual-placeholder .fauna-icon svg { width: 1.9rem; height: 1.9rem; }
+.fauna-visual-placeholder-sm .fauna-icon { width: 2rem; height: 2rem; border-radius: .65rem; }
+.fauna-visual-placeholder-sm .fauna-icon svg { width: 1.2rem; height: 1.2rem; }
+/* Ikon fauna — ringkas, bergaris, menyatu dengan tema hijau Jejak Fauna. */
+.fauna-icon { display: inline-grid; flex: none; place-items: center; width: 1.85rem; height: 1.85rem; border: 1px solid rgb(239 244 189 / 22%); border-radius: 0.6rem; background: rgb(85 111 48 / 30%); color: var(--highlight); }
+.fauna-icon svg { width: 1.12rem; height: 1.12rem; }
+.fauna-icon-sm { width: 1.5rem; height: 1.5rem; border-radius: 0.5rem; }
+.fauna-icon-sm svg { width: 0.95rem; height: 0.95rem; }
+.fauna-icon-lg { width: 3.4rem; height: 3.4rem; border-radius: 1rem; background: rgb(85 111 48 / 26%); }
+.fauna-icon-lg svg { width: 2.1rem; height: 2.1rem; }
+.fauna-visual .fauna-icon { border-color: rgb(239 244 189 / 28%); background: rgb(10 20 12 / 45%); backdrop-filter: blur(8px); }
+.fauna-badge .fauna-icon { background: rgb(239 244 189 / 92%); color: #23361a; }
+/* Tirai tipis di dasar foto agar label kecil pada badge tetap terbaca. */
+.fauna-badge { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid rgb(239 244 189 / 16%); border-radius: 999px; background: rgb(10 20 12 / 55%); padding: 0.24rem 0.7rem 0.24rem 0.24rem; color: #f0f0e5; font-size: 0.68rem; backdrop-filter: blur(8px); }
+.card-hover:hover .fauna-icon { border-color: rgb(239 244 189 / 45%); }
 .forest-mark { color: var(--highlight); filter: drop-shadow(0 5px 16px rgb(8 18 10 / 25%)); }
 .conservation-chip { display: inline-flex; align-items: center; border: 1px solid rgb(239 244 189 / 13%); border-radius: 999px; background: rgb(239 244 189 / 8%); padding: .35rem .65rem; color: #e4e6c6; font-size: .68rem; font-weight: 600; }
 /* ============================================================

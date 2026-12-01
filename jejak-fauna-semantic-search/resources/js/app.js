@@ -1,5 +1,7 @@
 import './toast.js';
 
+// Foto fauna gagal dimuat → sembunyikan foto dan tampilkan ikon fauna yang sudah
+// tersedia di kartu (bukan ilustrasi hijau placeholder, agar warna tampilan tetap netral).
 document.addEventListener('error', (event) => {
     const image = event.target;
     if (!(image instanceof HTMLImageElement) || !image.hasAttribute('data-fauna-image') || image.dataset.fallbackApplied) {
@@ -7,6 +9,14 @@ document.addEventListener('error', (event) => {
     }
 
     image.dataset.fallbackApplied = 'true';
+    const visual = image.closest('.fauna-visual');
+
+    if (visual?.querySelector('.fauna-visual-placeholder')) {
+        image.dataset.placeholder = 'true';
+        image.removeAttribute('src');
+        return;
+    }
+
     image.src = '/images/fauna-placeholder.svg';
 }, true);
 

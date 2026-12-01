@@ -69,11 +69,63 @@ function optimizeFaunaImage(image) {
         ? image.replace('http://', 'https://')
         : image;
 
-    if (!url.startsWith(secureCommonsFilePath) || /[?&]width=/.test(url)) {
+    if (!url.startsWith(secureCommonsFilePath)) {
         return url;
     }
 
-    return `${url}${url.includes('?') ? '&' : '?'}width=800`;
+    // Ukuran asli Commons bisa puluhan megapiksel (lambat dimuat). Pakai versi 800px
+    // agar foto tampil tajam di kartu tanpa menunggu berkas raksasa.
+    const base = url.replace(/[?&]width=\d+/, '');
+    const separator = base.includes('?') ? '&' : '?';
+
+    return `${base}${separator}width=800`;
+}
+
+// Jenis fauna untuk pemilihan ikon (selaras dengan <x-fauna-icon>).
+const FAUNA_KATA_KUNCI = {
+    burung: ['aves', 'columbid', 'burung', 'merpati', 'sikatan', 'luntur', 'paok', 'pitta', 'kuau', 'puyuh', 'berencet', 'empuloh', 'rangkong', 'jambu fruit', 'perkici', 'cica', 'murai', 'kangkok'],
+    reptil: ['reptil', 'crocodyl', 'tomistoma', 'batagur', 'orlitia', 'siebenrockiella', 'heosemys', 'notochelys', 'pelochelys', 'buaya', 'ular', 'kura-kura', 'tuntong', 'turtle', 'ophiophagus', 'elaphe'],
+    amfibi: ['amfibi', 'bufonid', 'bombinatorid', 'katak', 'kodok', 'ansonia', 'barbourula', 'meristogenys', 'pelophryne', 'philautus', 'frog', 'toad'],
+    ikan: ['ikan ', ' fish', 'fish', 'betta', 'cyprinid', 'clarias', 'barbodes', 'parosphromenus', 'sphaerichthys', 'pangio', 'pari', 'hiu', 'shark', 'ray', 'sawfish', 'seahorse', 'kuda laut', 'arwana', 'botia', 'loach', 'stingray', 'eagle ray', 'catfish', 'goby', 'rasbora'],
+    primata: ['primata', 'pongo', 'nasalis', 'hylobates', 'presbytis', 'nycticebus', 'loris', 'owa', 'lutung', 'beruk', 'kukang', 'kungkang', 'bekantan', 'orangutan', 'surili', 'tarsius', 'monkey', 'ape'],
+    mamalia: ['mamalia', 'aonyx', 'arctictis', 'binturong', 'catopuma', 'kucing', 'rusa', 'banteng', 'gajah', 'babirusa', 'sus barbatus', 'elephas', 'bos javanicus', 'musang', 'rheithrosciurus', 'pteromyscus', 'petinomys', 'murina', 'beruang', 'macan', 'neofelis', 'paus', 'lumba', 'dugong', 'dolphin', 'otter'],
+    serangga: ['libellulid', 'coenagrionid', 'gryllacris', 'amphicnemis', 'brachygonia', 'dragonfly', 'damselfly', 'capung', 'lalat', 'kumbang'],
+    moluska: ['brotia', 'ctenodesma', 'discomya', 'elongaria', 'paludomus', 'pseudodon', 'rectidens', 'schistodesmus', 'pachychilid', 'siput', 'kerang', 'keong', 'bivalve', 'gastropod'],
+    krustasea: ['gecarcinucidae', 'arachnothelphusa', 'adeleana', 'crustacean', 'kepiting', 'udang', 'crab', 'shrimp'],
+};
+
+function faunaIconJenis(animal = {}) {
+    const taksonomi = Array.isArray(animal.taksonomi) ? animal.taksonomi.join(' ') : (animal.taksonomi || '');
+    const teks = `${animal.kelompok || ''} ${taksonomi} ${animal.nama || ''} ${animal.nama_ilmiah || ''}`.toLowerCase();
+
+    for (const [jenis, daftar] of Object.entries(FAUNA_KATA_KUNCI)) {
+        if (daftar.some((kata) => teks.includes(kata))) {
+            return jenis;
+        }
+    }
+
+    // If the dataset marks a species as "Lainnya", look at the scientific name.
+    if (/^lainnya/.test(String(animal.kelompok || '').toLowerCase())) {
+        const ilmiah = String(animal.nama_ilmiah || '').toLowerCase();
+        const families = [
+            ['primata', /^(presbytis|trachypithecus|macaca|hylobates|pongo|nasalis|nycticebus|tarsius|symphalangus)/],
+            ['burung', /^(alcedo|halcyon|pitta|buceros|rhinoplax|euphlyctis|treron|spilornis|gracupica|copsychus)/],
+            ['reptil', /^(crocodylus|tomistoma|batagur|orlitia|siebenrockiella|heosemys|notochelys|pelochelys|python|crocodylus)/],
+            ['amfibi', /^(ansonia|barbourula|meristogenys|pelophryne|philautus|bufo|polypedates)/],
+            ['ikan', /^(betta|puntius|channa|mystus|rasbora|parosphromenus|sphaerichthys|clarias|barbodes|dasyatis|harpago)/],
+            ['serangga', /^(libellula|amphicnemis|brachygonia|gryllacris|helsodorus)/],
+            ['moluska', /^(brotia|ctenodesma|discomya|elongaria|paludomus|pseudodon|rectidens|schistodesmus)/],
+            ['krustasea', /^(arachnothelphusa|adeleana|gecarcinucus)/],
+        ];
+
+        for (const [jenis, pola] of families) {
+            if (pola.test(ilmiah)) {
+                return jenis;
+            }
+        }
+    }
+
+    return 'mamalia';
 }
 
 function normalizeAnimal(animal) {
@@ -82,6 +134,7 @@ function normalizeAnimal(animal) {
     return {
         ...animal,
         ikon: animal.ikon || ICON_BY_GROUP[animal.kelompok] || '🌿',
+        iconJenis: faunaIconJenis(animal),
         ekosistem: animal.ekosistem || habitat[0] || 'Habitat belum diketahui',
         karakteristik: Array.isArray(animal.karakteristik) ? animal.karakteristik : [],
         sumber: Array.isArray(animal.sumber)
@@ -145,7 +198,28 @@ export async function getFaunaDetail(slug) {
         throw new Error('Format respons detail fauna tidak valid.');
     }
 
-    return normalizeAnimal(response.data);
+    // Detail dari API memakai `taksonomi`, sementara `kelompok` untuk kartu
+    // berasal dari dataset dummy (mis. "Mamalia · Primata") yang tidak ada di API.
+    const fixture = await getFaunaFixture().catch(() => null);
+    const fromFixture = fixture?.find((item) => item.slug === response.data.slug) || {};
+
+    return {
+        ...fromFixture,
+        ...normalizeAnimal(response.data),
+        kelompok: fromFixture.kelompok || response.data.kelompok,
+        ikon: fromFixture.ikon,
+        serupa: fromFixture.serupa || [],
+    };
+}
+
+let faunaFixture = null;
+
+async function getFaunaFixture() {
+    if (!faunaFixture) {
+        faunaFixture = (await readJson('fauna.json')).filter((item) => item?.slug);
+    }
+
+    return faunaFixture;
 }
 
 export async function cariSemantik(kalimat) {
