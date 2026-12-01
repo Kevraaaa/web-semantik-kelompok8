@@ -11,8 +11,6 @@ Route::view('/', 'pages.beranda')->name('home');
 Route::view('/eksplorasi', 'pages.eksplorasi.index')->name('explore');
 // TODO(backend): ganti dengan controller detail fauna; ambil detail, rekomendasi, dan sebaran berdasarkan slug.
 Route::view('/eksplorasi/{slug}', 'pages.eksplorasi.show')->name('explore.show');
-// TODO(backend): ganti dengan controller perbandingan fauna berdasarkan daftar slug.
-Route::view('/bandingkan', 'pages.bandingkan')->name('compare');
 // TODO(backend): ganti dengan controller titik sebaran dan laporan publik terfilter.
 Route::view('/peta', 'pages.peta')->name('map');
 // TODO(backend): ganti dengan controller data node dan edge knowledge graph.

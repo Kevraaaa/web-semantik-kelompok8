@@ -261,14 +261,6 @@ export async function getRekomendasi(slug, limit = 6) {
     return response.data.map(normalizeAnimal);
 }
 
-/**
- * TODO(backend): ganti dengan POST /api/fauna/perbandingan {slugs: string[]}; response {data: Fauna[]}.
- */
-export async function bandingkan(slugs) {
-    const fauna = await getFauna();
-    return slugs.map((slug) => fauna.find((animal) => animal.slug === slug)).filter(Boolean);
-}
-
 function favoritesStorageKey() {
     return `jf_favorites:${document.body.dataset.userScope || 'guest'}`;
 }
