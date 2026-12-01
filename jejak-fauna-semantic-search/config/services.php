@@ -36,11 +36,19 @@ return [
     ],
 
     'rdf' => [
-        'dataset_path' => env('RDF_DATASET_PATH', base_path('dataset/fauna_kalimantan.ttl')),
-        'ontology_path' => env('RDF_ONTOLOGY_PATH', base_path('dataset/JejakFauna_Ontology_Final.owl')),
         'python_binary' => env('RDF_PYTHON_BINARY', 'python'),
-        'script_path' => base_path('scripts/rdf_semantic.py'),
+        'script_path' => env('RDF_SCRIPT_PATH', base_path('scripts/rdf_semantic.py')),
+        'dataset_path' => env('RDF_DATASET_PATH', base_path('dataset/fauna_kalimantan.ttl')),
+        'ontology_path' => env('RDF_ONTOLOGY_PATH', base_path('dataset/jejak_fauna.owl')),
         'timeout' => (int) env('RDF_TIMEOUT', 30),
+    ],
+
+    'fuseki' => [
+        'enabled' => filter_var(env('FUSEKI_ENABLED', false), FILTER_VALIDATE_BOOL),
+        'url' => env('FUSEKI_URL', 'http://localhost:3030'),
+        'dataset' => env('FUSEKI_DATASET', 'jejak-fauna'),
+        'query_endpoint' => env('FUSEKI_QUERY_ENDPOINT', '/query'),
+        'timeout' => (int) env('FUSEKI_TIMEOUT', 10),
     ],
 
 ];

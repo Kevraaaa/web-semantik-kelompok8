@@ -1,6 +1,10 @@
 # Serah Terima Backend — Jejak Fauna Kalimantan
 
+<<<<<<< HEAD
 Project kini memiliki API fauna berbasis query SPARQL RDFLib. `App\Services\SparqlService` menjalankan adapter Python terhadap `dataset/fauna_kalimantan.ttl`; ontology `dataset/JejakFauna_Ontology_Final.owl` dibaca sesuai format OWL/XML untuk validasi. Dataset berisi 3.125 triple dan 193 individual bertipe `jf:Fauna`, diverifikasi dari berkas saat integrasi. Endpoint dan kontrak aktual tersedia di [docs/API.md](API.md).
+=======
+Project kini memiliki backend API fauna yang berjalan melalui HTTP. Endpoint aktual dan contoh payload lengkap tersedia di [docs/API.md](API.md). Dataset `dataset/fauna_kalimantan.ttl` terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna`. `SparqlService` dapat membaca dataset melalui Fuseki/SPARQL HTTP atau fallback parser lokal yang eksplisit.
+>>>>>>> 0457008e3aaf681d118ff84b8be0f8109b4a02e5
 
 Backend yang sudah tersedia:
 
@@ -12,7 +16,11 @@ Backend yang sudah tersedia:
 - knowledge graph node/edge yang dibangun dari query SPARQL terhadap relasi RDF;
 - endpoint validasi vocabulary, domain/range, datatype, dan kelengkapan data antara Turtle dan OWL/XML.
 
+<<<<<<< HEAD
 Cache hasil katalog memakai file store Laravel selama 1 jam. Operasi RDF tidak bergantung pada database lokal; error interpreter/parser dikembalikan sebagai HTTP `503` JSON dan dicatat pada log.
+=======
+Validasi request dan error response API telah diuji melalui HTTP. Fallback lokal menggunakan file cache secara eksplisit sehingga endpoint fauna tidak bergantung pada database lokal. Mode Fuseki tidak memakai cache hasil query agar kehilangan koneksi dapat dikembalikan sebagai HTTP `503`.
+>>>>>>> 0457008e3aaf681d118ff84b8be0f8109b4a02e5
 
 ## 1. Titik sambung `TODO(backend)`
 
@@ -147,6 +155,7 @@ Audit terakhir dijalankan pada server lokal Laravel melalui HTTP:
 
 - 7 route API terdaftar sesuai `php artisan route:list --path=api`.
 - Endpoint sukses mengembalikan HTTP `200` dan JSON valid.
+<<<<<<< HEAD
 - Fauna tidak ditemukan mengembalikan `404` JSON; payload tidak valid mengembalikan `422`; kegagalan interpreter RDF mengembalikan `503`.
 - Dataset aktual: 3.125 triple, 193 individu `jf:Fauna`, 12 class dan 16 property digunakan, 2.031 triple valid, 0 error.
 - Validator melaporkan 114 fauna tanpa `urlGambar`, class `StatusEndemisme` belum dipakai, dan property `beratTubuh`, `berstatusEndemisme`, `panjangTubuh` belum dipakai.
@@ -154,12 +163,24 @@ Audit terakhir dijalankan pada server lokal Laravel melalui HTTP:
 - PHPUnit penuh: 21 test lulus dengan 120 assertion.
 - Laravel Pint dan `git diff --check`: lulus.
 - `npm run build`: berhasil. Vite masih menampilkan peringatan asset `/images/kalimantan-forest.svg` yang diselesaikan saat runtime serta chunk graf lebih dari 500 kB.
+=======
+- Fauna tidak ditemukan mengembalikan `404` JSON.
+- Payload kosong dan parameter invalid mengembalikan `422` JSON.
+- Dataset Fuseki menghasilkan 3.125 triple dan 193 resource `jf:Fauna`; pencarian, filter, rekomendasi, dan graph berhasil diuji.
+- PHPUnit: 7 test lulus dengan 68 assertion, termasuk regression test API.
+- PHP syntax check: lulus untuk controller, service, dan route.
+- Laravel Pint lulus. `git diff --check` belum dapat dijalankan karena Git root berada di luar akses sandbox.
+>>>>>>> 0457008e3aaf681d118ff84b8be0f8109b4a02e5
 
-Bug yang diperbaiki: service sebelumnya memakai cache database default dan menghasilkan HTTP 500 ketika database `laravel` tidak tersedia. Service sekarang menggunakan cache file untuk dataset lokal.
+Bug yang diperbaiki: parser lokal sebelumnya memasukkan subject non-fauna dan melewatkan 21 deklarasi multi-baris; service kini memfilter resource `jf:Fauna`, sehingga fallback konsisten menghasilkan 193 fauna. Mode Fuseki menggunakan query read-only dan mengembalikan `503` saat server tidak tersedia.
 
 ## 6. Teknologi dan rencana pengembangan
 
+<<<<<<< HEAD
 Teknologi backend saat ini adalah Laravel 13, PHP 8.5, RDFLib `7.6.0`, query SPARQL lokal atas Turtle, pembaca XML standar untuk OWL/XML, Laravel file cache, PHPUnit, dan Pint. Koneksi Fuseki/triplestore jarak jauh belum digunakan. Peta, laporan, pengguna, autentikasi, dan moderasi tetap perlu backend terpisah sebelum demo dapat mengklaim fitur tersebut end-to-end.
+=======
+Teknologi backend saat ini adalah Laravel 13, PHP 8.5, route/controller Laravel, query SPARQL HTTP melalui Fuseki 6.3.0, parser Turtle fallback, Laravel file cache untuk fallback, PHPUnit, dan Pint. Tahap berikutnya adalah menghubungkan frontend ke endpoint aktual serta menambahkan persistence/authentication untuk laporan dan pengguna.
+>>>>>>> 0457008e3aaf681d118ff84b8be0f8109b4a02e5
 
 ## 7. Menjalankan proyek
 
@@ -174,3 +195,17 @@ php artisan serve
 ```
 
 Tidak perlu menjalankan migration untuk pratinjau UI ini. Untuk bundle produksi, gunakan `npm run build`.
+
+## 8. Status Apache Jena Fuseki
+
+Apache Jena Fuseki 6.3.0 berhasil diunduh dari sumber resmi Apache, checksum SHA-512 diverifikasi, dan diekstrak secara portable di luar repository. Java yang tersedia adalah 26.0.2.1. Dataset TDB2 persisten berada di:
+
+```text
+C:\_Ainuha\_Ainuha IT\_Semester03\Web_Semantik\jejak-fauna-fuseki-runtime\databases\jejak-fauna
+```
+
+Fuseki dijalankan read-only pada `localhost:3030`; endpoint query yang dipakai Laravel adalah `http://localhost:3030/jejak-fauna/query`. Loading awal dilakukan melalui endpoint lokal sementara dalam mode update, lalu server dijalankan ulang tanpa `--update`.
+
+Mode Fuseki Laravel diaktifkan dengan `FUSEKI_ENABLED=true`. Enam endpoint API berhasil diuji melalui Laravel di port lokal alternatif. Saat Fuseki dihentikan, API mengembalikan HTTP `503` terstruktur. Fallback lokal juga diuji dan menghasilkan 193 fauna.
+
+Detail perintah startup, verifikasi SPARQL, dan troubleshooting tersedia di [FUSEKI_SETUP.md](FUSEKI_SETUP.md).
