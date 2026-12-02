@@ -193,7 +193,7 @@ class RdfSemanticSearchTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertJsonPath('data.triple_count', 3121)
+            ->assertJsonPath('data.triple_count', 3594)
             ->assertJsonPath('data.vocabulary.namespace_matches', true);
         $this->assertNotEmpty($response->json('data.classes.used'));
         $this->assertNotEmpty($response->json('data.properties.used'));
@@ -248,11 +248,89 @@ TURTLE);
                 ->assertOk()
                 ->assertJsonPath('data.properties.undefined.0', 'propertiTidakDikenal');
             $errors = implode(' ', $response->json('data.errors'));
-            $this->assertStringContainsString('Domain mismatch for mempunyaiHabitat', $errors);
-            $this->assertStringContainsString('Range mismatch for mempunyaiHabitat', $errors);
+            $this->assertStringContainsString('Domain integrity check failed for mempunyaiHabitat', $errors);
+            $this->assertStringContainsString('Range integrity check failed for mempunyaiHabitat', $errors);
             $this->assertStringContainsString('Datatype mismatch for deskripsi', $errors);
         } finally {
             unlink($dataset);
+        }
+    }
+
+    public function test_multiple_domain_and_range_declarations_are_checked_conjunctively(): void
+    {
+        $dataset = tempnam(sys_get_temp_dir(), 'jejak-fauna-domain-range-');
+        $ontology = $this->createMultipleDomainRangeOntology();
+        file_put_contents($dataset, <<<'TURTLE'
+@prefix jf: <https://jejakfauna.org/ontology#> .
+
+jf:PartialSubject a jf:DomainOne ;
+    jf:related jf:PartialTarget .
+jf:PartialTarget a jf:RangeOne .
+
+jf:CompleteSubject a jf:DomainOne, jf:DomainTwo ;
+    jf:related jf:CompleteTarget .
+jf:CompleteTarget a jf:RangeOne, jf:RangeTwo .
+
+jf:BlankNodeSubject a jf:DomainOne, jf:DomainTwo ;
+    jf:related _:PartialBlankTarget, _:CompleteBlankTarget .
+_:PartialBlankTarget a jf:RangeOne .
+_:CompleteBlankTarget a jf:RangeOne, jf:RangeTwo .
+TURTLE);
+
+        try {
+            config([
+                'services.rdf.dataset_path' => $dataset,
+                'services.rdf.ontology_path' => $ontology,
+            ]);
+
+            $response = $this->getJson('/api/ontology/validation');
+
+            $response->assertOk();
+            $errors = implode(' ', $response->json('data.errors'));
+            $this->assertStringContainsString(
+                'Domain integrity check failed for related on PartialSubject',
+                $errors,
+            );
+            $this->assertStringContainsString(
+                'Range integrity check failed for related target PartialTarget',
+                $errors,
+            );
+            $this->assertSame(2, substr_count($errors, 'Range integrity check failed for related target'));
+            $this->assertSame(2, $response->json('data.valid_count'));
+        } finally {
+            unlink($dataset);
+            unlink($ontology);
+        }
+    }
+
+    public function test_object_property_rejects_literal_objects(): void
+    {
+        $dataset = tempnam(sys_get_temp_dir(), 'jejak-fauna-object-literal-');
+        $ontology = $this->createMultipleDomainRangeOntology();
+        file_put_contents($dataset, <<<'TURTLE'
+@prefix jf: <https://jejakfauna.org/ontology#> .
+
+jf:LiteralSubject a jf:DomainOne, jf:DomainTwo ;
+    jf:related "not a resource" .
+TURTLE);
+
+        try {
+            config([
+                'services.rdf.dataset_path' => $dataset,
+                'services.rdf.ontology_path' => $ontology,
+            ]);
+
+            $response = $this->getJson('/api/ontology/validation');
+
+            $response->assertOk();
+            $this->assertStringContainsString(
+                'Object-property integrity check failed for related',
+                implode(' ', $response->json('data.errors')),
+            );
+            $this->assertSame(0, $response->json('data.valid_count'));
+        } finally {
+            unlink($dataset);
+            unlink($ontology);
         }
     }
 
@@ -265,5 +343,39 @@ TURTLE);
         $response
             ->assertStatus(503)
             ->assertJsonPath('message', 'RDF semantic engine is unavailable.');
+    }
+
+    private function createMultipleDomainRangeOntology(): string
+    {
+        $ontology = tempnam(sys_get_temp_dir(), 'jejak-fauna-test-ontology-');
+        file_put_contents($ontology, <<<'OWL'
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="https://jejakfauna.org/ontology#">
+    <Prefix name="jf" IRI="https://jejakfauna.org/ontology#"/>
+    <Declaration><Class abbreviatedIRI="jf:DomainOne"/></Declaration>
+    <Declaration><Class abbreviatedIRI="jf:DomainTwo"/></Declaration>
+    <Declaration><Class abbreviatedIRI="jf:RangeOne"/></Declaration>
+    <Declaration><Class abbreviatedIRI="jf:RangeTwo"/></Declaration>
+    <Declaration><ObjectProperty abbreviatedIRI="jf:related"/></Declaration>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="jf:related"/>
+        <Class abbreviatedIRI="jf:DomainOne"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="jf:related"/>
+        <Class abbreviatedIRI="jf:DomainTwo"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="jf:related"/>
+        <Class abbreviatedIRI="jf:RangeOne"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="jf:related"/>
+        <Class abbreviatedIRI="jf:RangeTwo"/>
+    </ObjectPropertyRange>
+</Ontology>
+OWL);
+
+        return $ontology;
     }
 }

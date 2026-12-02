@@ -39,7 +39,7 @@ return [
         'python_binary' => env('RDF_PYTHON_BINARY', 'python'),
         'script_path' => env('RDF_SCRIPT_PATH', base_path('scripts/rdf_semantic.py')),
         'dataset_path' => env('RDF_DATASET_PATH', base_path('dataset/fauna_kalimantan.ttl')),
-        'ontology_path' => env('RDF_ONTOLOGY_PATH', base_path('dataset/jejak_fauna.owl')),
+        'ontology_path' => env('RDF_ONTOLOGY_PATH', base_path('dataset/JejakFauna_Ontology_Final.owl')),
         'timeout' => (int) env('RDF_TIMEOUT', 30),
     ],
 

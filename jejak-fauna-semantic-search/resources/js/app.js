@@ -1,4 +1,5 @@
 import './toast.js';
+import './assistant.js';
 
 document.addEventListener('error', (event) => {
     const image = event.target;

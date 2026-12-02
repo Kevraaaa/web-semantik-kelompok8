@@ -1,5 +1,29 @@
 const DUMMY = '/dummy';
 const API = '/api';
+
+export async function askJejakFaunaAssistant(question) {
+    const response = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ question }),
+    });
+    const payload = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        if (response.status === 503) {
+            throw new Error('Knowledge base sedang tidak dapat diakses. Coba lagi beberapa saat.');
+        }
+
+        const validationMessage = payload.errors?.question?.[0];
+        throw new Error(validationMessage || 'Pertanyaan belum dapat diproses. Silakan coba lagi.');
+    }
+
+    return payload;
+}
+
 async function readJson(file) {
     const response = await fetch(`${DUMMY}/${file}`, { headers: { Accept: 'application/json' } });
     if (!response.ok) {

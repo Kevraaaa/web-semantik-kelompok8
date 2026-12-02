@@ -10,13 +10,16 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
-from rdflib import Graph, Literal, RDF, RDFS, URIRef, XSD
+from rdflib import BNode, Graph, Literal, RDF, RDFS, URIRef, XSD
 
 
 JF = "https://jejakfauna.org/ontology#"
 OWL_NS = "http://www.w3.org/2002/07/owl#"
+IMAGE_PLACEHOLDER = "/images/fauna-placeholder.svg"
+WIKIMEDIA_IMAGE_EXTENSIONS = {".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
 LABEL_PROPERTIES = {
     "habitat": "namaHabitat",
     "wilayah": "namaWilayah",
@@ -153,12 +156,30 @@ def resource_label(graph: Graph, resource: URIRef, kind: str | None = None) -> s
 
     labels = list(graph.objects(resource, RDFS.label))
     if labels:
-        return str(labels[0])
+        label = str(labels[0])
+        resource_name = humanize(local_name(resource))
+        if label.casefold() == resource_name.casefold():
+            return resource_name
+
+        return label
 
     property_name = LABEL_PROPERTIES.get(kind or "")
     if property_name:
         values = list(graph.objects(resource, URIRef(JF + property_name)))
         if values:
+            if kind == "habitat":
+                resource_name = humanize(local_name(resource)).casefold()
+                matching_values = sorted(
+                    (
+                        str(value)
+                        for value in values
+                        if resource_name in str(value).casefold()
+                    ),
+                    key=lambda value: (len(value), value.casefold()),
+                )
+                if matching_values:
+                    return matching_values[0]
+
             return str(values[0])
 
     return humanize(local_name(resource))
@@ -168,6 +189,54 @@ def slug_from_uri(resource: URIRef) -> str:
     subject = local_name(resource)
     kebab = re.sub(r"([A-Z])", r"-\1", subject)
     return kebab.lstrip("-").lower()
+
+
+def validated_image_url(value: str | None) -> str:
+    if value is None:
+        return IMAGE_PLACEHOLDER
+
+    image_url = value.strip()
+    if (
+        not image_url
+        or "data-tidak-ada" in image_url.casefold()
+        or any(character.isspace() or ord(character) < 32 for character in image_url)
+        or re.search(r"%(?![0-9a-fA-F]{2})", image_url)
+    ):
+        return IMAGE_PLACEHOLDER
+
+    try:
+        parsed_url = urlsplit(image_url)
+        hostname = parsed_url.hostname
+        parsed_url.port
+    except ValueError:
+        return IMAGE_PLACEHOLDER
+
+    if (
+        parsed_url.scheme.lower() not in {"http", "https"}
+        or hostname is None
+        or parsed_url.username is not None
+        or parsed_url.password is not None
+        or not parsed_url.path
+        or parsed_url.path == "/"
+        or parsed_url.netloc.endswith(":")
+    ):
+        return IMAGE_PLACEHOLDER
+
+    normalized_hostname = hostname.lower().rstrip(".")
+    if normalized_hostname == "commons.wikimedia.org":
+        return IMAGE_PLACEHOLDER
+
+    if normalized_hostname == "upload.wikimedia.org":
+        image_extension = PurePosixPath(parsed_url.path).suffix.lower()
+        if (
+            not parsed_url.path.startswith("/wikipedia/commons/")
+            or image_extension not in WIKIMEDIA_IMAGE_EXTENSIONS
+        ):
+            return IMAGE_PLACEHOLDER
+    elif normalized_hostname == "wikimedia.org" or normalized_hostname.endswith(".wikimedia.org"):
+        return IMAGE_PLACEHOLDER
+
+    return image_url
 
 
 def query_fauna(graph: Graph) -> list[dict]:
@@ -190,7 +259,7 @@ def query_fauna(graph: Graph) -> list[dict]:
             "nama": str(row.localName),
             "nama_ilmiah": str(row.scientificName),
             "deskripsi": "",
-            "gambar": "/images/fauna-placeholder.svg",
+            "gambar": IMAGE_PLACEHOLDER,
             "url_iucn": None,
             "wikidata": None,
             "kelompok": "Lainnya",
@@ -218,7 +287,7 @@ def query_fauna(graph: Graph) -> list[dict]:
         if row.description is not None:
             record["deskripsi"] = str(row.description)
         if row.image is not None:
-            record["gambar"] = str(row.image)
+            record["gambar"] = validated_image_url(str(row.image))
         if row.iucnUrl is not None:
             record["url_iucn"] = str(row.iucnUrl)
         if row.wikidata is not None:
@@ -708,7 +777,7 @@ def validation(graph: Graph, ontology_path: str) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
     invalid_triples: set[tuple] = set()
-    untyped_range_objects: set[URIRef] = set()
+    untyped_range_objects: set[URIRef | BNode] = set()
 
     def report_mismatch(triple: tuple, message: str) -> None:
         errors.append(message)
@@ -735,25 +804,37 @@ def validation(graph: Graph, ontology_path: str) -> dict:
             str(item) for item in graph.objects(subject, RDF.type) if isinstance(item, URIRef)
         }
         subject_closure = class_closure(subject_types, ontology["subclasses"])
-        if domain_classes and subject_types and not domain_classes.intersection(subject_closure):
+        missing_domain_classes = domain_classes - subject_closure
+        if domain_classes and subject_types and missing_domain_classes:
             report_mismatch(
                 (subject, predicate, obj),
-                f"Domain mismatch for {local_name(predicate_iri)} on {local_name(subject)}.",
+                f"Domain integrity check failed for {local_name(predicate_iri)} on "
+                f"{local_name(subject)}; missing declared classes: "
+                f"{', '.join(sorted(local_name(value) for value in missing_domain_classes))}.",
             )
         elif domain_classes and not subject_types:
             warnings.append(f"Domain could not be checked for untyped subject {local_name(subject)}.")
 
         if predicate_iri in ontology["object_properties"]:
             range_classes = ontology["ranges"].get(predicate_iri, set())
-            if isinstance(obj, URIRef) and range_classes:
+            if not isinstance(obj, (URIRef, BNode)):
+                report_mismatch(
+                    (subject, predicate, obj),
+                    f"Object-property integrity check failed for {local_name(predicate_iri)} "
+                    f"on {local_name(subject)}: object must be a URIRef or BNode resource.",
+                )
+            elif range_classes:
                 object_types = {
                     str(item) for item in graph.objects(obj, RDF.type) if isinstance(item, URIRef)
                 }
                 object_closure = class_closure(object_types, ontology["subclasses"])
-                if object_types and not range_classes.intersection(object_closure):
+                missing_range_classes = range_classes - object_closure
+                if object_types and missing_range_classes:
                     report_mismatch(
                         (subject, predicate, obj),
-                        f"Range mismatch for {local_name(predicate_iri)} target {local_name(obj)}.",
+                        f"Range integrity check failed for {local_name(predicate_iri)} target "
+                        f"{local_name(obj)}; missing declared classes: "
+                        f"{', '.join(sorted(local_name(value) for value in missing_range_classes))}.",
                     )
                 elif not object_types:
                     untyped_range_objects.add(obj)

@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\RdfEngineException;
 use App\Exceptions\SparqlUnavailableException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -26,6 +27,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->json([
                     'message' => 'SPARQL service tidak tersedia.',
                     'error' => 'fuseki_unavailable',
+                ], 503);
+            }
+        });
+
+        $exceptions->render(function (RdfEngineException $exception, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'message' => $exception->getMessage(),
                 ], 503);
             }
         });
