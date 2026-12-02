@@ -21,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Dataset/ontology tidak dapat di-parse oleh mesin RDF (mis. RDFLib/Python gagal).
         $exceptions->render(function (RdfEngineException $exception, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json(['message' => $exception->getMessage()], 503);
@@ -29,6 +31,7 @@ return Application::configure(basePath: dirname(__DIR__))
             return null;
         });
 
+        // Fuseki aktif tetapi endpoint SPARQL tidak dapat dihubungi.
         $exceptions->render(function (SparqlUnavailableException $exception, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([

@@ -2,20 +2,33 @@
 
 namespace App\Services;
 
+use App\Exceptions\RdfEngineException;
 use App\Exceptions\SparqlUnavailableException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\Process\Exception\ProcessStartFailedException;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
+use Symfony\Component\Process\Process;
 
 /**
  * SparqlService
  *
- * Menyediakan query semantik terhadap dataset RDF/Turtle fauna Kalimantan
- * secara in-process (tanpa Fuseki / library RDF eksternal).
+ * Menyediakan query semantik terhadap dataset RDF/Turtle fauna Kalimantan.
  *
- * Strategi:
- *   - Parse file TTL sekali → cache via Laravel Cache (file driver, 1 jam)
- *   - Semua filter, paginasi, dan pencarian semantik dijalankan di PHP
+ * Strategi pengambilan data (berurutan):
+ *   1. FUSEKI_ENABLED=true  → query SPARQL HTTP read-only ke Apache Jena Fuseki
+ *      (tanpa cache, agar kegagalan Fuseki langsung terlihat sebagai 503).
+ *   2. Fallback lokal       → parser Turtle in-process + cache file Laravel 1 jam.
+ *   3. Mesin Python RDFLib  → adapter `scripts/rdf_semantic.py`, dipakai untuk
+ *      operasi yang butuh RDFLib penuh: validasi OWL/XML dan (bila parser lokal
+ *      tidak dapat dipakai) operasi katalog.
+ *
+ * Catatan kompatibilitas: seluruh operasi katalog, pencarian semantik,
+ * rekomendasi, dan knowledge graph tetap berjalan di PHP tanpa dependency
+ * eksternal. Mesin Python hanya dipanggil bila memang dibutuhkan, sehingga
+ * endpoint fauna tidak gagal saat runtime Python tidak tersedia.
  *
  * Dataset: dataset/fauna_kalimantan.ttl
  * Namespace: https://jejakfauna.org/ontology#  (prefix jf:)
@@ -27,7 +40,7 @@ class SparqlService
     // ------------------------------------------------------------------
 
     /** Cache key untuk hasil parsing TTL. */
-    protected const CACHE_KEY = 'jejak_fauna_parsed_ttl_v2';
+    protected const CACHE_KEY = 'jejak_fauna_parsed_ttl_v3';
 
     /** Durasi cache dalam detik (1 jam). Dataset bersifat statis. */
     protected const CACHE_TTL = 3600;
@@ -39,15 +52,55 @@ class SparqlService
         'StatusRentan' => 'Rentan (VU)',
     ];
 
-    /** Kelompok fauna yang punya class eksplisit di TTL. */
-    protected const KELOMPOK_CLASS = ['Mamalia', 'Burung', 'Reptil', 'Amfibi'];
+    /** Kelompok fauna yang dikenali dari tipe RDF. */
+    protected const KELOMPOK_CLASS = [
+        'Mamalia', 'Burung', 'Reptil', 'Amfibi', 'Ikan',
+        'Krustasea', 'Serangga', 'Moluska', 'Echinodermata',
+    ];
+
+    /** Label cadangan untuk deskripsi dataset yang menyebut kelas fauna. */
+    protected const DESKRIPSI_KELOMPOK = [
+        'mammal' => 'Mamalia',
+        'mammalia' => 'Mamalia',
+        'primate' => 'Mamalia',
+        'primata' => 'Mamalia',
+        'rodent' => 'Mamalia',
+        'burung' => 'Burung',
+        'bird' => 'Burung',
+        'amfibi' => 'Amfibi',
+        'amphibian' => 'Amfibi',
+        'amphibia' => 'Amfibi',
+        'reptil' => 'Reptil',
+        'reptile' => 'Reptil',
+        'reptilia' => 'Reptil',
+        'turtle' => 'Reptil',
+        'snake' => 'Reptil',
+        'ular' => 'Reptil',
+        'crocodyl' => 'Reptil',
+        'ikan' => 'Ikan',
+        'fish' => 'Ikan',
+        'fishes' => 'Ikan',
+        'actinopterygii' => 'Ikan',
+        'chondrichthyes' => 'Ikan',
+        'elasmobranchii' => 'Ikan',
+        'ray' => 'Ikan',
+        'shark' => 'Ikan',
+        'stingray' => 'Ikan',
+        'crustacean' => 'Krustasea',
+        'serangga' => 'Serangga',
+        'insect' => 'Serangga',
+        'mollusc' => 'Moluska',
+        'bivalvia' => 'Moluska',
+        'gastropoda' => 'Moluska',
+        'holothuroidea' => 'Echinodermata',
+    ];
 
     /** Path ke file dataset TTL. */
     protected string $ttlPath;
 
     public function __construct()
     {
-        $this->ttlPath = base_path('dataset/fauna_kalimantan.ttl');
+        $this->ttlPath = (string) config('services.rdf.dataset_path', base_path('dataset/fauna_kalimantan.ttl'));
     }
 
     // ==================================================================
@@ -62,7 +115,8 @@ class SparqlService
      *   status   (array)   – ['StatusKritis', 'StatusTerancam', 'StatusRentan']
      *   habitat  (array)   – key habitat, misal ['HutanHujanTropis']
      *   makanan  (array)   – key makanan, misal ['BuahbuahanDaunDanSerangga']
-     *   kelompok (array)   – ['Mamalia', 'Burung', 'Reptil', 'Amfibi']
+     *   kelompok (array)   – kelompok fauna yang terdeteksi
+     *   famili   (array)   – key famili, misal ['Bufonidae']
      *   ancaman  (array)   – key ancaman
      *
      * @return array { data: array, meta: { page, per_page, total } }
@@ -71,22 +125,22 @@ class SparqlService
     {
         $all = $this->getAllFauna();
 
-        // Filter status konservasi
+        // Filter status konservasi (menerima key `StatusKritis` maupun label `Kritis (CR)`)
         if (! empty($filters['status'])) {
             $statusFilter = (array) $filters['status'];
-            $all = array_filter($all, fn ($f) => in_array($f['status_iucn_key'], $statusFilter));
+            $all = array_filter($all, fn ($f) => $this->matchesStatus($f, $statusFilter));
         }
 
-        // Filter habitat
+        // Filter habitat (menerima key RDF maupun label tampilan)
         if (! empty($filters['habitat'])) {
             $habitatFilter = (array) $filters['habitat'];
-            $all = array_filter($all, fn ($f) => ! empty(array_intersect($f['habitat_keys'], $habitatFilter)));
+            $all = array_filter($all, fn ($f) => $this->matchesRelation($f['habitat_keys'], $f['habitat'], $habitatFilter));
         }
 
-        // Filter makanan
+        // Filter makanan (menerima key RDF maupun label tampilan)
         if (! empty($filters['makanan'])) {
             $makananFilter = (array) $filters['makanan'];
-            $all = array_filter($all, fn ($f) => ! empty(array_intersect($f['makanan_keys'], $makananFilter)));
+            $all = array_filter($all, fn ($f) => $this->matchesRelation($f['makanan_keys'], $f['makanan'], $makananFilter));
         }
 
         // Filter kelompok (class fauna)
@@ -95,22 +149,36 @@ class SparqlService
             $all = array_filter($all, fn ($f) => in_array($f['kelompok'], $kelompokFilter));
         }
 
-        // Filter ancaman
-        if (! empty($filters['ancaman'])) {
-            $ancamanFilter = (array) $filters['ancaman'];
-            $all = array_filter($all, fn ($f) => ! empty(array_intersect($f['ancaman_keys'], $ancamanFilter)));
+        // Filter famili
+        if (! empty($filters['famili'])) {
+            $familiFilter = (array) $filters['famili'];
+            $all = array_filter($all, fn ($f) => in_array($f['famili_key'], $familiFilter));
         }
 
-        // Pencarian teks bebas
+        // Filter ancaman (menerima key RDF maupun label tampilan)
+        if (! empty($filters['ancaman'])) {
+            $ancamanFilter = (array) $filters['ancaman'];
+            $all = array_filter($all, fn ($f) => $this->matchesRelation($f['ancaman_keys'], $f['ancaman'], $ancamanFilter));
+        }
+
+        // Pencarian teks bebas (nama, nama ilmiah, deskripsi) + toleransi typo pada nama
         if (! empty($filters['query'])) {
             $q = mb_strtolower(trim($filters['query']));
             $all = array_filter($all, fn ($f) => str_contains(mb_strtolower($f['nama'] ?? ''), $q) ||
                 str_contains(mb_strtolower($f['nama_ilmiah'] ?? ''), $q) ||
                 str_contains(mb_strtolower($f['deskripsi'] ?? ''), $q)
             );
+
+            // Bila tidak ada hasil persis, terima kemiripan kata nama >= 75%
+            // (mis. "oranutan" → "Orangutan") dari data RDF, bukan dari input pengguna.
+            if ($all === [] && mb_strlen($q) >= 4) {
+                $all = array_filter($this->getAllFauna(), fn ($f) => $this->similarToName($f, $q));
+            }
         }
 
         $all = array_values($all);
+        $page = max(1, $page);
+        $perPage = max(1, min(100, $perPage));
         $total = count($all);
         $data = array_slice($all, ($page - 1) * $perPage, $perPage);
 
@@ -204,6 +272,11 @@ class SparqlService
             }
             // Poin: irisan habitat
             $skor += count(array_intersect($f['habitat_keys'], $acuan['habitat_keys']));
+            // Poin: irisan makanan dan taksonomi (relasi RDF)
+            $skor += count(array_intersect($f['makanan_keys'], $acuan['makanan_keys']));
+            if ($f['famili_key'] !== null && $f['famili_key'] === $acuan['famili_key']) {
+                $skor += 1;
+            }
 
             if ($skor > 0) {
                 $scored[] = ['fauna' => $f, 'skor' => $skor];
@@ -214,7 +287,7 @@ class SparqlService
 
         $data = array_map(
             fn ($s) => $this->toPublicFauna($s['fauna']),
-            array_slice($scored, 0, $limit)
+            array_slice($scored, 0, max(1, min(20, $limit)))
         );
 
         return ['data' => array_values($data)];
@@ -227,15 +300,33 @@ class SparqlService
      *   hidupDi     – Fauna → Habitat
      *   memakan     – Fauna → Makanan
      *   terancamOleh – Fauna → Ancaman
-     *   kelompoknya – Fauna → Kelompok (Mamalia / Burung / …)
+     *   bagianDari  – Fauna → Kelompok (Mamalia / Burung / …)
      *
      * @param  array  $relasiFilter  Filter tipe relasi (kosong = semua)
      * @param  int  $limit  Maks jumlah fauna (hindari graph terlalu besar)
+     * @param  string|null  $kelompok  Fokuskan graph pada satu kelompok fauna
+     * @param  string|null  $habitat  Fokuskan graph pada satu key habitat
      * @return array { nodes: [], edges: [] }
      */
-    public function getKnowledgeGraph(array $relasiFilter = [], int $limit = 50): array
-    {
-        $all = array_slice($this->getAllFauna(), 0, $limit);
+    public function getKnowledgeGraph(
+        array $relasiFilter = [],
+        int $limit = 50,
+        ?string $kelompok = null,
+        ?string $habitat = null,
+    ): array {
+        $fauna = $this->getAllFauna();
+
+        // Fokus kelompok: hanya fauna dengan kelompok tersebut.
+        if ($kelompok !== null && $kelompok !== '') {
+            $fauna = array_filter($fauna, fn ($f) => $f['kelompok'] === $kelompok);
+        }
+
+        // Fokus habitat: hanya fauna yang hidup di habitat tersebut.
+        if ($habitat !== null && $habitat !== '') {
+            $fauna = array_filter($fauna, fn ($f) => in_array($habitat, $f['habitat_keys'], true));
+        }
+
+        $all = array_slice(array_values($fauna), 0, max(1, min(200, $limit)));
         $nodes = [];
         $edges = [];
         $nodeIds = [];
@@ -299,7 +390,7 @@ class SparqlService
     /**
      * Ambil semua nilai enum yang tersedia di dataset (untuk filter UI).
      *
-     * @return array { status: [], habitat: [], makanan: [], kelompok: [], ancaman: [] }
+     * @return array { status: [], habitat: [], makanan: [], kelompok: [], famili: [], ancaman: [] }
      */
     public function getFilterOptions(): array
     {
@@ -309,6 +400,7 @@ class SparqlService
         $habitatList = [];
         $makananList = [];
         $kelompokList = [];
+        $familiList = [];
         $ancamanList = [];
 
         foreach ($all as $f) {
@@ -324,26 +416,47 @@ class SparqlService
             if ($f['kelompok'] !== 'Lainnya') {
                 $kelompokList[] = $f['kelompok'];
             }
+            if ($f['famili_key']) {
+                $familiList[$f['famili_key']] = $f['famili'];
+            }
             foreach ($f['ancaman_keys'] as $i => $key) {
                 $ancamanList[$key] = $f['ancaman'][$i] ?? $this->humanize($key);
             }
         }
 
+        $kelompokList = array_values(array_unique($kelompokList));
+        sort($kelompokList);
+
         return [
             'status' => $statusList,
             'habitat' => $habitatList,
             'makanan' => $makananList,
-            'kelompok' => array_values(array_unique($kelompokList)),
+            'kelompok' => $kelompokList,
+            'famili' => $familiList,
             'ancaman' => $ancamanList,
         ];
     }
 
+    /**
+     * Validasi dataset Turtle terhadap ontology OWL/XML.
+     *
+     * Membutuhkan RDFLib, sehingga dijalankan melalui adapter Python
+     * `scripts/rdf_semantic.py` (operasi `validate`). File dataset dan ontology
+     * hanya dibaca, tidak diubah.
+     *
+     * @return array { triple_count: int, fauna_count: int, classes: array, properties: array, errors: array, warnings: array }
+     */
+    public function validateRdfAgainstOntology(): array
+    {
+        return $this->runPython('validate');
+    }
+
     // ==================================================================
-    // INTERNAL: PARSING TTL
+    // INTERNAL: PENGAMBILAN DATA
     // ==================================================================
 
     /**
-     * Ambil semua fauna: dari cache jika tersedia, atau parse ulang TTL.
+     * Ambil semua fauna: Fuseki (bila aktif) atau parser lokal + cache file.
      */
     protected function getAllFauna(): array
     {
@@ -351,8 +464,12 @@ class SparqlService
             return $this->loadFromFuseki();
         }
 
+        // Cache key mencakup path + mtime dataset agar perubahan file (atau override
+        // config seperti di test) tidak membaca cache basi.
+        $cacheKey = self::CACHE_KEY.'_local_'.md5($this->ttlPath.'|'.(string) @filemtime($this->ttlPath));
+
         return Cache::store('file')->remember(
-            self::CACHE_KEY.'_local',
+            $cacheKey,
             self::CACHE_TTL,
             fn (): array => $this->parseTtl(),
         );
@@ -360,6 +477,9 @@ class SparqlService
 
     /**
      * Load fauna resources from Fuseki using a read-only SPARQL query.
+     *
+     * Hasil tidak dicache agar kegagalan Fuseki langsung terlihat sebagai 503
+     * dan tidak diam-diam beralih ke parser lokal.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -393,6 +513,11 @@ SPARQL;
             $fauna[$subjectName] ??= $this->newFaunaEntry($subjectName);
             $this->parseFusekiProperty($fauna[$subjectName], $predicate, $object);
         }
+
+        foreach ($fauna as &$item) {
+            $this->inferKelompok($item);
+        }
+        unset($item);
 
         return array_values($fauna);
     }
@@ -460,12 +585,25 @@ SPARQL;
             $this->appendRelation($item, 'makanan', $value);
         } elseif ($property === 'mempunyaiAncaman') {
             $this->appendRelation($item, 'ancaman', $value);
+        } elseif ($property === 'mempunyaiUpayaKonservasi') {
+            $this->appendRelation($item, 'upaya_konservasi', $value);
+        } elseif ($property === 'tersebarDi') {
+            $this->appendRelation($item, 'wilayah', $value);
         } elseif ($property === 'termasukTaksonomi') {
             $item['taksonomi'] = $this->humanize($value);
+
+            if ($item['famili_key'] === null && preg_match('/idae$/', $value)) {
+                $item['famili_key'] = $value;
+                $item['famili'] = $this->humanize($value);
+            }
         } elseif ($property === 'seeAlso') {
             $item['url_iucn'] = $object;
         } elseif ($property === 'sameAs') {
             $item['wikidata_uri'] = $object;
+        } elseif ($property === 'lat') {
+            $item['latitude'] = $this->validCoordinate($object, 90);
+        } elseif ($property === 'long') {
+            $item['longitude'] = $this->validCoordinate($object, 180);
         } elseif ($property === 'type') {
             $this->parseTypes($item, 'jf:'.$value);
         }
@@ -512,6 +650,10 @@ SPARQL;
         return $slash === false ? $value : substr($slash, 1);
     }
 
+    // ==================================================================
+    // INTERNAL: PARSING TTL
+    // ==================================================================
+
     /**
      * Parse file Turtle line-by-line menjadi array PHP.
      *
@@ -534,6 +676,7 @@ SPARQL;
         $lines = file($this->ttlPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
         $fauna = [];
         $current = null;
+        $typeStatementPending = false;
 
         foreach ($lines as $line) {
             $trimmed = trim($line);
@@ -545,20 +688,33 @@ SPARQL;
 
             // Baris pembuka: "jf:SubjectName a jf:Fauna ..."
             if (preg_match('/^jf:(\w+)\s+a\s+(.+)/', $trimmed, $m)) {
-                if ($current !== null && $current['is_fauna']) {
+                if ($current !== null) {
                     $fauna[] = $current;
                 }
                 $current = $this->newFaunaEntry($m[1]);
-                $current['is_fauna'] = str_contains($m[2], 'jf:Fauna');
-                $this->parseTypes($current, $m[2]);
+                $typeDeclaration = explode(';', $m[2], 2)[0];
+                $current['is_fauna'] = str_contains($typeDeclaration, 'jf:Fauna');
+                $this->parseTypes($current, $typeDeclaration);
+                $typeStatementPending = ! str_contains($m[2], ';') && ! str_contains($m[2], '.');
                 // Jika ada predikasi lain di baris yang sama setelah " ;"
                 $this->parseProperty($current, $trimmed);
 
                 continue;
             }
 
+            // Lanjutan deklarasi rdf:type multi-baris (dipisah koma)
+            if ($current !== null && $typeStatementPending && preg_match('/^\s+jf:\w+(?:\s*,)?\s*[;,]?\s*$/', $line)) {
+                if (str_contains($trimmed, 'jf:Fauna')) {
+                    $current['is_fauna'] = true;
+                }
+                $this->parseTypes($current, $trimmed);
+                $typeStatementPending = str_ends_with(trim($trimmed), ',');
+
+                continue;
+            }
+
             // Baris properti (indented)
-            if ($current !== null && preg_match('/^\s+(jf:|rdfs:|owl:)/', $line)) {
+            if ($current !== null && preg_match('/^\s+(jf:|rdfs:|owl:|geo:)/', $line)) {
                 if (str_contains($trimmed, 'jf:Fauna')) {
                     $current['is_fauna'] = true;
                 }
@@ -568,9 +724,17 @@ SPARQL;
         }
 
         // Simpan entri terakhir
-        if ($current !== null && $current['is_fauna']) {
+        if ($current !== null) {
             $fauna[] = $current;
         }
+
+        // Hanya resource bertipe jf:Fauna yang dipublikasikan.
+        $fauna = array_values(array_filter($fauna, fn (array $item) => $item['is_fauna']));
+
+        foreach ($fauna as &$item) {
+            $this->inferKelompok($item);
+        }
+        unset($item);
 
         return $fauna;
     }
@@ -596,7 +760,15 @@ SPARQL;
             'makanan_keys' => [],
             'ancaman' => [],
             'ancaman_keys' => [],
+            'wilayah' => [],
+            'wilayah_keys' => [],
+            'upaya_konservasi' => [],
+            'upaya_konservasi_keys' => [],
             'taksonomi' => null,
+            'famili_key' => null,
+            'famili' => null,
+            'latitude' => null,
+            'longitude' => null,
             'url_gambar' => null,
             'url_iucn' => null,
             'wikidata_uri' => null,
@@ -608,8 +780,10 @@ SPARQL;
      */
     protected function parseTypes(array &$item, string $typeStr): void
     {
+        preg_match_all('/jf:(\w+)/', $typeStr, $matches);
+
         foreach (self::KELOMPOK_CLASS as $kelas) {
-            if (str_contains($typeStr, "jf:{$kelas}")) {
+            if (in_array($kelas, $matches[1], true)) {
                 $item['kelompok'] = $kelas;
 
                 return; // ambil kelompok pertama yang cocok
@@ -637,44 +811,69 @@ SPARQL;
         }
 
         // Object properties → status
-        if (preg_match('/jf:berstatusKonservasi\s+jf:(\w+)/', $line, $m)) {
-            $item['status_iucn_key'] = $m[1];
-            $item['status_iucn'] = self::STATUS_MAP[$m[1]] ?? $m[1];
+        $statusKeys = $this->objectKeysForPredicate($line, 'berstatusKonservasi');
+        if ($statusKeys !== []) {
+            $statusKey = $statusKeys[0];
+            $item['status_iucn_key'] = $statusKey;
+            $item['status_iucn'] = self::STATUS_MAP[$statusKey] ?? $statusKey;
         }
 
         // Object properties → habitat (bisa lebih dari satu)
-        if (preg_match_all('/jf:mempunyaiHabitat\s+jf:(\w+)/', $line, $matches)) {
-            foreach ($matches[1] as $key) {
-                if (! in_array($key, $item['habitat_keys'])) {
-                    $item['habitat_keys'][] = $key;
-                    $item['habitat'][] = $this->humanize($key);
-                }
+        foreach ($this->objectKeysForPredicate($line, 'mempunyaiHabitat') as $key) {
+            if (! in_array($key, $item['habitat_keys'])) {
+                $item['habitat_keys'][] = $key;
+                $item['habitat'][] = $this->humanize($key);
             }
         }
 
         // Object properties → makanan
-        if (preg_match_all('/jf:memakan\s+jf:(\w+)/', $line, $matches)) {
-            foreach ($matches[1] as $key) {
-                if (! in_array($key, $item['makanan_keys'])) {
-                    $item['makanan_keys'][] = $key;
-                    $item['makanan'][] = $this->humanize($key);
-                }
+        foreach ($this->objectKeysForPredicate($line, 'memakan') as $key) {
+            if (! in_array($key, $item['makanan_keys'])) {
+                $item['makanan_keys'][] = $key;
+                $item['makanan'][] = $this->humanize($key);
             }
         }
 
         // Object properties → ancaman
-        if (preg_match_all('/jf:mempunyaiAncaman\s+jf:(\w+)/', $line, $matches)) {
-            foreach ($matches[1] as $key) {
-                if (! in_array($key, $item['ancaman_keys'])) {
-                    $item['ancaman_keys'][] = $key;
-                    $item['ancaman'][] = $this->humanize($key);
-                }
+        foreach ($this->objectKeysForPredicate($line, 'mempunyaiAncaman') as $key) {
+            if (! in_array($key, $item['ancaman_keys'])) {
+                $item['ancaman_keys'][] = $key;
+                $item['ancaman'][] = $this->humanize($key);
             }
         }
 
-        // Object properties → taksonomi
-        if (preg_match('/jf:termasukTaksonomi\s+jf:(\w+)/', $line, $m)) {
-            $item['taksonomi'] = $this->humanize($m[1]);
+        // Object properties → wilayah sebaran
+        foreach ($this->objectKeysForPredicate($line, 'tersebarDi') as $key) {
+            if (! in_array($key, $item['wilayah_keys'])) {
+                $item['wilayah_keys'][] = $key;
+                $item['wilayah'][] = $this->humanize($key);
+            }
+        }
+
+        // Object properties → upaya konservasi
+        foreach ($this->objectKeysForPredicate($line, 'mempunyaiUpayaKonservasi') as $key) {
+            if (! in_array($key, $item['upaya_konservasi_keys'])) {
+                $item['upaya_konservasi_keys'][] = $key;
+                $item['upaya_konservasi'][] = $this->humanize($key);
+            }
+        }
+
+        // Object properties → taksonomi (famili diambil dari genus/famili berakhiran -idae)
+        foreach ($this->objectKeysForPredicate($line, 'termasukTaksonomi') as $key) {
+            $item['taksonomi'] = $this->humanize($key);
+
+            if ($item['famili_key'] === null && preg_match('/idae$/', $key)) {
+                $item['famili_key'] = $key;
+                $item['famili'] = $this->humanize($key);
+            }
+        }
+
+        // Koordinat WGS84 (geo:lat / geo:long)
+        if (preg_match('/geo:lat\s+(-?\d+(?:\.\d+)?)/', $line, $m)) {
+            $item['latitude'] = $this->validCoordinate($m[1], 90);
+        }
+        if (preg_match('/geo:long\s+(-?\d+(?:\.\d+)?)/', $line, $m)) {
+            $item['longitude'] = $this->validCoordinate($m[1], 180);
         }
 
         // URI references
@@ -684,6 +883,60 @@ SPARQL;
         if (preg_match('/owl:sameAs\s+<([^>]+)>/', $line, $m)) {
             $item['wikidata_uri'] = $m[1];
         }
+    }
+
+    /**
+     * Ambil semua objek jf untuk satu predikat, termasuk nilai yang dipisahkan koma.
+     *
+     * @return string[]
+     */
+    protected function objectKeysForPredicate(string $line, string $predicate): array
+    {
+        if (! preg_match('/jf:'.preg_quote($predicate, '/').'\s+([^;.]+)/', $line, $propertyMatch)) {
+            return [];
+        }
+
+        preg_match_all('/jf:(\w+)/', $propertyMatch[1], $objectMatches);
+
+        return $objectMatches[1];
+    }
+
+    /**
+     * Tentukan kelompok dari deskripsi hanya jika tipe RDF tidak menyediakannya.
+     */
+    protected function inferKelompok(array &$item): void
+    {
+        if ($item['kelompok'] !== 'Lainnya') {
+            return;
+        }
+
+        $description = mb_strtolower($item['deskripsi'] ?? '');
+
+        foreach (self::DESKRIPSI_KELOMPOK as $term => $kelompok) {
+            if (preg_match('/(?<![\p{L}\p{N}])'.preg_quote($term, '/').'(?![\p{L}\p{N}])/u', $description)) {
+                $item['kelompok'] = $kelompok;
+
+                return;
+            }
+        }
+    }
+
+    /**
+     * Ubah nilai koordinat menjadi float, atau null bila non-finite/di luar rentang.
+     */
+    protected function validCoordinate(string|float|int $value, float $limit): ?float
+    {
+        if (! is_numeric($value)) {
+            return null;
+        }
+
+        $coordinate = (float) $value;
+
+        if (! is_finite($coordinate) || $coordinate < -$limit || $coordinate > $limit) {
+            return null;
+        }
+
+        return $coordinate;
     }
 
     // ==================================================================
@@ -787,22 +1040,22 @@ SPARQL;
         foreach ($tokens as $token) {
             // Cocokkan nama langsung (bobot tinggi)
             if (
-                str_contains(mb_strtolower($fauna['nama'] ?? ''), $token) ||
-                str_contains(mb_strtolower($fauna['nama_ilmiah'] ?? ''), $token)
+                $this->containsWord($fauna['nama'] ?? '', $token) ||
+                $this->containsWord($fauna['nama_ilmiah'] ?? '', $token)
             ) {
                 $skor += 3;
                 $alasan[] = 'nama: '.($fauna['nama'] ?? $fauna['subject']);
             }
 
             // Deskripsi (bobot rendah)
-            if (str_contains(mb_strtolower($fauna['deskripsi'] ?? ''), $token)) {
+            if ($this->containsWord($fauna['deskripsi'] ?? '', $token)) {
                 $skor += 1;
                 $alasan[] = 'deskripsi cocok';
             }
 
             // Habitat
             foreach ($habitatSinonim as $kata => $keys) {
-                if (str_contains($token, $kata)) {
+                if ($token === $kata) {
                     $matched = array_intersect($fauna['habitat_keys'], $keys);
                     if (! empty($matched)) {
                         $skor++;
@@ -813,7 +1066,7 @@ SPARQL;
 
             // Makanan
             foreach ($makananSinonim as $kata => $keys) {
-                if (str_contains($token, $kata)) {
+                if ($token === $kata) {
                     $matched = array_intersect($fauna['makanan_keys'], $keys);
                     if (! empty($matched)) {
                         $skor++;
@@ -824,7 +1077,7 @@ SPARQL;
 
             // Status
             foreach ($statusSinonim as $kata => $key) {
-                if (str_contains($token, $kata)) {
+                if ($token === $kata) {
                     if ($key === null || $fauna['status_iucn_key'] === $key) {
                         $skor++;
                         $alasan[] = 'status: '.($fauna['status_iucn'] ?? 'dilindungi');
@@ -834,7 +1087,7 @@ SPARQL;
 
             // Kelompok
             foreach ($kelompokSinonim as $kata => $kelompok) {
-                if (str_contains($token, $kata) && $fauna['kelompok'] === $kelompok) {
+                if ($token === $kata && $fauna['kelompok'] === $kelompok) {
                     $skor++;
                     $alasan[] = 'kelompok: '.$kelompok;
                 }
@@ -842,6 +1095,81 @@ SPARQL;
         }
 
         return [$skor, $alasan];
+    }
+
+    // ==================================================================
+    // INTERNAL: MESIN PYTHON RDFLib
+    // ==================================================================
+
+    /**
+     * Jalankan adapter Python `scripts/rdf_semantic.py`.
+     *
+     * Dipakai untuk operasi yang membutuhkan RDFLib penuh (validasi OWL/XML).
+     * Input dikirim via STDIN sebagai JSON; hasil dibaca dari STDOUT.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     *
+     * @throws RdfEngineException bila script hilang, timeout, gagal, atau JSON tidak valid.
+     */
+    protected function runPython(string $operation, array $input = []): array
+    {
+        $pythonBinary = (string) config('services.rdf.python_binary');
+        $scriptPath = (string) config('services.rdf.script_path');
+
+        if (! is_file($scriptPath)) {
+            Log::error('RDF semantic engine script is missing.', ['script' => $scriptPath]);
+
+            throw new RdfEngineException('RDF semantic engine is unavailable.');
+        }
+
+        $process = new Process([$pythonBinary, $scriptPath, $operation]);
+        $process->setTimeout((float) config('services.rdf.timeout', 30));
+        $process->setInput(json_encode([
+            'dataset_path' => (string) config('services.rdf.dataset_path'),
+            'ontology_path' => (string) config('services.rdf.ontology_path'),
+            ...$input,
+        ], JSON_THROW_ON_ERROR));
+
+        try {
+            $process->run();
+        } catch (ProcessStartFailedException|ProcessTimedOutException $exception) {
+            Log::error('RDF semantic engine could not complete its operation.', [
+                'operation' => $operation,
+                'exception' => $exception->getMessage(),
+            ]);
+
+            throw new RdfEngineException('RDF semantic engine is unavailable.', previous: $exception);
+        }
+
+        if (! $process->isSuccessful()) {
+            Log::error('RDF semantic engine returned a failure.', [
+                'operation' => $operation,
+                'exit_code' => $process->getExitCode(),
+                'error_output' => trim($process->getErrorOutput()),
+            ]);
+
+            throw new RdfEngineException('RDF semantic engine is unavailable.');
+        }
+
+        try {
+            $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+        } catch (\JsonException $exception) {
+            Log::error('RDF semantic engine returned invalid JSON.', [
+                'operation' => $operation,
+                'exception' => $exception->getMessage(),
+            ]);
+
+            throw new RdfEngineException('RDF semantic engine returned an invalid response.', previous: $exception);
+        }
+
+        if (! is_array($result)) {
+            Log::error('RDF semantic engine returned an unexpected response type.', ['operation' => $operation]);
+
+            throw new RdfEngineException('RDF semantic engine returned an invalid response.');
+        }
+
+        return $result;
     }
 
     // ==================================================================
@@ -873,6 +1201,90 @@ SPARQL;
     }
 
     /**
+     * Periksa kata utuh pada field tampilan agar kata pendek tidak cocok
+     * sebagai bagian kata lain (mis. "ray" di dalam "stingray").
+     */
+    protected function containsWord(string $text, string $word): bool
+    {
+        return preg_match(
+            '/(?<![\p{L}\p{N}])'.preg_quote($word, '/').'(?![\p{L}\p{N}])/u',
+            mb_strtolower($text),
+        ) === 1;
+    }
+
+    /**
+     * Cocokkan filter status terhadap key (`StatusKritis`) maupun label (`Kritis (CR)`).
+     *
+     * @param  array<int, string>  $selected
+     */
+    protected function matchesStatus(array $fauna, array $selected): bool
+    {
+        $values = array_filter([
+            $fauna['status_iucn_key'] ?? null,
+            $fauna['status_iucn'] ?? null,
+        ]);
+
+        foreach ($selected as $value) {
+            if (in_array($value, $values, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Toleransi typo: satu kata pada nama lokal/nama ilmiah mirip dengan input (>= 75%).
+     */
+    protected function similarToName(array $fauna, string $query): bool
+    {
+        $words = preg_split('/\s+/', $query, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $names = mb_strtolower(($fauna['nama'] ?? '').' '.($fauna['nama_ilmiah'] ?? ''));
+        $nameWords = preg_split('/[^a-z0-9]+/', $names, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        foreach ($words as $word) {
+            foreach ($nameWords as $nameWord) {
+                similar_text($word, $nameWord, $percent);
+
+                if ($percent >= 75) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Cocokkan filter terhadap key RDF maupun label yang ditampilkan (tanpa beda huruf besar/kecil).
+     *
+     * Contoh: `IkanDanKrustasea`, `Ikan dan Krustasea`, dan `Ikan` semuanya cocok.
+     *
+     * @param  array<int, string>  $keys
+     * @param  array<int, string>  $labels
+     * @param  array<int, string>  $selected
+     */
+    protected function matchesRelation(array $keys, array $labels, array $selected): bool
+    {
+        $haystack = array_map(
+            fn ($value) => mb_strtolower((string) $value),
+            array_merge($keys, $labels),
+        );
+
+        foreach ($selected as $value) {
+            $needle = mb_strtolower((string) $value);
+
+            foreach ($haystack as $candidate) {
+                if ($candidate === $needle || str_contains($candidate, $needle)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Konversi internal fauna array ke bentuk response publik API.
      * Hanya field yang aman dan relevan untuk ditampilkan ke client.
      */
@@ -889,9 +1301,16 @@ SPARQL;
             'makanan' => $fauna['makanan'],
             'ancaman' => $fauna['ancaman'],
             'taksonomi' => $fauna['taksonomi'],
+            'famili_key' => $fauna['famili_key'],
+            'famili' => $fauna['famili'],
+            'wilayah' => $fauna['wilayah'],
+            'upaya_konservasi' => $fauna['upaya_konservasi'],
+            'latitude' => $fauna['latitude'],
+            'longitude' => $fauna['longitude'],
             'gambar' => $fauna['url_gambar'] ?? '/images/fauna-placeholder.svg',
             'url_iucn' => $fauna['url_iucn'],
             'wikidata' => $fauna['wikidata_uri'],
+            'sumber' => array_values(array_filter([$fauna['url_iucn'] ?? null, $fauna['wikidata_uri'] ?? null])),
         ];
     }
 }

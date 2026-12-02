@@ -1,6 +1,6 @@
 # Serah Terima Backend — Jejak Fauna Kalimantan
 
-Project kini memiliki backend API fauna yang berjalan melalui HTTP dan berbasis query SPARQL RDFLib. `App\Services\SparqlService` menjalankan adapter Python terhadap `dataset/fauna_kalimantan.ttl`; ontology `dataset/JejakFauna_Ontology_Final.owl` dibaca sesuai format OWL/XML untuk validasi. Dataset `dataset/fauna_kalimantan.ttl` terverifikasi berisi 3.125 triple dan 193 resource `jf:Fauna`, diverifikasi dari berkas saat integrasi. `SparqlService` dapat membaca dataset melalui Fuseki/SPARQL HTTP atau fallback parser lokal yang eksplisit. Endpoint dan kontrak aktual tersedia di [docs/API.md](API.md).
+Project kini memiliki backend API fauna yang berjalan melalui HTTP dan berbasis query SPARQL. `App\Services\SparqlService` membaca `dataset/fauna_kalimantan.ttl` melalui Fuseki/SPARQL HTTP atau fallback parser lokal yang eksplisit, dan memanggil adapter Python `scripts/rdf_semantic.py` (RDFLib) untuk operasi yang membutuhkan RDFLib penuh; ontology `dataset/JejakFauna_Ontology_Final.owl` dibaca sesuai format OWL/XML untuk validasi. Dataset `dataset/fauna_kalimantan.ttl` terverifikasi berisi 3.125 triple dan 193 individual bertipe `jf:Fauna`, diverifikasi dari berkas saat integrasi. Endpoint dan kontrak aktual tersedia di [docs/API.md](API.md).
 
 Backend yang sudah tersedia:
 
@@ -131,7 +131,7 @@ Contoh objek Fauna saat ini ada di `public/dummy/fauna.json`; contoh laporan, Ge
 
 ## 4. Fitur yang masih mock atau belum tersedia di backend
 
-- Pencarian katalog, pencarian semantik, detail, rekomendasi fauna, filter, dan knowledge graph sudah membaca Turtle lewat query SPARQL RDFLib. Ini bukan embedding search dan belum memakai Fuseki.
+- Pencarian katalog, pencarian semantik, detail, rekomendasi fauna, filter, dan knowledge graph sudah membaca Turtle lewat query SPARQL. Ini bukan embedding search. Data diambil dari Fuseki (`FUSEKI_ENABLED=true`) atau parser Turtle lokal sebagai fallback; RDFLib hanya dipakai untuk operasi yang membutuhkannya, seperti validasi OWL/XML.
 - Peta memakai GeoJSON/titik ilustratif dan tile basemap publik; kelimpahan serta koordinat bukan hasil survei.
 - Favorit, tema, status login demo (toggle `window.__DUMMY_LOGGED_IN__` di DevTools), dan keputusan moderasi disimpan di `localStorage`.
 - Login/daftar hanya validasi browser dan flag demo; lupa kata sandi hanya toast.
@@ -153,7 +153,6 @@ Audit terakhir dijalankan pada server lokal Laravel melalui HTTP:
 - Pengujian fitur RDF: 13 test lulus dengan 62 assertion, termasuk pencarian nama/typo, filter habitat/makanan/status, detail, rekomendasi, graph, validasi positif/negatif, dataset kosong, serta interpreter gagal.
 - PHPUnit penuh: 21 test lulus dengan 120 assertion.
 - Dataset Fuseki menghasilkan 3.125 triple dan 193 resource `jf:Fauna`; pencarian, filter, rekomendasi, dan graph berhasil diuji.
-- PHPUnit: 7 test lulus dengan 68 assertion, termasuk regression test API.
 - PHP syntax check: lulus untuk controller, service, dan route.
 - Laravel Pint dan `git diff --check`: lulus.
 - `npm run build`: berhasil. Vite masih menampilkan peringatan asset `/images/kalimantan-forest.svg` yang diselesaikan saat runtime serta chunk graf lebih dari 500 kB.
@@ -162,7 +161,7 @@ Bug yang diperbaiki: parser lokal sebelumnya memasukkan subject non-fauna dan me
 
 ## 6. Teknologi dan rencana pengembangan
 
-Teknologi backend saat ini adalah Laravel 13, PHP 8.5, RDFLib `7.6.0`, query SPARQL lokal atas Turtle, query SPARQL HTTP melalui Fuseki 6.3.0, pembaca XML standar untuk OWL/XML, parser Turtle fallback, Laravel file cache, PHPUnit, dan Pint. Koneksi Fuseki/triplestore jarak jauh telah tersedia sebagai opsi melalui `FUSEKI_ENABLED`. Peta, laporan, pengguna, autentikasi, dan moderasi tetap perlu backend terpisah sebelum demo dapat mengklaim fitur tersebut end-to-end. Tahap berikutnya adalah menghubungkan frontend ke endpoint aktual serta menambahkan persistence/authentication untuk laporan dan pengguna.
+Teknologi backend saat ini adalah Laravel 13, PHP 8.5, route/controller Laravel, query SPARQL lokal atas Turtle, query SPARQL HTTP melalui Fuseki 6.3.0, RDFLib `7.6.0` sebagai adapter untuk validasi OWL/XML, pembaca XML standar untuk OWL/XML, parser Turtle fallback, Laravel file cache, PHPUnit, dan Pint. Koneksi Fuseki/triplestore jarak jauh telah tersedia sebagai opsi melalui `FUSEKI_ENABLED`. Peta, laporan, pengguna, autentikasi, dan moderasi tetap perlu backend terpisah sebelum demo dapat mengklaim fitur tersebut end-to-end. Tahap berikutnya adalah menghubungkan frontend ke endpoint aktual serta menambahkan persistence/authentication untuk laporan dan pengguna.
 
 ## 7. Menjalankan proyek
 

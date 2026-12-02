@@ -1,6 +1,6 @@
 # Jejak Fauna API
 
-Dokumentasi ini mencakup route API yang benar-benar terdaftar pada aplikasi. Semua endpoint mengembalikan JSON dan menggunakan dataset `dataset/fauna_kalimantan.ttl` melalui `App\Services\SparqlService`. Endpoint fauna menjalankan SPARQL melalui RDFLib pada `dataset/fauna_kalimantan.ttl`; Laravel memanggil adapter `scripts/rdf_semantic.py`. Jika `FUSEKI_ENABLED=true`, service mengambil RDF melalui SPARQL HTTP dari Fuseki; jika `false`, service memakai parser Turtle lokal sebagai fallback eksplisit. Validasi membaca `dataset/JejakFauna_Ontology_Final.owl` sebagai OWL/XML dengan XML parser, bukan parser RDF/XML.
+Dokumentasi ini hanya mencakup route API yang benar-benar terdaftar pada aplikasi saat ini. Semua endpoint mengembalikan JSON dan menggunakan dataset `dataset/fauna_kalimantan.ttl` melalui `App\Services\SparqlService`. Endpoint fauna menjalankan SPARQL melalui RDFLib pada `dataset/fauna_kalimantan.ttl`; Laravel memanggil adapter `scripts/rdf_semantic.py` untuk operasi yang membutuhkan RDFLib penuh. Jika `FUSEKI_ENABLED=true`, service mengambil RDF melalui SPARQL HTTP dari Fuseki; jika `false`, service memakai parser Turtle lokal sebagai fallback eksplisit. Validasi membaca `dataset/JejakFauna_Ontology_Final.owl` sebagai OWL/XML dengan XML parser, bukan parser RDF/XML.
 
 ## Ringkasan endpoint
 
@@ -244,9 +244,10 @@ Nilai relasi atau limit yang tidak valid menghasilkan `422`.
 ## Sumber data dan batasan
 
 - Sumber data: `dataset/fauna_kalimantan.ttl`.
-- Laravel menjalankan RDFLib `7.6.0` sebagai subprocess dan seluruh pengambilan katalog, pencarian semantik, detail, rekomendasi, graph, serta filter menggunakan query SPARQL terhadap Turtle.
+- Dataset terverifikasi berisi 3.125 triple dan 193 individual bertipe `jf:Fauna`.
+- Operasi katalog, pencarian semantik, detail, rekomendasi, graph, dan filter dijalankan melalui query SPARQL terhadap Turtle. Laravel memakai parser Turtle lokal dan/atau Fuseki (`FUSEKI_ENABLED`), dan memanggil adapter RDFLib `7.6.0` (`scripts/rdf_semantic.py`) untuk operasi yang membutuhkan RDFLib penuh seperti validasi OWL/XML.
 - OWL/XML hanya dipakai untuk validasi vocabulary dan constraint. Dataset tidak diubah atau dipaksakan menjadi RDF/XML.
-- Koordinat peta dibaca dari properti WGS84 `geo:lat` dan `geo:long` pada individu fauna. Koordinat kosong, non-finite, atau di luar rentang latitude/longitude dikembalikan sebagai `null` dan tidak dijadikan marker. Dataset saat ini belum memuat koordinat fauna valid, sehingga marker fauna tidak ditampilkan sampai data ditambahkan.
+- Koordinat peta dibaca dari properti WGS84 `geo:lat` dan `geo:long` pada individu fauna. Koordinat kosong, non-finite, atau di luar rentang latitude/longitude dikembalikan sebagai `null` dan tidak dijadikan marker. Marker fauna hanya tampil untuk individu yang memiliki koordinat valid pada dataset.
 - Cache file Laravel menyimpan hasil katalog SPARQL selama 1 jam; perubahan file dataset membentuk cache key baru.
 - Mode Fuseki menggunakan query SPARQL HTTP read-only pada endpoint yang dikonfigurasi; hasil tidak dicache agar kegagalan Fuseki segera terlihat sebagai `503`.
 - Mode fallback lokal menggunakan parser Turtle dan cache file Laravel selama 1 jam.
