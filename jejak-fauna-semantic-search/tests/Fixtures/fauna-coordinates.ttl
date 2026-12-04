@@ -1,0 +1,25 @@
+@prefix jf: <https://jejakfauna.org/ontology#> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+jf:BekantanUji a jf:Fauna,
+        jf:Mamalia ;
+    jf:namaLokal "Bekantan Uji"^^xsd:string ;
+    jf:namaIlmiah "Nasalis larvatus"^^xsd:string ;
+    jf:deskripsi "fauna uji berkoordinat"^^xsd:string ;
+    jf:mempunyaiLokasi jf:SungaiBarito ;
+    geo:lat -3.05 ;
+    geo:long 114.58 .
+
+jf:PesutUji a jf:Fauna ;
+    jf:namaLokal "Pesut Uji"^^xsd:string ;
+    jf:namaIlmiah "Orcaella brevirostris"^^xsd:string ;
+    jf:mempunyaiLokasi jf:SungaiMahakam .
+    # geo:lat  : data tidak ada (isi manual, tipe xsd:decimal)
+    # geo:long : data tidak ada (isi manual, tipe xsd:decimal)
+
+jf:SungaiBarito a jf:Lokasi ;
+    jf:namaLokasi "Sungai Barito"^^xsd:string .
+
+jf:SungaiMahakam a jf:Lokasi ;
+    jf:namaLokasi "Sungai Mahakam"^^xsd:string .

@@ -9,6 +9,7 @@ document.addEventListener('error', (event) => {
     }
 
     image.dataset.fallbackApplied = 'true';
+    delete image.dataset.persistPlaceholder;
     const visual = image.closest('.fauna-visual');
 
     if (visual?.querySelector('.fauna-visual-placeholder')) {
@@ -19,6 +20,95 @@ document.addEventListener('error', (event) => {
 
     image.src = '/images/fauna-placeholder.svg';
 }, true);
+
+// Foto pihak ketiga (Wikimedia Commons) kadang lambat karena rantai pengalihan.
+// Selama menunggu, ikon fauna di bawahnya tetap terlihat (bukan area kosong);
+// begitu foto selesai dimuat, foto menutupi ikon tersebut.
+const IMAGE_LOAD_TIMEOUT = 9000;
+
+// Ikon fauna tampil sebagai latar sampai fotonya benar-benar termuat.
+// Foto yang akhirnya datang tetap ditampilkan—tidak dibatalkan hanya karena lambat.
+const PLACEHOLDER_SRC = '/images/fauna-placeholder.svg';
+
+// Fauna tanpa urlGambar: ilustrasi placeholder resmi tidak boleh dianggap "foto"
+// sehingga ikon fauna tetap dipertahankan di atas ilustrasi tersebut.
+const isPlaceholderSource = (image) => {
+    const src = image.getAttribute('src') || '';
+    return src === '' || src.includes('fauna-placeholder');
+};
+
+const revealWhenLoaded = (image) => {
+    if (isPlaceholderSource(image)) {
+        return;
+    }
+
+    if (image.complete && image.naturalWidth > 0) {
+        // Foto sudah selesai dimuat sebelum pengamat terpasang (mis. dari cache).
+        delete image.dataset.persistPlaceholder;
+        delete image.dataset.placeholder;
+        return;
+    }
+
+    image.dataset.placeholder = 'true';
+    image.addEventListener('load', () => {
+        if (image.naturalWidth > 0) {
+            delete image.dataset.placeholder;
+            // Lepas overlay ikon sekarang juga; jangan bergantung pada timer 9 detik
+            // yang bisa telat bila peristiwa load terjadi sebelum pengamat siap.
+            delete image.dataset.persistPlaceholder;
+        }
+    }, { once: true });
+};
+
+// Bila sumber foto memang gagal, biarkan ikon/ilustrasi placeholder tampil.
+const fallbackIfBroken = (image) => {
+    if (image.dataset.fallbackApplied || isPlaceholderSource(image) || (image.complete && image.naturalWidth > 0)) {
+        return;
+    }
+
+    image.dataset.fallbackApplied = 'true';
+    delete image.dataset.persistPlaceholder;
+    const visual = image.closest('.fauna-visual');
+
+    if (visual?.querySelector('.fauna-visual-placeholder')) {
+        image.dataset.placeholder = 'true';
+        image.removeAttribute('src');
+        return;
+    }
+
+    image.src = PLACEHOLDER_SRC;
+};
+
+const lazyImageObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            observer.unobserve(entry.target);
+            window.setTimeout(() => fallbackIfBroken(entry.target), IMAGE_LOAD_TIMEOUT);
+        });
+    }, { rootMargin: '200px' })
+    : null;
+
+// Transitionend di overlay tidak perlu ditangani: CSS menyingkap foto saat
+// penanda data-persist-placeholder hilang.
+
+const watchImages = () => {
+    document.querySelectorAll('img[data-fauna-image]:not([data-watched])').forEach((image) => {
+        image.dataset.watched = 'true';
+        revealWhenLoaded(image);
+
+        if (image.loading === 'lazy' && lazyImageObserver) {
+            lazyImageObserver.observe(image);
+        } else {
+            window.setTimeout(() => fallbackIfBroken(image), IMAGE_LOAD_TIMEOUT);
+        }
+    });
+};
+
+watchImages();
+document.addEventListener('jf:results-rendered', watchImages);
+new MutationObserver(watchImages).observe(document.body, { childList: true, subtree: true });
 
 const page = document.body.dataset.page;
 

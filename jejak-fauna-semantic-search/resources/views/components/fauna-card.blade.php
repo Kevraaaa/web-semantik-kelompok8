@@ -16,7 +16,7 @@
     <div class="fauna-visual relative h-52">
         <img class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
             src="{{ $imageUrl }}" alt="{{ $fauna['alt_gambar'] ?? 'Foto ' . $fauna['nama'] }}" data-fauna-image
-            referrerpolicy="no-referrer" @unless($hasPhoto) data-placeholder @endunless loading="lazy" decoding="async">
+            referrerpolicy="no-referrer" @unless($hasPhoto) data-persist-placeholder @endunless loading="lazy" decoding="async">
         <span class="fauna-visual-placeholder" aria-hidden="true"><x-fauna-icon :fauna="$fauna" /></span>
         <div class="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between gap-3">
             <p class="fauna-badge">{{ $fauna['kelompok'] }}</p>

@@ -15,7 +15,6 @@
     <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
     <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
     <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
-    <Prefix name="https://jejakfauna.org/ontology#" IRI="jf:"/>
     <Declaration>
         <Class IRI="#Amfibi"/>
     </Declaration>
@@ -24,6 +23,9 @@
     </Declaration>
     <Declaration>
         <Class IRI="#Burung"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Echinodermata"/>
     </Declaration>
     <Declaration>
         <Class IRI="#Fauna"/>
@@ -35,16 +37,25 @@
         <Class IRI="#Ikan"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#Krustasea"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#Lokasi"/>
     </Declaration>
     <Declaration>
         <Class IRI="#Makanan"/>
     </Declaration>
     <Declaration>
+        <Class IRI="#Moluska"/>
+    </Declaration>
+    <Declaration>
         <Class IRI="#Mamalia"/>
     </Declaration>
     <Declaration>
         <Class IRI="#Reptil"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Serangga"/>
     </Declaration>
     <Declaration>
         <Class IRI="#StatusEndemisme"/>
@@ -69,6 +80,9 @@
     </Declaration>
     <Declaration>
         <Class IRI="#AreaHabitat"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="ogc:Geometry"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#beradaDiWilayah"/>
@@ -105,6 +119,9 @@
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#terjadiDiLokasi"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#terjadiDiWilayah"/>
     </Declaration>
     <Declaration>
         <ObjectProperty IRI="#memilikiWilayahPersebaran"/>
@@ -161,6 +178,18 @@
         <DataProperty IRI="#urlGambar"/>
     </Declaration>
     <Declaration>
+        <DataProperty IRI="#urlSumberFoto"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#penciptaFoto"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#lisensiFoto"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#urlLisensiFoto"/>
+    </Declaration>
+    <Declaration>
         <DataProperty IRI="#tanggalObservasi"/>
     </Declaration>
     <Declaration>
@@ -173,7 +202,25 @@
         <DataProperty IRI="#coordinateUncertaintyInMeters"/>
     </Declaration>
     <Declaration>
-        <DataProperty abbreviatedIRI="ogc:hasGeometry"/>
+        <DataProperty IRI="#kodeWilayah"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#geometryFeatureId"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#geometriDari"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#lisensiGeometri"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#tanggalAgregasi"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#metodeAgregasi"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="ogc:hasGeometry"/>
     </Declaration>
     <Declaration>
         <DataProperty abbreviatedIRI="ogc:asWKT"/>
@@ -229,6 +276,22 @@
     </SubClassOf>
     <SubClassOf>
         <Class IRI="#Reptil"/>
+        <Class IRI="#Fauna"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Echinodermata"/>
+        <Class IRI="#Fauna"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Krustasea"/>
+        <Class IRI="#Fauna"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Moluska"/>
+        <Class IRI="#Fauna"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Serangga"/>
         <Class IRI="#Fauna"/>
     </SubClassOf>
     <ClassAssertion>
@@ -498,6 +561,14 @@
         <ObjectProperty IRI="#terjadiDiLokasi"/>
         <Class IRI="#Lokasi"/>
     </ObjectPropertyRange>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#terjadiDiWilayah"/>
+        <Class IRI="#Observasi"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#terjadiDiWilayah"/>
+        <Class IRI="#Wilayah"/>
+    </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#memilikiWilayahPersebaran"/>
         <Class IRI="#WilayahPersebaran"/>
@@ -505,6 +576,18 @@
     <ObjectPropertyRange>
         <ObjectProperty IRI="#memilikiHabitatTerverifikasi"/>
         <Class IRI="#AreaHabitat"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="ogc:hasGeometry"/>
+        <Class IRI="#Wilayah"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="ogc:hasGeometry"/>
+        <Class IRI="#AreaHabitat"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="ogc:hasGeometry"/>
+        <Class abbreviatedIRI="ogc:Geometry"/>
     </ObjectPropertyRange>
     <DataPropertyDomain>
         <DataProperty abbreviatedIRI="geo:lat"/>
@@ -651,20 +734,48 @@
         <Class IRI="#Observasi"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty abbreviatedIRI="ogc:hasGeometry"/>
-        <Class IRI="#WilayahPersebaran"/>
+        <DataProperty IRI="#urlSumberFoto"/>
+        <Class IRI="#Fauna"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
-        <DataProperty abbreviatedIRI="ogc:hasGeometry"/>
-        <Class IRI="#AreaHabitat"/>
+        <DataProperty IRI="#penciptaFoto"/>
+        <Class IRI="#Fauna"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#lisensiFoto"/>
+        <Class IRI="#Fauna"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#urlLisensiFoto"/>
+        <Class IRI="#Fauna"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#kodeWilayah"/>
+        <Class IRI="#Wilayah"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#geometryFeatureId"/>
+        <Class abbreviatedIRI="ogc:Geometry"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#geometriDari"/>
+        <Class abbreviatedIRI="ogc:Geometry"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#lisensiGeometri"/>
+        <Class abbreviatedIRI="ogc:Geometry"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#tanggalAgregasi"/>
+        <Class IRI="#Observasi"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#metodeAgregasi"/>
+        <Class IRI="#Observasi"/>
     </DataPropertyDomain>
     <DataPropertyDomain>
         <DataProperty abbreviatedIRI="ogc:asWKT"/>
-        <Class IRI="#WilayahPersebaran"/>
-    </DataPropertyDomain>
-    <DataPropertyDomain>
-        <DataProperty abbreviatedIRI="ogc:asWKT"/>
-        <Class IRI="#AreaHabitat"/>
+        <Class abbreviatedIRI="ogc:Geometry"/>
     </DataPropertyDomain>
     <DataPropertyRange>
         <DataProperty IRI="#tanggalObservasi"/>
@@ -683,8 +794,44 @@
         <Datatype abbreviatedIRI="xsd:decimal"/>
     </DataPropertyRange>
     <DataPropertyRange>
-        <DataProperty abbreviatedIRI="ogc:hasGeometry"/>
-        <Datatype abbreviatedIRI="ogc:wktLiteral"/>
+        <DataProperty IRI="#urlSumberFoto"/>
+        <Datatype abbreviatedIRI="xsd:anyURI"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#penciptaFoto"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#lisensiFoto"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#urlLisensiFoto"/>
+        <Datatype abbreviatedIRI="xsd:anyURI"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#kodeWilayah"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#geometryFeatureId"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#geometriDari"/>
+        <Datatype abbreviatedIRI="xsd:anyURI"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#lisensiGeometri"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#tanggalAgregasi"/>
+        <Datatype abbreviatedIRI="xsd:date"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#metodeAgregasi"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
     <DataPropertyRange>
         <DataProperty abbreviatedIRI="ogc:asWKT"/>
@@ -695,4 +842,3 @@
 
 
 <!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
-

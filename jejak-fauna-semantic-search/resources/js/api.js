@@ -1,5 +1,6 @@
 const DUMMY = '/dummy';
 const API = '/api';
+
 async function readJson(file) {
     const response = await fetch(`${DUMMY}/${file}`, { headers: { Accept: 'application/json' } });
     if (!response.ok) {
@@ -142,6 +143,7 @@ function normalizeAnimal(animal) {
             : [animal.url_iucn, animal.wikidata].filter(Boolean),
         serupa: Array.isArray(animal.serupa) ? animal.serupa : [],
         habitat,
+        lokasi: Array.isArray(animal.lokasi) ? animal.lokasi : [],
         makanan: Array.isArray(animal.makanan) ? animal.makanan : [],
         ancaman: Array.isArray(animal.ancaman) ? animal.ancaman : [],
         gambar: optimizeFaunaImage(animal.gambar),
@@ -240,37 +242,6 @@ export async function cariSemantik(kalimat) {
         ...result,
         fauna: normalizeAnimal(result.fauna),
     }));
-}
-
-export async function getSebaran(filters = {}) {
-    const fauna = await getFauna();
-
-    return {
-        type: 'FeatureCollection',
-        features: fauna
-            .filter((animal) => (
-                Number.isFinite(animal.latitude)
-                && Number.isFinite(animal.longitude)
-                && animal.latitude >= -90
-                && animal.latitude <= 90
-                && animal.longitude >= -180
-                && animal.longitude <= 180
-                && (!filters.slug || filters.slug === animal.slug)
-                && (!filters.status || filters.status === animal.status_iucn)
-                && (!filters.habitat || animal.habitat.includes(filters.habitat))
-            ))
-            .map((animal) => ({
-                type: 'Feature',
-                geometry: {
-                    type: 'Point',
-                    coordinates: [animal.longitude, animal.latitude],
-                },
-                properties: {
-                    slug: animal.slug,
-                    kelimpahan: animal.kelimpahan || 'Belum diketahui',
-                },
-            })),
-    };
 }
 
 export async function getKalimantanBoundary() {

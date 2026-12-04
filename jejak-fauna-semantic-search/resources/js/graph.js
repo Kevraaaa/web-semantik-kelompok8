@@ -1,4 +1,4 @@
-import { getFaunaDetail, getFilterOptions, getGraph } from './api.js';
+import { getFauna, getFaunaDetail, getFilterOptions, getGraph } from './api.js';
 
 const colors = {
     pusat: { background: '#eff4bd', border: '#b5c27c', font: { color: '#25321f' } },
@@ -23,8 +23,8 @@ function styleNodes(nodes, mini = false) {
             size: node.type === 'pusat' ? 34 : (node.type === 'fauna' ? 23 : 16),
             font: {
                 ...color.font,
-                size: mini ? 10 : 15,
                 face: 'Inter',
+                size: mini ? 10 : 13,
                 bold: { mod: 'bold' },
                 strokeWidth: mini ? 2 : 3,
                 strokeColor: '#182719',
@@ -63,18 +63,30 @@ async function mountGraph(container, mini = false) {
         autoResize: true,
         interaction: { hover: true, navigationButtons: false, keyboard: true, zoomView: true },
         physics: {
-            stabilization: { iterations: mini ? 80 : 160 },
+            stabilization: { iterations: mini ? 80 : 320, fit: true },
             barnesHut: {
-                gravitationalConstant: -1800,
-                centralGravity: .25,
-                springLength: mini ? 85 : 110,
-                springConstant: .05,
+                gravitationalConstant: -9000,
+                centralGravity: .1,
+                springLength: mini ? 90 : 170,
+                springConstant: .03,
+                avoidOverlap: .6,
             },
         },
-        nodes: { borderWidth: 1, shape: 'dot', font: { face: 'Inter' } },
+        nodes: { borderWidth: 1, shape: 'dot', font: { face: 'Inter' }, widthConstraint: { maximum: 150 } },
         edges: { width: 1.5, selectionWidth: 2.5 },
     });
-    network.on('stabilizationIterationsDone', () => network.fit({ animation: false }));
+    network.on('stabilizationIterationsDone', () => {
+        network.fit({ animation: false });
+        // Kanvas sempat berubah ukuran (resize/zoom browser) saat fisika berjalan;
+        // paksa satu siklus redraw agar simpul benar-benar tergambar di viewport.
+        window.setTimeout(() => {
+            network.redraw();
+            network.fit({ animation: false });
+        }, 250);
+    });
+
+    // Vis memakai devicePixelRatio; beri tahu ulang setelah kanvas terpasang.
+    window.setTimeout(() => network.redraw(), 150);
 
     if (mini) {
         return network;
@@ -83,8 +95,24 @@ async function mountGraph(container, mini = false) {
     const options = await getFilterOptions();
     const groupFilter = document.querySelector('[data-graph-group]');
     const habitatFilter = document.querySelector('[data-graph-habitat]');
+    const faunaFilter = document.querySelector('[data-graph-fauna]');
     populateSelect(groupFilter, options.kelompok.map((group) => [group, group]), 'Semua kelompok');
     populateSelect(habitatFilter, Object.entries(options.habitat), 'Semua habitat');
+
+    getFauna()
+        .then((animals) => {
+            const current = faunaFilter?.value;
+            populateSelect(
+                faunaFilter,
+                animals
+                    .slice()
+                    .sort((a, b) => a.nama.localeCompare(b.nama, 'id'))
+                    .map((animal) => [animal.slug, animal.nama]),
+                'Seluruh katalog',
+            );
+            if (current) faunaFilter.value = current;
+        })
+        .catch((error) => console.error(error));
 
     const selected = document.querySelector('[data-graph-detail]');
     network.on('click', async (event) => {
@@ -130,17 +158,37 @@ async function mountGraph(container, mini = false) {
 
     const applyRelations = async () => {
         const types = [...document.querySelectorAll('[data-graph-relation]:checked')].map((input) => input.value);
-        const graph = await getGraph({
-            relasi: types,
-            kelompok: groupFilter?.value || undefined,
-            habitat: habitatFilter?.value || undefined,
-        });
+
+        // Fokus pada satu fauna: ambil katalog kecil, lalu saring simpul fauna
+        // tersebut beserta relasinya. Graph besar tetap tersedia tanpa filter.
+        let graph;
+        if (faunaFilter?.value) {
+            const full = await getGraph({ relasi: types });
+            const focusId = `fauna:${faunaFilter.value}`;
+            const keep = new Set([focusId]);
+            full.edges
+                .filter((edge) => edge.from === focusId || edge.to === focusId)
+                .forEach((edge) => { keep.add(edge.from); keep.add(edge.to); });
+            graph = {
+                nodes: full.nodes.filter((node) => keep.has(node.id)),
+                edges: full.edges.filter((edge) => keep.has(edge.from) && keep.has(edge.to)),
+            };
+        } else {
+            graph = await getGraph({
+                relasi: types,
+                kelompok: groupFilter?.value || undefined,
+                habitat: habitatFilter?.value || undefined,
+            });
+        }
+
         fullGraph = graph;
         network.setData({ nodes: styleNodes(graph.nodes), edges: styleEdges(graph.edges) });
+        network.once('stabilizationIterationsDone', () => network.fit({ animation: true }));
     };
     document.querySelectorAll('[data-graph-relation]').forEach((input) => input.addEventListener('change', applyRelations));
     groupFilter?.addEventListener('change', applyRelations);
     habitatFilter?.addEventListener('change', applyRelations);
+    faunaFilter?.addEventListener('change', applyRelations);
     return network;
 }
 

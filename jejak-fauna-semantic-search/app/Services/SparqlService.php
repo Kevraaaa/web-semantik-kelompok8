@@ -39,8 +39,16 @@ class SparqlService
     // Konfigurasi
     // ------------------------------------------------------------------
 
-    /** Cache key untuk hasil parsing TTL. */
-    protected const CACHE_KEY = 'jejak_fauna_parsed_ttl_v3';
+    /** Placeholder gambar saat URL tidak dapat diverifikasi. */
+    protected const IMAGE_PLACEHOLDER = '/images/fauna-placeholder.svg';
+
+    /** Ekstensi file gambar yang diizinkan dari Wikimedia Commons. */
+    protected const WIKIMEDIA_IMAGE_EXTENSIONS = ['gif', 'jpeg', 'jpg', 'png', 'svg', 'webp'];
+
+    /**
+     * Cache key untuk hasil parsing TTL.
+     */
+    protected const CACHE_KEY = 'jejak_fauna_parsed_ttl_v6';
 
     /** Durasi cache dalam detik (1 jam). Dataset bersifat statis. */
     protected const CACHE_TTL = 3600;
@@ -141,6 +149,18 @@ class SparqlService
         if (! empty($filters['makanan'])) {
             $makananFilter = (array) $filters['makanan'];
             $all = array_filter($all, fn ($f) => $this->matchesRelation($f['makanan_keys'], $f['makanan'], $makananFilter));
+        }
+
+        // Filter wilayah sebaran (menerima key RDF maupun label tampilan)
+        if (! empty($filters['wilayah'])) {
+            $wilayahFilter = (array) $filters['wilayah'];
+            $all = array_filter($all, fn ($f) => $this->matchesRelation($f['wilayah_keys'], $f['wilayah'], $wilayahFilter));
+        }
+
+        // Filter lokasi persebaran (jf:mempunyaiLokasi)
+        if (! empty($filters['lokasi'])) {
+            $lokasiFilter = (array) $filters['lokasi'];
+            $all = array_filter($all, fn ($f) => $this->matchesRelation($f['lokasi_keys'], $f['lokasi'], $lokasiFilter));
         }
 
         // Filter kelompok (class fauna)
@@ -360,23 +380,23 @@ class SparqlService
             }
 
             // Habitat
-            foreach ($f['habitat_keys'] as $i => $key) {
+            foreach ($f['habitat_keys'] as $key) {
                 $hId = 'habitat:'.$key;
-                $addNode($hId, $f['habitat'][$i] ?? $key, 'habitat');
+                $addNode($hId, $this->humanize($key), 'habitat');
                 $addEdge($fId, $hId, 'hidup di', 'hidupDi');
             }
 
             // Makanan
-            foreach ($f['makanan_keys'] as $i => $key) {
+            foreach ($f['makanan_keys'] as $key) {
                 $mId = 'makanan:'.$key;
-                $addNode($mId, $f['makanan'][$i] ?? $key, 'makanan');
+                $addNode($mId, $this->humanize($key), 'makanan');
                 $addEdge($fId, $mId, 'memakan', 'memakan');
             }
 
             // Ancaman
-            foreach ($f['ancaman_keys'] as $i => $key) {
+            foreach ($f['ancaman_keys'] as $key) {
                 $aId = 'ancaman:'.$key;
-                $addNode($aId, $f['ancaman'][$i] ?? $key, 'ancaman');
+                $addNode($aId, $this->humanize($key), 'ancaman');
                 $addEdge($fId, $aId, 'terancam oleh', 'terancamOleh');
             }
         }
@@ -402,10 +422,18 @@ class SparqlService
         $kelompokList = [];
         $familiList = [];
         $ancamanList = [];
+        $lokasiList = [];
+        $wilayahObservasiList = [];
 
         foreach ($all as $f) {
             if ($f['status_iucn_key']) {
                 $statusList[$f['status_iucn_key']] = $f['status_iucn'];
+            }
+            foreach ($f['lokasi_keys'] as $i => $key) {
+                $lokasiList[$key] = $f['lokasi'][$i] ?? $this->humanize($key);
+            }
+            foreach ($f['wilayah_observasi_keys'] as $i => $key) {
+                $wilayahObservasiList[$key] = $f['wilayah_observasi'][$i] ?? $this->humanize($key);
             }
             foreach ($f['habitat_keys'] as $i => $key) {
                 $habitatList[$key] = $f['habitat'][$i] ?? $this->humanize($key);
@@ -434,6 +462,8 @@ class SparqlService
             'kelompok' => $kelompokList,
             'famili' => $familiList,
             'ancaman' => $ancamanList,
+            'lokasi' => $lokasiList,
+            'wilayah_observasi' => $wilayahObservasiList,
         ];
     }
 
@@ -489,10 +519,14 @@ class SparqlService
 PREFIX jf: <https://jejakfauna.org/ontology#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 
-SELECT ?subject ?predicate ?object
+SELECT ?subject ?predicate ?object ?observedRegion
 WHERE {
     ?subject rdf:type jf:Fauna ;
              ?predicate ?object .
+    OPTIONAL {
+        ?subject jf:memilikiObservasi ?observation .
+        ?observation jf:terjadiDiWilayah ?observedRegion .
+    }
 }
 ORDER BY ?subject ?predicate ?object
 SPARQL;
@@ -512,10 +546,17 @@ SPARQL;
             $subjectName = $this->localName($subject);
             $fauna[$subjectName] ??= $this->newFaunaEntry($subjectName);
             $this->parseFusekiProperty($fauna[$subjectName], $predicate, $object);
+            $observedRegion = $this->bindingValue($binding, 'observedRegion');
+
+            if ($observedRegion !== null) {
+                $regionKey = $this->localName($observedRegion);
+                $this->appendRelation($fauna[$subjectName], 'wilayah_observasi', $regionKey);
+            }
         }
 
         foreach ($fauna as &$item) {
             $this->inferKelompok($item);
+            $this->resolveDisplayName($item);
         }
         unset($item);
 
@@ -570,12 +611,22 @@ SPARQL;
 
         if ($property === 'namaLokal') {
             $item['nama'] = $object;
+        } elseif ($property === 'label') {
+            $item['rdfs_label'] = $object;
         } elseif ($property === 'namaIlmiah') {
             $item['nama_ilmiah'] = $object;
         } elseif ($property === 'deskripsi') {
             $item['deskripsi'] = $object;
         } elseif ($property === 'urlGambar') {
             $item['url_gambar'] = $object;
+        } elseif ($property === 'urlSumberFoto') {
+            $item['url_sumber_foto'] = $object;
+        } elseif ($property === 'penciptaFoto') {
+            $item['pencipta_foto'] = $object;
+        } elseif ($property === 'lisensiFoto') {
+            $item['lisensi_foto'] = $object;
+        } elseif ($property === 'urlLisensiFoto') {
+            $item['url_lisensi_foto'] = $object;
         } elseif ($property === 'berstatusKonservasi') {
             $item['status_iucn_key'] = $value;
             $item['status_iucn'] = self::STATUS_MAP[$value] ?? $value;
@@ -589,6 +640,12 @@ SPARQL;
             $this->appendRelation($item, 'upaya_konservasi', $value);
         } elseif ($property === 'tersebarDi') {
             $this->appendRelation($item, 'wilayah', $value);
+        } elseif ($property === 'mempunyaiLokasi') {
+            $this->appendRelation($item, 'lokasi', $value);
+        } elseif ($property === 'memilikiObservasi') {
+            if (! in_array($value, $item['observasi_keys'], true)) {
+                $item['observasi_keys'][] = $value;
+            }
         } elseif ($property === 'termasukTaksonomi') {
             $item['taksonomi'] = $this->humanize($value);
 
@@ -730,13 +787,74 @@ SPARQL;
 
         // Hanya resource bertipe jf:Fauna yang dipublikasikan.
         $fauna = array_values(array_filter($fauna, fn (array $item) => $item['is_fauna']));
+        $observationData = $this->parseObservationData($lines);
 
         foreach ($fauna as &$item) {
+            $observationKeys = array_merge(
+                $item['observasi_keys'],
+                $observationData['fauna'][$item['subject']] ?? [],
+            );
+
+            foreach (array_unique($observationKeys) as $observationKey) {
+                foreach ($observationData['regions'][$observationKey] ?? [] as $regionKey) {
+                    $this->appendRelation($item, 'wilayah_observasi', $regionKey);
+                }
+            }
+
             $this->inferKelompok($item);
+            $this->resolveDisplayName($item);
         }
         unset($item);
 
         return $fauna;
+    }
+
+    /**
+     * Read observation-to-region links that may be serialized separately from
+     * the fauna description in Turtle.
+     *
+     * @param  array<int, string>  $lines
+     * @return array{
+     *     fauna: array<string, array<int, string>>,
+     *     regions: array<string, array<int, string>>
+     * }
+     */
+    protected function parseObservationData(array $lines): array
+    {
+        $data = ['fauna' => [], 'regions' => []];
+        $currentObservation = null;
+
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+
+            if (preg_match('/^jf:(\w+)\s+jf:memilikiObservasi\s+jf:(\w+)/', $trimmed, $match)) {
+                $data['fauna'][$match[1]][] = $match[2];
+
+                if (preg_match_all('/jf:(\w+)/', substr($trimmed, strpos($trimmed, 'jf:memilikiObservasi') + strlen('jf:memilikiObservasi')), $objects)) {
+                    foreach ($objects[1] as $observationKey) {
+                        if (! in_array($observationKey, $data['fauna'][$match[1]], true)) {
+                            $data['fauna'][$match[1]][] = $observationKey;
+                        }
+                    }
+                }
+            }
+
+            if (preg_match('/^jf:(\w+)\s+a\s+jf:Observasi\b/', $trimmed, $match)) {
+                $currentObservation = $match[1];
+                $data['regions'][$currentObservation] ??= [];
+
+                continue;
+            }
+
+            if ($currentObservation !== null
+                && preg_match('/jf:terjadiDiWilayah\s+jf:(\w+)/', $trimmed, $match)
+                && ! in_array($match[1], $data['regions'][$currentObservation], true)
+            ) {
+                $data['regions'][$currentObservation][] = $match[1];
+            }
+        }
+
+        return $data;
     }
 
     /**
@@ -762,6 +880,11 @@ SPARQL;
             'ancaman_keys' => [],
             'wilayah' => [],
             'wilayah_keys' => [],
+            'wilayah_observasi' => [],
+            'wilayah_observasi_keys' => [],
+            'observasi_keys' => [],
+            'lokasi' => [],
+            'lokasi_keys' => [],
             'upaya_konservasi' => [],
             'upaya_konservasi_keys' => [],
             'taksonomi' => null,
@@ -770,8 +893,13 @@ SPARQL;
             'latitude' => null,
             'longitude' => null,
             'url_gambar' => null,
+            'url_sumber_foto' => null,
+            'pencipta_foto' => null,
+            'lisensi_foto' => null,
+            'url_lisensi_foto' => null,
             'url_iucn' => null,
             'wikidata_uri' => null,
+            'rdfs_label' => null,
         ];
     }
 
@@ -797,6 +925,9 @@ SPARQL;
     protected function parseProperty(array &$item, string $line): void
     {
         // Datatype properties (literal string)
+        if (preg_match('/rdfs:label\s+"([^"]+)"/', $line, $m)) {
+            $item['rdfs_label'] = $m[1];
+        }
         if (preg_match('/jf:namaLokal\s+"([^"]+)"/', $line, $m)) {
             $item['nama'] = $m[1];
         }
@@ -807,7 +938,19 @@ SPARQL;
             $item['deskripsi'] = $m[1];
         }
         if (preg_match('/jf:urlGambar\s+"([^"]+)"/', $line, $m)) {
-            $item['url_gambar'] = $m[1];
+            $item['url_gambar'] = $this->validatedImageUrl($m[1]);
+        }
+        if (preg_match('/jf:urlSumberFoto\s+"([^"]+)"/', $line, $m)) {
+            $item['url_sumber_foto'] = $m[1];
+        }
+        if (preg_match('/jf:penciptaFoto\s+"([^"]*)"/', $line, $m)) {
+            $item['pencipta_foto'] = $m[1];
+        }
+        if (preg_match('/jf:lisensiFoto\s+"([^"]*)"/', $line, $m)) {
+            $item['lisensi_foto'] = $m[1];
+        }
+        if (preg_match('/jf:urlLisensiFoto\s+"([^"]+)"/', $line, $m)) {
+            $item['url_lisensi_foto'] = $m[1];
         }
 
         // Object properties → status
@@ -850,6 +993,19 @@ SPARQL;
             }
         }
 
+        // Object properties → lokasi persebaran (individu jf:Lokasi)
+        foreach ($this->objectKeysForPredicate($line, 'mempunyaiLokasi') as $key) {
+            if (! in_array($key, $item['lokasi_keys'])) {
+                $item['lokasi_keys'][] = $key;
+                $item['lokasi'][] = $this->humanize($key);
+            }
+        }
+        foreach ($this->objectKeysForPredicate($line, 'memilikiObservasi') as $key) {
+            if (! in_array($key, $item['observasi_keys'], true)) {
+                $item['observasi_keys'][] = $key;
+            }
+        }
+
         // Object properties → upaya konservasi
         foreach ($this->objectKeysForPredicate($line, 'mempunyaiUpayaKonservasi') as $key) {
             if (! in_array($key, $item['upaya_konservasi_keys'])) {
@@ -868,11 +1024,12 @@ SPARQL;
             }
         }
 
-        // Koordinat WGS84 (geo:lat / geo:long)
-        if (preg_match('/geo:lat\s+(-?\d+(?:\.\d+)?)/', $line, $m)) {
+        // Koordinat WGS84 (geo:lat / geo:long). Hanya nilai numerik yang dipakai;
+        // komentar seperti "geo:lat  : data tidak ada" tidak menghasilkan marker.
+        if (preg_match('/geo:lat\s+(-?\d+(?:\.\d+)?)(?![\w:.-])/', $line, $m)) {
             $item['latitude'] = $this->validCoordinate($m[1], 90);
         }
-        if (preg_match('/geo:long\s+(-?\d+(?:\.\d+)?)/', $line, $m)) {
+        if (preg_match('/geo:long\s+(-?\d+(?:\.\d+)?)(?![\w:.-])/', $line, $m)) {
             $item['longitude'] = $this->validCoordinate($m[1], 180);
         }
 
@@ -899,6 +1056,40 @@ SPARQL;
         preg_match_all('/jf:(\w+)/', $propertyMatch[1], $objectMatches);
 
         return $objectMatches[1];
+    }
+
+    /**
+     * Tentukan nama tampilan fauna.
+     *
+     * Dataset memakai literal "data tidak ada" pada sebagian `jf:namaLokal`.
+     * Nilai itu bukan nama hewan, jadi diganti berurutan dari `rdfs:label`
+     * (nama umum pada dataset), lalu nama ilmiah, lalu humanisasi subject.
+     * Data fauna tidak dihapus hanya karena namanya kosong.
+     */
+    protected function resolveDisplayName(array &$item): void
+    {
+        $nama = $this->cleanName($item['nama'] ?? null);
+        $label = $this->cleanName($item['rdfs_label'] ?? null);
+        $ilmiah = $this->cleanName($item['nama_ilmiah'] ?? null);
+
+        $item['nama'] = $nama ?? $label ?? $ilmiah ?? $this->humanize($item['subject']);
+        $item['nama_ilmiah'] = $ilmiah ?? $label ?? $nama ?? $this->humanize($item['subject']);
+    }
+
+    /**
+     * Kembalikan nama yang layak tampil, atau null bila kosong/placeholder.
+     */
+    protected function cleanName(?string $value): ?string
+    {
+        $name = trim((string) $value);
+
+        if ($name === ''
+            || preg_match('/^(data\s+tidak\s+ada|tidak\s+diketahui|n\/?a|-+)$/i', $name) === 1
+        ) {
+            return null;
+        }
+
+        return $name;
     }
 
     /**
@@ -1194,10 +1385,100 @@ SPARQL;
      * CamelCase → human readable dengan spasi.
      *
      * "HutanHujanTropis" → "Hutan Hujan Tropis"
+     * "SungaiDanRawa"    → "Sungai dan Rawa"
      */
     protected function humanize(string $value): string
     {
-        return trim(preg_replace('/([A-Z])/', ' $1', $value));
+        $humanized = trim(preg_replace('/([A-Z])/', ' $1', $value));
+
+        // Selaraskan kata sambung dengan label Indonesia pada dataset
+        // (misl. "Sungai dan Rawa", bukan "Sungai Dan Rawa").
+        return (string) preg_replace_callback(
+            '/\b(Dan|Atau|Di)\b/u',
+            static fn (array $match): string => mb_strtolower($match[1]),
+            $humanized,
+        );
+    }
+
+    /**
+     * Validasi URL gambar fauna. Mirip `validated_image_url()` pada adapter
+     * RDFLib: URL kosong/cadangan, host tidak aman, atau sumber gambar yang
+     * tidak terverifikasi diganti placeholder agar tidak dirender broken.
+     */
+    protected function validatedImageUrl(?string $value): string
+    {
+        if ($value === null) {
+            return self::IMAGE_PLACEHOLDER;
+        }
+
+        $imageUrl = trim($value);
+        if ($imageUrl === ''
+            || str_contains(mb_strtolower($imageUrl), 'data-tidak-ada')
+            || preg_match('/[\s\p{Cc}]/u', $imageUrl) === 1
+            || preg_match('/%(?![0-9a-fA-F]{2})/', $imageUrl) === 1
+        ) {
+            return self::IMAGE_PLACEHOLDER;
+        }
+
+        $parts = parse_url($imageUrl);
+        if ($parts === false || ! isset($parts['host'], $parts['scheme'])) {
+            return self::IMAGE_PLACEHOLDER;
+        }
+
+        $path = $parts['path'] ?? '';
+        if (! in_array(mb_strtolower($parts['scheme']), ['http', 'https'], true)
+            || isset($parts['user'])
+            || isset($parts['pass'])
+            || $path === ''
+            || $path === '/'
+            || str_ends_with($parts['host'].($parts['port'] ?? ''), ':')
+        ) {
+            return self::IMAGE_PLACEHOLDER;
+        }
+
+        $hostname = mb_strtolower(rtrim($parts['host'], '.'));
+        if ($hostname === 'commons.wikimedia.org') {
+            // Dataset menyimpan foto sebagai Special:FilePath (nama berkas), bukan
+            // direct URL. Wikimedia mengalihkannya ke upload.wikimedia.org, jadi
+            // terima hanya bentuk berkas gambar yang jelas.
+            return $this->isCommonsFilePath($path, $parts['query'] ?? null)
+                ? $imageUrl
+                : self::IMAGE_PLACEHOLDER;
+        }
+
+        if ($hostname === 'upload.wikimedia.org') {
+            $extension = mb_strtolower(pathinfo($path, PATHINFO_EXTENSION));
+            if (! str_starts_with($path, '/wikipedia/commons/')
+                || ! in_array($extension, self::WIKIMEDIA_IMAGE_EXTENSIONS, true)
+            ) {
+                return self::IMAGE_PLACEHOLDER;
+            }
+        } elseif ($hostname === 'wikimedia.org' || str_ends_with($hostname, '.wikimedia.org')) {
+            return self::IMAGE_PLACEHOLDER;
+        }
+
+        return $imageUrl;
+    }
+
+    /**
+     * Validasi path `commons.wikimedia.org/wiki/Special:FilePath/<Berkas>`.
+     * Parameter query (mis. `width=800`) diabaikan saat menentukan ekstensi.
+     */
+    protected function isCommonsFilePath(string $path, ?string $query): bool
+    {
+        $prefix = '/wiki/Special:FilePath/';
+
+        if (! str_starts_with($path, $prefix)) {
+            return false;
+        }
+
+        $filename = rawurldecode(substr($path, strlen($prefix)));
+        $filename = str_replace('_', ' ', $filename);
+        $extension = mb_strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+
+        return $filename !== ''
+            && ! str_contains($filename, '/')
+            && in_array($extension, self::WIKIMEDIA_IMAGE_EXTENSIONS, true);
     }
 
     /**
@@ -1304,13 +1585,24 @@ SPARQL;
             'famili_key' => $fauna['famili_key'],
             'famili' => $fauna['famili'],
             'wilayah' => $fauna['wilayah'],
+            'wilayah_observasi' => $fauna['wilayah_observasi'] ?? [],
+            'lokasi' => $fauna['lokasi'] ?? [],
+            'lokasi_key' => $fauna['lokasi_keys'] ?? [],
             'upaya_konservasi' => $fauna['upaya_konservasi'],
             'latitude' => $fauna['latitude'],
             'longitude' => $fauna['longitude'],
             'gambar' => $fauna['url_gambar'] ?? '/images/fauna-placeholder.svg',
+            'url_sumber_foto' => $fauna['url_sumber_foto'] ?? null,
+            'pencipta_foto' => $fauna['pencipta_foto'] ?? null,
+            'lisensi_foto' => $fauna['lisensi_foto'] ?? null,
+            'url_lisensi_foto' => $fauna['url_lisensi_foto'] ?? null,
             'url_iucn' => $fauna['url_iucn'],
             'wikidata' => $fauna['wikidata_uri'],
-            'sumber' => array_values(array_filter([$fauna['url_iucn'] ?? null, $fauna['wikidata_uri'] ?? null])),
+            'sumber' => array_values(array_filter([
+                $fauna['url_iucn'] ?? null,
+                $fauna['wikidata_uri'] ?? null,
+                $fauna['url_sumber_foto'] ?? null,
+            ])),
         ];
     }
 }

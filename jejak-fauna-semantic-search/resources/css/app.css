@@ -87,6 +87,9 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
     background-size: 7px 7px, cover, cover;
     background-repeat: repeat, no-repeat, no-repeat;
 }
+.home-hero-image {
+    background-image: radial-gradient(rgb(239 244 189 / 5%) .7px, transparent .7px), linear-gradient(90deg, rgb(12 22 12 / 88%) 0%, rgb(20 30 18 / 73%) 45%, rgb(20 30 18 / 30%) 100%), url('/images/beranda-background.jpg');
+}
 .hero-insight { border-color: rgb(239 244 189 / 22%); background: linear-gradient(145deg, rgb(29 44 26 / 90%), rgb(20 32 22 / 78%)); box-shadow: 0 28px 80px rgb(7 13 6 / 38%); }
 .hero-insight-icon { border: 1px solid rgb(239 244 189 / 22%); background: rgb(239 244 189 / 10%); color: var(--highlight); }
 .hero-kicker { border-color: rgb(239 244 189 / 25%); background: rgb(10 20 12 / 45%); }
@@ -115,14 +118,30 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
     min-height: 600px;
 }
 
-/* Desktop: two columns (map + aside) */
+/* Desktop: two columns (map + aside). Tinggi mengikuti konten: peta tetap
+   menempel di atas saat panel samping lebih panjang, tanpa menyisakan celah. */
 @media (min-width: 1024px) {
     .map-layout {
         grid-template-columns: 1fr 340px;
-        min-height: 700px;
+        min-height: 0;
     }
     .map-frame-wrapper {
         order: 1;
+        align-self: stretch;
+    }
+    .map-frame-wrapper .map-frame,
+    .map-frame-wrapper .map-canvas-wrapper,
+    .map-frame-wrapper .map-canvas {
+        height: 100%;
+    }
+    .map-frame-wrapper .map-frame {
+        display: flex;
+        flex-direction: column;
+        min-height: 32rem;
+    }
+    .map-frame-wrapper .map-canvas-wrapper {
+        flex: 1 1 auto;
+        min-height: 26rem;
     }
     .map-aside {
         order: 2;
@@ -382,6 +401,19 @@ label.flex.items-center.gap-3 span {
     color: #b6dce4;
 }
 
+.map-result-photo,
+.map-result-photo-fallback {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex-shrink: 0;
+    border-radius: 0.6rem;
+    object-fit: cover;
+}
+
+.map-result-photo-fallback {
+    font-size: 1.4rem;
+}
+
 .map-result .truncate {
     white-space: nowrap;
     overflow: hidden;
@@ -408,9 +440,12 @@ label.flex.items-center.gap-3 span {
 /* Placeholder ikon fauna: tampil selama foto belum termuat atau gagal dimuat.
    Setelah foto termuat, foto menutupinya sehingga warna asli terlihat penuh. */
 .fauna-visual > img { transition: opacity .4s ease; }
-.fauna-visual > img[data-placeholder] { opacity: 0; }
-.fauna-visual > img:not([data-placeholder]) + .fauna-visual-placeholder { display: none; }
-.fauna-visual-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: rgb(239 244 189 / 70%); }
+.fauna-visual > img[data-placeholder], .fauna-visual > img[data-persist-placeholder] { opacity: 0; }
+.fauna-visual > img:not([data-placeholder]):not([data-persist-placeholder]) + .fauna-visual-placeholder { display: none; }
+/* Overlay ikon tetap menutupi foto sampai foto benar-benar termuat (bukan hanya
+   karena elemen <img> sudah ada di DOM), lalu app.js melepas penanda ini. */
+.fauna-visual > img[data-persist-placeholder] + .fauna-visual-placeholder { display: grid; }
+.fauna-visual-placeholder { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; overflow: hidden; color: rgb(239 244 189 / 70%); background: url('/images/fauna-placeholder.svg') center / cover no-repeat; }
 .fauna-visual-placeholder .fauna-icon { width: 3.2rem; height: 3.2rem; border-radius: 1rem; border-color: rgb(239 244 189 / 22%); background: rgb(10 20 12 / 30%); }
 .fauna-visual-placeholder .fauna-icon svg { width: 1.9rem; height: 1.9rem; }
 .fauna-visual-placeholder-sm .fauna-icon { width: 2rem; height: 2rem; border-radius: .65rem; }
@@ -547,6 +582,10 @@ label.flex.items-center.gap-3 span {
 }
 
 .map-marker.report-marker { background: #516f7a; }
+.map-marker.map-marker-fauna { background: #556f30; }
+.map-marker.map-marker-report { background: #516f7a; }
+.map-marker.map-marker-stack { border-color: #eff4bd; background: #2f4526; font-size: .85rem; font-weight: 700; }
+.map-marker.map-marker-legend { width: 1.15rem; height: 1.15rem; border-width: 1px; font-size: .55rem; box-shadow: none; }
 .map-marker.abundance-very-common { background: #647d46; }
 .map-marker.abundance-common { background: #556f30; }
 .map-marker.abundance-rare { background: #96723c; }
@@ -556,6 +595,25 @@ label.flex.items-center.gap-3 span {
 .leaflet-marker-icon {
     filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
 }
+.map-info-card .map-results-scroll, [data-map-results] { max-height: none; overflow: visible; padding-right: 0; }
+/* Popup fauna di peta */
+.map-popup { display: grid; gap: .65rem; }
+.map-popup-photo, .map-popup-fallback { width: 100%; height: 7.5rem; object-fit: cover; border-radius: .6rem; background: var(--surface-raised); }
+.map-popup-fallback { display: grid; place-items: center; font-size: 2.4rem; }
+.map-photo-credit { font-size: .65rem; line-height: 1.4; color: var(--muted); }
+.map-photo-credit a { text-decoration: underline; text-underline-offset: 2px; }
+.map-popup-title { display: block; font-size: 1rem; line-height: 1.25; }
+.map-popup-scientific { display: block; margin-top: .15rem; font-size: .8rem; }
+.map-popup-facts { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; margin-top: .6rem; font-size: .72rem; }
+.map-popup-facts dt { color: var(--muted); font-weight: 600; }
+.map-popup-facts dd { margin: 0; }
+.map-popup-stack { display: grid; gap: .9rem; max-height: 22rem; overflow-y: auto; }
+.map-popup-stack .map-popup + .map-popup { padding-top: .9rem; border-top: 1px solid var(--line); }
+
+/* Keterangan jujur saat koordinat fauna belum tersedia */
+.map-empty-overlay { position: absolute; z-index: 500; inset: auto 1rem 1rem 1rem; border: 1px solid var(--line); border-radius: .9rem; background: rgb(24 39 25 / 88%); padding: .85rem 1rem; font-size: .75rem; line-height: 1.5; color: var(--muted); backdrop-filter: blur(6px); }
+.map-empty-overlay strong { display: block; margin-bottom: .2rem; color: var(--text); font-size: .8rem; }
+.map-inline-note { position: absolute; z-index: 500; inset: auto .75rem .75rem .75rem; border: 1px solid var(--line); border-radius: .7rem; background: rgb(24 39 25 / 90%); padding: .55rem .75rem; font-size: .7rem; line-height: 1.45; color: var(--muted); }
 .toast-region { position: fixed; right: 1rem; top: 5.5rem; z-index: 1000; display: grid; gap: .6rem; }
 .toast { max-width: min(24rem, calc(100vw - 2rem)); border: 1px solid var(--line); border-radius: .9rem; background: var(--surface-raised); padding: .9rem 1.1rem; color: var(--text); box-shadow: var(--shadow); animation: toast-in .25s ease both; font-size: .85rem; }
 .toast-error { border-color: rgb(192 117 96 / 45%); }
@@ -563,6 +621,10 @@ label.flex.items-center.gap-3 span {
 .skeleton::after { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(239 244 189 / 6%), transparent); content: ''; transform: translateX(-100%); animation: shimmer 1.5s infinite; }
 .map-marker { display: grid; width: 2.15rem; height: 2.15rem; place-items: center; border: 2px solid #eff4bd; border-radius: 50%; background: #556f30; color: white; box-shadow: 0 2px 12px #1118; }
 .map-marker.report-marker { background: #516f7a; }
+.map-marker.map-marker-fauna { background: #556f30; }
+.map-marker.map-marker-report { background: #516f7a; }
+.map-marker.map-marker-stack { border-color: #eff4bd; background: #2f4526; font-size: .85rem; font-weight: 700; }
+.map-marker.map-marker-legend { width: 1.15rem; height: 1.15rem; border-width: 1px; font-size: .55rem; box-shadow: none; }
 .map-marker.abundance-very-common { background: #647d46; }
 .map-marker.abundance-common { background: #556f30; }
 .map-marker.abundance-rare { background: #96723c; }

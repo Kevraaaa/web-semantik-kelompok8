@@ -11,7 +11,13 @@
         </div>
     </div>
     <div class="mt-16 grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
-        <section class="rounded-3xl border border-soft surface p-6 sm:p-8"><p class="eyebrow">Ruang hidup</p><h2 class="font-display mt-2 text-2xl">Jejak persebaran</h2><div class="mt-5 h-72" data-detail-map aria-label="Peta persebaran fauna"></div></section>
+        <section class="rounded-3xl border border-soft surface p-6 sm:p-8">
+            <p class="eyebrow">Catatan observasi</p>
+            <h2 class="font-display mt-2 text-2xl">Observasi tingkat provinsi</h2>
+            <p class="mt-2 text-xs leading-5 text-muted">Provinsi merangkum catatan observasi, bukan seluruh rentang sebaran. Koordinat rinci tidak dipublikasikan.</p>
+            <div class="mt-3 flex flex-wrap gap-2" data-detail-lokasi></div>
+            <div class="relative mt-5 h-72" data-detail-map aria-label="Peta observasi fauna tingkat provinsi"></div>
+        </section>
         <section class="rounded-3xl border border-soft surface p-6 sm:p-8"><p class="eyebrow">Satu ekosistem</p><h2 class="font-display mt-2 text-2xl">Fauna yang serupa</h2><div class="mt-5 flex gap-4 overflow-x-auto pb-2" data-detail-recommendations></div></section>
     </div>
     <section class="mt-6 rounded-3xl border border-soft surface p-6 sm:p-8"><p class="eyebrow">Bacaan lanjutan</p><h2 class="font-display mt-2 text-2xl">Sumber dan referensi</h2><ul class="mt-5 grid gap-3 text-sm text-muted sm:grid-cols-2" data-detail-sources></ul></section>
