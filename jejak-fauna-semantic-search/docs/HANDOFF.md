@@ -1,6 +1,6 @@
 # Serah Terima Backend — Jejak Fauna Kalimantan
 
-Project memiliki backend API fauna berbasis Laravel dan knowledge base RDF. `App\Services\SparqlService` menjalankan adapter Python `scripts/rdf_semantic.py` untuk memproses dataset RDF menggunakan RDFLib. Dataset utama berada di `dataset/fauna_kalimantan.ttl`, sedangkan ontology `dataset/JejakFauna_Ontology_Final.owl` digunakan untuk validasi dalam format OWL/XML.
+Project kini memiliki backend API fauna yang berjalan melalui HTTP dan berbasis query SPARQL. `App\Services\SparqlService` membaca `dataset/fauna_kalimantan.ttl` melalui Fuseki/SPARQL HTTP atau fallback parser lokal yang eksplisit, dan memanggil adapter Python `scripts/rdf_semantic.py` (RDFLib) untuk operasi yang membutuhkan RDFLib penuh; ontology `dataset/JejakFauna_Ontology_Final.owl` dibaca sesuai format OWL/XML untuk validasi. Dataset saat ini berisi 4.633 triple dan 193 individual bertipe `jf:Fauna`; validasi terkini melaporkan 19 class, 35 property, 3.257 triple valid, dan 0 error. Foto asli dengan sumber dan label lisensi tercatat tersedia untuk 124 fauna (71 Wikimedia Commons dan 53 iNaturalist); nama pencipta tersedia pada 122 dan URL lisensi pada 55. Sebanyak 69 masih memakai placeholder; 48 dari 53 fauna dengan bukti observasi provinsi memiliki foto. Audit kelengkapan menemukan 92 nama lokal kosong; seluruh 193 kini memiliki tipe kelompok RDF eksplisit. Endpoint dan kontrak aktual tersedia di [docs/API.md](API.md).
 
 Endpoint aktual dan contoh payload tersedia di [docs/API.md](API.md).
 
@@ -11,15 +11,12 @@ Endpoint aktual dan contoh payload tersedia di [docs/API.md](API.md).
 - Detail fauna berdasarkan slug.
 - Rekomendasi SPARQL berdasarkan kesamaan habitat, makanan, taksonomi, status konservasi, dan kelompok.
 - Pencarian semantik menggunakan literal dan relasi RDF, disertai toleransi typo ringan.
-- Jejak Fauna Assistant dengan jawaban berdasarkan hasil pencarian semantik dan sumber knowledge base.
 - Knowledge graph node/edge yang dibangun dari query SPARQL terhadap relasi RDF.
 - Endpoint validasi vocabulary, domain/range, datatype, dan kelengkapan data antara Turtle dan OWL/XML.
 
 ## Pengelolaan data dan error
 
-Laravel menjalankan RDFLib sebagai subprocess Python melalui `scripts/rdf_semantic.py`. Operasi RDF tidak bergantung pada database lokal.
-
-Hasil katalog menggunakan Laravel file cache selama 1 jam. Kegagalan interpreter, parser, atau proses RDF dikembalikan sebagai HTTP `503` JSON dan dicatat pada log server.
+Cache hasil katalog memakai file store Laravel selama 1 jam. Operasi RDF tidak bergantung pada database lokal; error interpreter/parser dikembalikan sebagai HTTP `503` JSON dan dicatat pada log. Validasi request dan error response API telah diuji melalui HTTP. Fallback lokal menggunakan file cache secara eksplisit sehingga endpoint fauna tidak bergantung pada database lokal. Mode Fuseki tidak memakai cache hasil query agar kehilangan koneksi dapat dikembalikan sebagai HTTP `503`.
 
 ## 1. Titik sambung `TODO(backend)`
 
@@ -75,17 +72,21 @@ Route web yang perlu ditinjau untuk integrasi controller:
 
 ## 4. Fitur yang masih mock atau belum tersedia
 
-- Katalog, pencarian semantik, detail, rekomendasi, filter, dan knowledge graph membaca data RDF melalui adapter Python RDFLib.
-- Peta masih menggunakan GeoJSON atau titik ilustratif; koordinat dan kelimpahan bukan hasil survei.
-- Favorit, tema, status login demo, dan keputusan moderasi masih menggunakan penyimpanan frontend.
-- Login dan pendaftaran demo belum merupakan autentikasi backend lengkap.
-- Laporan warga belum memiliki alur penyimpanan dan moderasi backend lengkap.
-- Profil, riwayat pencarian, aktivitas, serta antrean laporan masih memerlukan integrasi data server.
-- Aksi moderasi belum boleh dianggap memiliki otorisasi dan persistence server sebelum backend tersedia.
+- Pencarian katalog, pencarian semantik, detail, rekomendasi fauna, filter, dan knowledge graph sudah membaca Turtle lewat query SPARQL. Ini bukan embedding search. Data diambil dari Fuseki (`FUSEKI_ENABLED=true`) atau parser Turtle lokal sebagai fallback; RDFLib hanya dipakai untuk operasi yang membutuhkannya, seperti validasi OWL/XML.
+- Peta utama mengarsir provinsi berdasarkan bukti observasi `jf:wilayah_observasi` yang diagregasi dari GBIF; arsiran bukan rentang sebaran. Batas provinsi berasal dari geoBoundaries IDN ADM1 (ODbL 1.0), dan koordinat rinci observasi tidak dipublikasikan. Marker hanya dibuat dari koordinat fauna valid di dataset; laporan warga demo memakai data terpisah.
+- Favorit, tema, status login demo (toggle `window.__DUMMY_LOGGED_IN__` di DevTools), dan keputusan moderasi disimpan di `localStorage`.
+- Login/daftar hanya validasi browser dan flag demo; lupa kata sandi hanya toast.
+- Laporan warga tidak diunggah atau disimpan. Pratinjau foto memakai object URL sementara.
+- Profil, riwayat pencarian, aktivitas, serta antrean laporan hanya fixture dummy.
+- Aksi setujui/tolak tidak memiliki otorisasi dan tidak mengubah data server.
+
+Endpoint API yang belum tersedia: `/api/sebaran`, `/api/laporan-warga`, `/api/profil/laporan`, `/api/admin/laporan`, `/api/profil`, `/api/favorit`, `/api/laporan-penemuan`, `/api/auth`, dan verifikasi laporan admin.
 
 ## 5. Verifikasi backend
 
 Lakukan verifikasi setelah perubahan backend atau integrasi frontend:
+
+Perintah verifikasi:
 
 ```powershell
 php artisan route:list --path=api
@@ -95,21 +96,17 @@ git diff --check
 npm run build
 ```
 
+- Dataset aktual: 4.633 triple, 193 individu `jf:Fauna`, 19 class dan 35 property digunakan, 3.257 triple valid, 0 error.
+- PHPUnit: 51/51 lulus dengan ekstensi SQLite dimuat untuk proses PHP CLI.
+- `npm run build`: berhasil. Vite menampilkan peringatan bahwa dua asset gambar diselesaikan saat runtime serta chunk graf lebih dari 500 kB.
+
 Pastikan juga dependency Python pada `requirements.txt` terpasang dan konfigurasi path dataset serta ontology sesuai dengan nama file aktual.
 
 Angka jumlah triple, resource fauna, dan hasil pengujian harus diperbarui berdasarkan hasil pemeriksaan terbaru. Jangan mengandalkan angka dari dokumentasi lama tanpa verifikasi ulang.
 
 ## 6. Teknologi backend
 
-Teknologi yang digunakan pada jalur backend RDF saat ini:
-
-- Laravel dan PHP.
-- Python dan RDFLib.
-- Dataset RDF Turtle.
-- Ontology OWL/XML untuk validasi.
-- SPARQL melalui adapter Python.
-- Laravel file cache.
-- PHPUnit dan Laravel Pint.
+Teknologi backend saat ini adalah Laravel 13, PHP 8.5, route/controller Laravel, query SPARQL lokal atas Turtle, query SPARQL HTTP melalui Fuseki 6.3.0, RDFLib `7.6.0` sebagai adapter untuk operasi yang membutuhkan RDFLib penuh (validasi OWL/XML) serta sumber data untuk fitur backend, pembaca XML standar untuk OWL/XML, parser Turtle fallback, Laravel file cache, PHPUnit, dan Pint. Koneksi Fuseki/triplestore jarak jauh telah tersedia sebagai opsi melalui `FUSEKI_ENABLED`. Peta, laporan, pengguna, autentikasi, dan moderasi tetap perlu backend terpisah sebelum demo dapat mengklaim fitur tersebut end-to-end. Tahap berikutnya adalah menghubungkan frontend ke endpoint aktual serta menambahkan persistence/authentication untuk laporan dan pengguna.
 
 Pencarian semantik saat ini berbasis data RDF dan aturan pencocokan; jangan menyebutnya sebagai embedding search apabila belum diimplementasikan.
 
@@ -135,6 +132,6 @@ npm run build
 
 Dokumentasi dan setup Fuseki yang pernah dibuat dapat dipertahankan sebagai catatan eksperimen atau konfigurasi historis.
 
-Namun, implementasi `SparqlService` yang sedang digunakan menjalankan adapter Python RDFLib. Fuseki tidak boleh disebut sebagai jalur aktif Laravel sebelum ada implementasi koneksi Fuseki yang benar-benar digunakan oleh service.
+Implementasi `SparqlService` yang sedang digunakan memakai jalur Fuseki/SPARQL HTTP bila `FUSEKI_ENABLED=true`, dengan parser Turtle lokal sebagai fallback eksplisit, serta adapter Python RDFLib untuk operasi yang membutuhkan RDFLib penuh. Pastikan dokumentasi menyebut mode yang aktif sesuai konfigurasi, bukan menganggap Fuseki selalu aktif.
 
 Jika Fuseki akan diintegrasikan kembali, dokumentasikan konfigurasi, endpoint, mode read-only, dan pengujian koneksinya secara terpisah.

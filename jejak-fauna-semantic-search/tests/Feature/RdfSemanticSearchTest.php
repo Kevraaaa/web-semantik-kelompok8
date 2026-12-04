@@ -85,29 +85,59 @@ class RdfSemanticSearchTest extends TestCase
         }
     }
 
-    public function test_fauna_with_misidentified_image_uses_the_placeholder(): void
-    {
-        $response = $this->getJson('/api/fauna?query=Ansonia%20latidisca&per_page=1');
-
-        $response
-            ->assertOk()
-            ->assertJsonPath('data.0.gambar', '/images/fauna-placeholder.svg');
-    }
-
-    public function test_unverified_commons_image_sources_use_the_placeholder(): void
+    public function test_invertebrate_fauna_have_explicit_ontology_groups(): void
     {
         foreach ([
-            'Aonyx cinereus',
-            'Batagur borneoensis',
-            'Betta albimarginata',
-            'Crocodylus siamensis',
-            'Petinomys genibarbis',
-            'Scleropages formosus',
-            'Urogymnus polylepis',
-        ] as $scientificName) {
+            'Adeleana forcarti' => 'Krustasea',
+            'Amphicnemis mariae' => 'Serangga',
+            'Elongaria trompi' => 'Moluska',
+            'Holothuria lessoni' => 'Echinodermata',
+        ] as $scientificName => $group) {
             $this->getJson('/api/fauna?query='.urlencode($scientificName).'&per_page=1')
                 ->assertOk()
-                ->assertJsonPath('data.0.gambar', '/images/fauna-placeholder.svg');
+                ->assertJsonPath('data.0.kelompok', $group);
+        }
+    }
+
+    public function test_ansonialatidisca_has_verified_photo_attribution(): void
+    {
+        $this->getJson('/api/fauna?query=Ansonia%20latidisca&per_page=1')
+            ->assertOk()
+            ->assertJsonPath('data.0.gambar', 'https://inaturalist-open-data.s3.amazonaws.com/photos/61904513/medium.jpeg')
+            ->assertJsonPath('data.0.url_sumber_foto', 'https://www.inaturalist.org/photos/61904513')
+            ->assertJsonPath('data.0.pencipta_foto', 'Ben Tsai蔡維哲')
+            ->assertJsonPath('data.0.lisensi_foto', 'CC BY-NC');
+    }
+
+    public function test_verified_inaturalist_photos_include_source_creator_and_license(): void
+    {
+        $photos = [
+            'Batagur borneoensis' => ['80726313', 'jpg', 'CC BY-SA'],
+            'Betta albimarginata' => ['100161604', 'jpg', 'CC BY-SA'],
+            'Petinomys genibarbis' => ['56695405', 'jpg', 'CC BY-NC'],
+            'Scleropages formosus' => ['427041515', 'jpeg', 'CC BY-NC'],
+            'Urogymnus polylepis' => ['10820112', 'jpg', 'CC BY-SA'],
+            'Barbourula kalimantanensis' => ['410956311', 'jpg', 'CC BY-NC', 'Lars Fehlandt'],
+            'Betta foerschi' => ['754873027', 'jpg', 'CC BY-NC-SA', 'Aiman Azmi'],
+            'Crocodylus siamensis' => ['425753930', 'png', 'CC BY', 'James Hunt'],
+            'Holothuria lessoni' => ['117068477', 'jpg', 'CC BY-NC', 'Mon Galloway'],
+            'Kottelatlimia pristes' => ['181940022', 'jpg', 'CC BY-NC', 'Ganjar Cahyadi'],
+            'Leptobrachella marmorata' => ['418428701', 'jpeg', 'CC BY-NC', 'Amaël Borzée'],
+            'Petinomys setosus' => ['188705882', 'jpeg', 'CC BY-NC', 'BioM_Akekachoke.B'],
+            'Ramphiculus jambu' => ['12418309', 'jpg', 'CC BY-NC', 'David Tan'],
+        ];
+
+        foreach ($photos as $scientificName => $photo) {
+            [$photoId, $extension, $license] = $photo;
+            $response = $this->getJson('/api/fauna?query='.urlencode($scientificName).'&per_page=1')
+                ->assertOk()
+                ->assertJsonPath('data.0.gambar', "https://inaturalist-open-data.s3.amazonaws.com/photos/{$photoId}/medium.{$extension}")
+                ->assertJsonPath('data.0.url_sumber_foto', "https://www.inaturalist.org/photos/{$photoId}")
+                ->assertJsonPath('data.0.lisensi_foto', $license);
+
+            if (isset($photo[3])) {
+                $response->assertJsonPath('data.0.pencipta_foto', $photo[3]);
+            }
         }
     }
 
@@ -193,10 +223,13 @@ class RdfSemanticSearchTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertJsonPath('data.triple_count', 3594)
+            ->assertJsonPath('data.triple_count', 4633)
             ->assertJsonPath('data.vocabulary.namespace_matches', true);
         $this->assertNotEmpty($response->json('data.classes.used'));
         $this->assertNotEmpty($response->json('data.properties.used'));
+        foreach (['Echinodermata', 'Krustasea', 'Moluska', 'Serangga'] as $group) {
+            $this->assertContains($group, $response->json('data.classes.used'));
+        }
         $this->assertSame([], $response->json('data.errors'));
         $this->assertNotEmpty($response->json('data.warnings'));
     }
@@ -334,15 +367,20 @@ TURTLE);
         }
     }
 
-    public function test_rdf_engine_failure_returns_service_unavailable(): void
+    public function test_catalog_uses_local_parser_when_python_engine_is_unavailable(): void
     {
+        // Katalog fauna dijalankan oleh parser Turtle lokal dan tidak bergantung
+        // pada mesin RDFLib. Mesin Python hanya dipakai untuk validasi OWL/XML,
+        // sehingga runtime Python yang hilang tidak boleh mematikan /api/fauna.
         config(['services.rdf.python_binary' => 'jejak-fauna-python-not-installed']);
 
         $response = $this->getJson('/api/fauna');
 
         $response
-            ->assertStatus(503)
-            ->assertJsonPath('message', 'RDF semantic engine is unavailable.');
+            ->assertOk()
+            ->assertJsonStructure(['data', 'meta' => ['page', 'per_page', 'total']]);
+
+        $this->assertGreaterThan(0, $response->json('meta.total'));
     }
 
     private function createMultipleDomainRangeOntology(): string

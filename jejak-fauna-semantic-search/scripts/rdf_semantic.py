@@ -91,15 +91,25 @@ PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 GROUP_VALUES = " ".join(f"jf:{group}" for group in GROUP_CLASSES)
 
 FAUNA_QUERY = (PREFIXES + """
-SELECT DISTINCT ?fauna ?localName ?scientificName ?description ?image
+SELECT DISTINCT ?fauna ?localName ?displayLabel ?scientificName ?description ?image
+       ?photoSource ?photoCreator ?photoLicense ?photoLicenseUrl ?observedRegion
        ?iucnUrl ?wikidata ?group ?status ?habitat ?food ?threat
        ?taxonomy ?region ?effort ?latitude ?longitude
 WHERE {
     ?fauna a jf:Fauna ;
-        jf:namaLokal ?localName ;
         jf:namaIlmiah ?scientificName .
+    OPTIONAL { ?fauna jf:namaLokal ?localName }
+    OPTIONAL { ?fauna rdfs:label ?displayLabel }
     OPTIONAL { ?fauna jf:deskripsi ?description }
     OPTIONAL { ?fauna jf:urlGambar ?image }
+    OPTIONAL { ?fauna jf:urlSumberFoto ?photoSource }
+    OPTIONAL { ?fauna jf:penciptaFoto ?photoCreator }
+    OPTIONAL { ?fauna jf:lisensiFoto ?photoLicense }
+    OPTIONAL { ?fauna jf:urlLisensiFoto ?photoLicenseUrl }
+    OPTIONAL {
+        ?fauna jf:memilikiObservasi ?observation .
+        ?observation jf:terjadiDiWilayah ?observedRegion .
+    }
     OPTIONAL { ?fauna rdfs:seeAlso ?iucnUrl }
     OPTIONAL { ?fauna owl:sameAs ?wikidata }
     OPTIONAL {
@@ -239,6 +249,24 @@ def validated_image_url(value: str | None) -> str:
     return image_url
 
 
+def display_name(*values: object | None) -> str:
+    for value in values:
+        if value is None:
+            continue
+
+        name = str(value).strip()
+        if name and name.casefold() not in {
+            "data tidak ada",
+            "tidak diketahui",
+            "n/a",
+            "na",
+            "-",
+        }:
+            return name
+
+    return ""
+
+
 def query_fauna(graph: Graph) -> list[dict]:
     records: dict[str, dict] = {}
     relation_fields = {
@@ -256,10 +284,14 @@ def query_fauna(graph: Graph) -> list[dict]:
         record = records.setdefault(key, {
             "iri": key,
             "slug": slug_from_uri(fauna_uri),
-            "nama": str(row.localName),
+            "nama": display_name(row.localName, row.displayLabel, row.scientificName),
             "nama_ilmiah": str(row.scientificName),
             "deskripsi": "",
             "gambar": IMAGE_PLACEHOLDER,
+            "url_sumber_foto": None,
+            "pencipta_foto": None,
+            "lisensi_foto": None,
+            "url_lisensi_foto": None,
             "url_iucn": None,
             "wikidata": None,
             "kelompok": "Lainnya",
@@ -280,6 +312,8 @@ def query_fauna(graph: Graph) -> list[dict]:
             "famili": None,
             "wilayah": [],
             "wilayah_keys": [],
+            "wilayah_observasi": [],
+            "wilayah_observasi_keys": [],
             "upaya_konservasi": [],
             "upaya_konservasi_keys": [],
         })
@@ -288,6 +322,14 @@ def query_fauna(graph: Graph) -> list[dict]:
             record["deskripsi"] = str(row.description)
         if row.image is not None:
             record["gambar"] = validated_image_url(str(row.image))
+        if row.photoSource is not None:
+            record["url_sumber_foto"] = str(row.photoSource)
+        if row.photoCreator is not None:
+            record["pencipta_foto"] = str(row.photoCreator)
+        if row.photoLicense is not None:
+            record["lisensi_foto"] = str(row.photoLicense)
+        if row.photoLicenseUrl is not None:
+            record["url_lisensi_foto"] = str(row.photoLicenseUrl)
         if row.iucnUrl is not None:
             record["url_iucn"] = str(row.iucnUrl)
         if row.wikidata is not None:
@@ -314,6 +356,11 @@ def query_fauna(graph: Graph) -> list[dict]:
                 ):
                     record["latitude"] = latitude
                     record["longitude"] = longitude
+        if row.observedRegion is not None:
+            region_key = local_name(row.observedRegion)
+            if region_key not in record["wilayah_observasi_keys"]:
+                record["wilayah_observasi_keys"].append(region_key)
+                record["wilayah_observasi"].append(humanize(region_key))
 
         for row_field, public_field in relation_fields.items():
             value = getattr(row, row_field)
@@ -366,12 +413,21 @@ def query_fauna(graph: Graph) -> list[dict]:
 def public_fauna(fauna: dict) -> dict:
     public_fields = (
         "slug", "nama", "nama_ilmiah", "kelompok", "deskripsi", "status_iucn",
-        "habitat", "makanan", "ancaman", "taksonomi", "wilayah",
+        "habitat", "makanan", "ancaman", "taksonomi", "wilayah", "wilayah_observasi",
         "upaya_konservasi", "gambar", "url_iucn", "wikidata", "famili_key", "famili",
-        "latitude", "longitude",
+        "latitude", "longitude", "url_sumber_foto", "pencipta_foto", "lisensi_foto",
+        "url_lisensi_foto",
     )
     result = {field: fauna.get(field) for field in public_fields}
-    result["sumber"] = [url for url in (fauna.get("url_iucn"), fauna.get("wikidata")) if url]
+    result["sumber"] = [
+        url
+        for url in (
+            fauna.get("url_iucn"),
+            fauna.get("wikidata"),
+            fauna.get("url_sumber_foto"),
+        )
+        if url
+    ]
     return result
 
 
@@ -384,6 +440,7 @@ def filters(graph: Graph) -> dict:
         "kelompok": set(),
         "famili": {},
         "ancaman": {},
+        "wilayah_observasi": {},
     }
     for item in fauna:
         if item["status_iucn_key"]:
@@ -392,6 +449,8 @@ def filters(graph: Graph) -> dict:
             options["kelompok"].add(item["kelompok"])
         if item["famili_key"]:
             options["famili"][item["famili_key"]] = item["famili"]
+        for key, label in zip(item["wilayah_observasi_keys"], item["wilayah_observasi"]):
+            options["wilayah_observasi"][key] = label
 
     for field, predicate, kind in (
         ("habitat", "mempunyaiHabitat", "habitat"),

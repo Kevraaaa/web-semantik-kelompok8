@@ -38,7 +38,7 @@
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <x-shortcut-card icon="⌕" title="Pencarian Fauna" description="Temukan spesies dari nama atau ciri yang kamu kenal." :href="route('explore')" />
             <x-shortcut-card icon="☷" title="Filter Fauna" description="Susuri fauna menurut habitat, makanan, status, dan kelompok." :href="route('explore').'#filter-fauna'" />
-            <x-shortcut-card icon="⌖" title="Peta Persebaran" description="Lihat jejak persebaran dan laporan pengamatan warga." :href="route('map')" />
+            <x-shortcut-card icon="⌖" title="Peta Persebaran" description="Pilih provinsi dengan catatan observasi; arsiran bukan rentang sebaran." :href="route('map')" />
             <x-shortcut-card icon="⌘" title="Pencarian Semantik" description="Ceritakan satwa yang kamu cari dengan kalimat sederhana." :href="route('explore').'?mode=semantic#pencarian-semantik'" />
         </div>
     </section>
@@ -58,9 +58,9 @@
             <a class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-fresh-grown hover:gap-3" href="{{ route('graph') }}">Jelajahi relasi <span aria-hidden="true">→</span></a>
         </article>
         <article class="rounded-3xl border border-soft surface p-6 sm:p-8">
-            <div class="flex items-start justify-between gap-4"><div><p class="eyebrow">Kenali ruang hidup</p><h2 class="font-display mt-2 text-3xl">Jejak di peta</h2></div><span class="grid size-11 place-items-center rounded-full bg-azul-petroleo/25 text-lg text-sky-100">⌖</span></div>
-            <p class="mt-3 max-w-lg text-sm leading-6 text-muted">Sebaran pada peta adalah gambaran awal untuk memahami luasnya lanskap yang perlu dijaga.</p>
-            <div class="relative mt-5"><div class="h-64 rounded-2xl" data-mini-map aria-label="Peta mini persebaran fauna"></div><div class="map-legend-overlay absolute bottom-3 left-3 flex flex-wrap gap-2 rounded-xl bg-black/50 p-2 text-[.65rem] text-white backdrop-blur"><span>● Sangat Umum</span><span class="text-emerald-200">● Umum</span><span class="text-amber-200">● Jarang</span><span class="text-rose-200">● Sangat Jarang</span></div></div>
+            <div class="flex items-start justify-between gap-4"><div><p class="eyebrow">Kenali ruang hidup</p><h2 class="font-display mt-2 text-3xl">Catatan observasi</h2></div><span class="grid size-11 place-items-center rounded-full bg-azul-petroleo/25 text-lg text-sky-100">⌖</span></div>
+            <p class="mt-3 max-w-lg text-sm leading-6 text-muted">Peta utama mengarsir provinsi dengan catatan GBIF yang cocok secara nama ilmiah. Koordinat rinci tidak dipublikasikan.</p>
+            <div class="relative mt-5"><div class="h-64 rounded-2xl" data-mini-map aria-label="Ringkasan observasi fauna tingkat provinsi"></div></div>
             <a class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-fresh-grown hover:gap-3" href="{{ route('map') }}">Lihat Peta <span aria-hidden="true">→</span></a>
         </article>
     </section>
