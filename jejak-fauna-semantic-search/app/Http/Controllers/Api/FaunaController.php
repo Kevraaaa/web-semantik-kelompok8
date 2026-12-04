@@ -41,6 +41,8 @@ class FaunaController extends Controller
      *   kelompok[] (string[])    – kelompok fauna dari dataset
      *   famili[] (string[])      – key famili dari dataset
      *   ancaman[] (string[])     – key ancaman dari dataset
+     *   wilayah[] (string[])     – key wilayah sebaran (jf:tersebarDi)
+     *   lokasi[] (string[])      – key lokasi persebaran (jf:mempunyaiLokasi)
      *   page     (int, default 1)
      *   per_page (int, default 12, maks 100)
      */
@@ -60,6 +62,10 @@ class FaunaController extends Controller
             'famili.*' => ['string'],
             'ancaman' => ['nullable', 'array'],
             'ancaman.*' => ['string'],
+            'wilayah' => ['nullable', 'array'],
+            'wilayah.*' => ['string'],
+            'lokasi' => ['nullable', 'array'],
+            'lokasi.*' => ['string'],
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);

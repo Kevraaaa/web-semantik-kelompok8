@@ -49,4 +49,3 @@ Route::get('/ontology/validation', [FaunaController::class, 'ontologyValidation'
 
 // GET /api/knowledge-graph?relasi[]=hidupDi&limit=50
 Route::get('/knowledge-graph', [FaunaController::class, 'knowledgeGraph'])->name('api.knowledge-graph');
-

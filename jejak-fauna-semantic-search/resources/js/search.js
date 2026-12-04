@@ -6,27 +6,107 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (char) => (
 
 function commonsFilePageUrl(imageUrl) {
     const prefix = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
-    if (!imageUrl.startsWith(prefix)) {
-        return null;
+    if (imageUrl.startsWith(prefix)) {
+        const filename = decodeURIComponent(imageUrl.slice(prefix.length).split('?')[0]);
+        const pageTitle = encodeURIComponent(`File:${filename}`)
+            .replace('%3A', ':')
+            .replace(/%20/g, '_');
+
+        return `https://commons.wikimedia.org/wiki/${pageTitle}`;
     }
 
-    const filename = decodeURIComponent(imageUrl.slice(prefix.length).split('?')[0]);
-    const pageTitle = encodeURIComponent(`File:${filename}`)
-        .replace('%3A', ':')
-        .replace(/%20/g, '_');
+    return null;
+}
 
-    return `https://commons.wikimedia.org/wiki/${pageTitle}`;
+function faunaPhotoAttributionMarkup(animal, className = '') {
+    const source = animal.url_sumber_foto || commonsFilePageUrl(animal.gambar);
+    if (!source) return '';
+
+    const hostname = (() => {
+        try {
+            return new URL(source).hostname.toLowerCase();
+        } catch {
+            return '';
+        }
+    })();
+    const sourceName = hostname.includes('wikimedia.org')
+        ? 'Wikimedia Commons'
+        : hostname.includes('inaturalist')
+            ? 'iNaturalist'
+            : hostname === 'gbif.org' || hostname.endsWith('.gbif.org')
+                ? 'GBIF'
+                : hostname.replace(/^www\./, '');
+    const attribution = [];
+
+    if (animal.pencipta_foto) {
+        attribution.push(`Foto: ${escapeHtml(animal.pencipta_foto)}`);
+    }
+
+    if (sourceName) {
+        attribution.push(`<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceName)}</a>`);
+    }
+
+    const license = animal.lisensi_foto
+        ? animal.url_lisensi_foto
+            ? `<a href="${escapeHtml(animal.url_lisensi_foto)}" target="_blank" rel="noopener noreferrer">${escapeHtml(animal.lisensi_foto)}</a>`
+            : escapeHtml(animal.lisensi_foto)
+        : '';
+
+    if (license) {
+        attribution.push(license);
+    }
+
+    return attribution.length ? `<p class="${className}">${attribution.join(' · ')}</p>` : '';
+}
+
+// Ikon per jenis fauna, selaras dengan komponen Blade <x-fauna-icon>.
+const FAUNA_ICONS = {
+    burung: '<path d="M4.5 14.5c0-3.6 3.2-6.5 7.2-6.5 1 0 1.6-.4 2.1-1.2l1.3-2 1.4 2.4 2 .3-1.3 2 .3 1.9c-1 3.3-3.8 5.3-7.3 5.3H4.5"/><path d="M8.4 13.7 4 16.2l1 2 2.6-.6"/><circle cx="17.4" cy="9.4" r=".5" fill="currentColor"/>',
+    reptil: '<path d="M3 10.5c2.4-1 4.2-.6 5.6.9 1.5 1.7 3.3 2.2 5.2 1.6"/><path d="M13.8 13c1.6-.5 3.4-.4 5.4.6l2.1 1.1-2.6.4-2.4 1.3"/><path d="M6.5 12.2 4.3 15m3.4-1.1L6 16.4m4.1-2.9L9.4 16.8"/><circle cx="19.2" cy="6.4" r="2.3"/><circle cx="18.4" cy="6" r=".5" fill="currentColor"/>',
+    amfibi: '<ellipse cx="12" cy="14.5" rx="7" ry="4.6"/><circle cx="8.2" cy="10.6" r="1.7"/><circle cx="15.8" cy="10.6" r="1.7"/><circle cx="8.2" cy="10.4" r=".45" fill="currentColor"/><circle cx="15.8" cy="10.4" r=".45" fill="currentColor"/><path d="M4.6 16.6 2 14.6m17.4 2 2.6-2"/>',
+    ikan: '<path d="M15.5 12c-1.8-3.1-4.4-4.7-7.6-4.7-1.7 0-3.2.5-4.4 1.6 1 1.4 1 4.8 0 6.2 1.2 1.1 2.7 1.6 4.4 1.6 3.2 0 5.8-1.6 7.6-4.7Z"/><path d="M15.5 12c1.6.2 3-.3 4.2-1.7.9 1.1.9 2.3 0 3.4-1.2-1.4-2.6-1.9-4.2-1.7Z"/><circle cx="7.4" cy="10.8" r=".6" fill="currentColor"/>',
+    primata: '<circle cx="6.3" cy="8.4" r="2.3"/><circle cx="17.7" cy="8.4" r="2.3"/><circle cx="12" cy="13.4" r="5.4"/><path d="M10.2 11.6c.4-.6 1-.9 1.8-.9s1.4.3 1.8.9"/><circle cx="9.8" cy="13.6" r=".55" fill="currentColor"/><circle cx="14.2" cy="13.6" r=".55" fill="currentColor"/><path d="M9.6 17.4c.8-.9 1.6-1.3 2.4-1.3s1.6.4 2.4 1.3"/>',
+    mamalia: '<ellipse cx="10" cy="17.2" rx="2.1" ry="2.6"/><ellipse cx="5.9" cy="12.6" rx="2" ry="2.4"/><ellipse cx="8.5" cy="8.2" rx="1.9" ry="2.3"/><ellipse cx="13.7" cy="8.2" rx="1.9" ry="2.3"/><ellipse cx="16.3" cy="12.6" rx="2" ry="2.4"/><ellipse cx="10" cy="13.4" rx="2.9" ry="2.5"/>',
+    serangga: '<ellipse cx="12" cy="14" rx="1.7" ry="4.6"/><circle cx="12" cy="7.6" r="2"/><path d="M10.6 13c-2.6-.6-4.4-2.4-4.9-5 2.4.2 4.2 1.6 4.9 3.6m2.8 1.4c2.6-.6 4.4-2.4 4.9-5-2.4.2-4.2 1.6-4.9 3.6"/><path d="M10.7 16.6c-2.2.4-3.8 1.6-4.4 3.2 2.2-.1 3.8-1 4.6-2.5m2.4-.7c2.2.4 3.8 1.6 4.4 3.2-2.2-.1-3.8-1-4.6-2.5"/><path d="M11 6.2 9.6 4.4M13 6.2l1.4-1.8"/>',
+    moluska: '<path d="M12 4.2c4.3 0 7.4 3.4 7.4 7.4S16.3 19 12 19s-7.4-3.4-7.4-7.4S7.7 4.2 12 4.2Z"/><path d="M12 7.2c2.6 0 4.4 2 4.4 4.4S14.6 16 12 16s-4.4-2-4.4-4.4S9.4 7.2 12 7.2Z"/><path d="M3.6 19.6h16.8a2 2 0 0 0-2-2H5.6a2 2 0 0 0-2 2Z"/>',
+    krustasea: '<ellipse cx="12" cy="13.4" rx="4.6" ry="3.8"/><path d="M7.6 11.6C5.6 10 4.4 8 4.6 5.8c2 .4 3.6 1.8 4.4 3.8m7.4 2c2-1.6 3.2-3.6 3-5.8-2 .4-3.6 1.8-4.4 3.8"/><path d="M9.2 17.2 7 20.2m7.8-3 2.2 3"/><circle cx="10.2" cy="12.4" r=".55" fill="currentColor"/><circle cx="13.8" cy="12.4" r=".55" fill="currentColor"/>',
+};
+
+function faunaIconMarkup(animal, extraClass = '') {
+    const jenis = animal.iconJenis || 'mamalia';
+    const className = ['fauna-icon', extraClass].filter(Boolean).join(' ');
+
+    return `<span class="${className}" data-icon="${escapeHtml(jenis)}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">${FAUNA_ICONS[jenis] || FAUNA_ICONS.mamalia}</svg></span>`;
+}
+
+// Foto fauna: index masih membawa URL http://commons.wikimedia.org, namun browser
+// memblokir skema itu dan Wikimedia menolak hotlink ber-Referer lokal. Jadi foto
+// dimuat tanpa referrer, lalu diperbaiki menjadi https + lebar optimal.
+function faunaPhotoMarkup(animal, { className = '', alt = '', placeholderClass = '', sizes = 'loading="lazy"' } = {}) {
+    const hasPhoto = !String(animal.gambar).includes('fauna-placeholder');
+
+    // data-persist-placeholder: foto tetap tersembunyi sampai benar-benar termuat
+    // (ikon fauna jadi latar), lalu app.js menghapus penanda ini saat gambar siap.
+    return `<img class="${className}" src="${escapeHtml(animal.gambar)}" alt="${escapeHtml(alt)}" data-fauna-image ${hasPhoto ? 'data-persist-placeholder' : 'data-placeholder'} referrerpolicy="no-referrer" ${sizes} decoding="async">${faunaIconPlaceholderMarkup(animal, placeholderClass)}`;
+}
+
+// Ikon fauna di belakang foto: tampil selama foto belum termuat, hilang setelah foto tampil.
+function faunaIconPlaceholderMarkup(animal, extraClass = '') {
+    const className = ['fauna-visual-placeholder', extraClass].filter(Boolean).join(' ');
+
+    return `<span class="${className}" aria-hidden="true">${faunaIconMarkup(animal)}</span>`;
 }
 
 function cardMarkup(animal, semanticReasons = []) {
     const habitat = animal.habitat?.slice(0, 2).join(' · ') || 'Habitat belum tercatat';
     return `<article class="fauna-card group overflow-hidden rounded-2xl border border-soft surface card-hover cursor-pointer" data-fauna-card data-slug="${escapeHtml(animal.slug)}" tabindex="0" aria-label="Buka detail ${escapeHtml(animal.nama)}">
         <div class="fauna-visual relative h-52">
-            <img class="absolute inset-0 size-full object-cover opacity-55 mix-blend-screen transition duration-500 group-hover:scale-105" src="${escapeHtml(animal.gambar)}" alt="Gambar ${escapeHtml(animal.nama)}" data-fauna-image loading="lazy" decoding="async">
-            <div class="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between"><div><p class="text-xs text-white/75">${escapeHtml(animal.kelompok)}</p><p class="mt-1 text-2xl" aria-hidden="true">${animal.ikon || '🌿'}</p></div><button type="button" class="grid size-9 place-items-center rounded-full border border-white/20 bg-black/25 text-lg text-white" data-favorite="${escapeHtml(animal.slug)}" aria-label="Tambahkan ${escapeHtml(animal.nama)} ke favorit" aria-pressed="false">♡</button></div>
+            ${faunaPhotoMarkup(animal, { className: 'absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105', alt: `Foto ${animal.nama}` })}
+            ${faunaPhotoAttributionMarkup(animal, 'absolute inset-x-4 bottom-14 z-10 truncate rounded bg-black/60 px-2 py-1 text-[.62rem] text-white/90 backdrop-blur')}
+            <div class="absolute inset-x-4 bottom-4 z-10 flex items-end justify-between gap-3"><p class="fauna-badge">${escapeHtml(animal.kelompok)}</p><button type="button" class="grid size-9 place-items-center rounded-full border border-white/20 bg-black/25 text-lg text-white backdrop-blur transition hover:border-rose-300/50 hover:text-rose-200" data-favorite="${escapeHtml(animal.slug)}" aria-label="Tambahkan ${escapeHtml(animal.nama)} ke favorit" aria-pressed="false">♡</button></div>
         </div>
         <div class="p-5">
-            <div class="flex items-start"><div><h3 class="font-display text-xl">${escapeHtml(animal.nama)}</h3><p class="mt-1 text-xs italic text-muted">${escapeHtml(animal.nama_ilmiah)}</p></div></div>
+            <div class="flex items-center gap-3">${faunaIconMarkup(animal)}<div class="min-w-0"><h3 class="font-display text-xl leading-tight">${escapeHtml(animal.nama)}</h3><p class="mt-1 text-xs italic text-muted">${escapeHtml(animal.nama_ilmiah)}</p></div></div>
             <div class="mt-4 flex flex-wrap items-center justify-between gap-2"><span class="conservation-chip">${escapeHtml(animal.status_iucn || 'Status konservasi belum tercatat')}</span><span class="text-[.68rem] text-muted">${escapeHtml(habitat)}</span></div>
             ${semanticReasons.length ? `<div class="semantic-reasons mt-4 rounded-xl border border-azul-petroleo/25 bg-azul-petroleo/10 p-3"><p class="semantic-reasons-title text-[.65rem] font-semibold uppercase tracking-wide">Alasan kecocokan</p><ul class="mt-2 grid gap-1 text-xs text-muted">${semanticReasons.map((reason) => `<li>• ${escapeHtml(reason)}</li>`).join('')}</ul></div>` : ''}
         </div>
@@ -333,7 +413,7 @@ async function setupHome() {
     if (recommendations) {
         try {
             const items = await getRekomendasi('orangutan-kalimantan');
-            recommendations.innerHTML = items.slice(0, 4).map((animal) => `<a href="/eksplorasi/${encodeURIComponent(animal.slug)}" class="group grid min-w-20 shrink-0 justify-items-center gap-2 text-center"><span class="fauna-visual relative grid size-20 place-items-center overflow-hidden rounded-full border border-soft text-3xl transition group-hover:-translate-y-1"><img class="absolute inset-0 size-full object-cover opacity-60" src="${escapeHtml(animal.gambar)}" alt="" data-fauna-image loading="lazy" decoding="async"><span class="relative z-10">${animal.ikon || '🌿'}</span></span><span class="text-xs text-muted group-hover:text-fresh-grown">${escapeHtml(animal.nama)}</span></a>`).join('');
+            recommendations.innerHTML = items.slice(0, 4).map((animal) => `<a href="/eksplorasi/${encodeURIComponent(animal.slug)}" class="group grid min-w-20 shrink-0 justify-items-center gap-2 text-center"><span class="fauna-visual relative grid size-20 place-items-center overflow-hidden rounded-full border border-soft transition group-hover:-translate-y-1">${faunaPhotoMarkup(animal, { className: 'absolute inset-0 size-full object-cover', alt: '', placeholderClass: 'fauna-visual-placeholder-sm' })}</span><span class="text-xs text-muted group-hover:text-fresh-grown">${escapeHtml(animal.nama)}</span></a>`).join('');
         } catch (error) {
             console.error(error);
         }
@@ -348,20 +428,35 @@ async function setupDetail() {
     try {
         const animal = await getFaunaDetail(slug);
         const conservationStatus = animal.status_iucn || 'Status konservasi belum tercatat';
-        const imageSource = commonsFilePageUrl(animal.gambar);
+        const imageSource = animal.url_sumber_foto || commonsFilePageUrl(animal.gambar);
+        const detailFacts = [
+            ['Habitat', animal.habitat, 'Belum tercatat'],
+            ['Makanan', animal.makanan, 'Belum tercatat'],
+            ['Provinsi observasi (agregat)', animal.wilayah_observasi, 'Belum ada catatan provinsi; ini bukan bukti spesies tidak tersebar.'],
+            ['Lokasi umum dalam katalog', (animal.lokasi || []).filter((label) => !/^(lokasi\s+)?data\s+tidak\s+ada$/i.test(String(label).trim())), 'Belum tercatat'],
+        ];
         container.innerHTML = `<div class="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
-            <div><div class="fauna-visual relative grid h-80 place-items-center overflow-hidden rounded-3xl text-8xl lg:h-[31rem]" role="img" aria-label="Ilustrasi ${escapeHtml(animal.nama)}"><img class="absolute inset-0 size-full object-cover opacity-50 mix-blend-screen" src="${escapeHtml(animal.gambar)}" alt="" data-fauna-image decoding="async"><span class="relative z-10">${animal.ikon || '🌿'}</span></div>${imageSource ? `<p class="mt-2 text-xs text-muted"><a href="${escapeHtml(imageSource)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Sumber dan lisensi gambar di Wikimedia Commons</a></p>` : ''}</div>
+            <div><div class="fauna-visual relative grid h-80 place-items-center overflow-hidden rounded-3xl lg:h-[31rem]">${faunaPhotoMarkup(animal, { className: 'absolute inset-0 size-full object-cover', alt: `Foto ${animal.nama}`, sizes: 'decoding="async"' })}</div>${imageSource ? faunaPhotoAttributionMarkup(animal, 'mt-2 text-xs text-muted') : ''}</div>
             <div class="grid content-center gap-4"><p class="eyebrow">${escapeHtml(animal.kelompok)}</p><h1 class="font-display text-4xl leading-tight sm:text-5xl">${escapeHtml(animal.nama)}</h1><p class="text-sm italic text-muted">${escapeHtml(animal.nama_ilmiah)}</p><div><span class="conservation-chip">${escapeHtml(conservationStatus)}</span></div><p class="mt-2 text-sm leading-7 text-muted">${escapeHtml(animal.deskripsi)}</p>
             <div class="flex flex-wrap gap-2"><button class="btn-secondary" data-favorite="${escapeHtml(animal.slug)}" type="button" aria-pressed="false">♡ Simpan favorit</button></div>
-            <div class="mt-3 grid grid-cols-2 gap-3">${[['Habitat', animal.habitat], ['Makanan', animal.makanan], ['Ancaman', animal.ancaman], ['Wilayah', animal.wilayah]].map(([label, items]) => `<section class="rounded-xl border border-soft bg-[var(--page)] p-4"><h2 class="text-xs font-semibold text-fresh-grown">${label}</h2><ul class="mt-2 grid gap-1 text-xs leading-5 text-muted">${(items || []).length ? items.map((item) => `<li>• ${escapeHtml(item)}</li>`).join('') : '<li>Belum tercatat</li>'}</ul></section>`).join('')}</div>
+            <div class="mt-3 grid grid-cols-2 gap-3">${detailFacts.map(([label, items, emptyMessage]) => `<section class="rounded-xl border border-soft bg-[var(--page)] p-4"><h2 class="text-xs font-semibold text-fresh-grown">${escapeHtml(label)}</h2><ul class="mt-2 grid gap-1 text-xs leading-5 text-muted">${(items || []).length ? items.map((item) => `<li>• ${escapeHtml(item)}</li>`).join('') : `<li>${escapeHtml(emptyMessage)}</li>`}</ul></section>`).join('')}</div>
             <section class="rounded-xl border border-soft bg-[var(--page)] p-4"><h2 class="text-xs font-semibold text-fresh-grown">Status konservasi & ancaman utama</h2><p class="mt-2 text-xs text-muted">Kategori saat ini: ${escapeHtml(conservationStatus)} <span class="text-amber-200">· Perlu verifikasi sumber IUCN.</span></p><p class="mt-2 text-xs leading-5 text-muted">${animal.ancaman.map(escapeHtml).join(' · ')}</p></section>
             </div></div>`;
         document.querySelector('[data-detail-sources]').innerHTML = (animal.sumber || []).map((source) => `<li class="rounded-xl border border-soft bg-[var(--page)] p-3"><a class="break-all" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source)}</a></li>`).join('');
         const mapNode = document.querySelector('[data-detail-map]');
         if (mapNode) mapNode.dataset.mapSlug = animal.slug;
+
+        // Hanya observasi teragregasi ke provinsi yang tampil sebagai bukti lokasi.
+        const lokasiNode = document.querySelector('[data-detail-lokasi]');
+        if (lokasiNode) {
+            const provinces = animal.wilayah_observasi || [];
+            lokasiNode.innerHTML = provinces.length
+                ? provinces.map((province) => `<span class="pill text-xs">${escapeHtml(province)}</span>`).join('')
+                : '<span class="text-xs text-muted">Belum ada catatan observasi tingkat provinsi; ketiadaan data bukan bukti spesies tidak tersebar.</span>';
+        }
         const suggestions = await getRekomendasi(slug);
         document.querySelector('[data-detail-recommendations]').innerHTML = suggestions.length
-            ? suggestions.map((item) => `<a class="grid min-w-16 shrink-0 justify-items-center gap-2 text-center" href="/eksplorasi/${encodeURIComponent(item.slug)}"><span class="fauna-visual relative grid size-16 place-items-center overflow-hidden rounded-full text-2xl"><img class="absolute inset-0 size-full object-cover opacity-60" src="${escapeHtml(item.gambar)}" alt="" data-fauna-image loading="lazy" decoding="async"><span class="relative z-10">${item.ikon || '🌿'}</span></span><span class="text-xs text-muted">${escapeHtml(item.nama)}</span></a>`).join('')
+            ? suggestions.map((item) => `<a class="grid min-w-16 shrink-0 justify-items-center gap-2 text-center" href="/eksplorasi/${encodeURIComponent(item.slug)}"><span class="fauna-visual relative grid size-16 place-items-center overflow-hidden rounded-full">${faunaPhotoMarkup(item, { className: 'absolute inset-0 size-full object-cover', alt: '', placeholderClass: 'fauna-visual-placeholder-sm' })}</span><span class="text-xs text-muted">${escapeHtml(item.nama)}</span></a>`).join('')
             : '<p class="text-sm text-muted">Belum ada fauna terkait yang dapat ditampilkan.</p>';
         document.dispatchEvent(new CustomEvent('jf:results-rendered'));
     } catch (error) {

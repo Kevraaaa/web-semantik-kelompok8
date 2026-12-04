@@ -129,6 +129,50 @@ class FaunaApiTest extends TestCase
             ]);
     }
 
+    public function test_fauna_response_includes_photo_attribution_and_only_province_level_observations(): void
+    {
+        $response = $this->getJson('/api/fauna/parosphromenus-anjunganensis');
+
+        $response->assertOk()
+            ->assertJsonPath('data.gambar', 'https://inaturalist-open-data.s3.amazonaws.com/photos/187010160/medium.jpg')
+            ->assertJsonPath('data.url_sumber_foto', 'https://www.inaturalist.org/photos/187010160')
+            ->assertJsonPath('data.pencipta_foto', 'Shin-Ming Ku')
+            ->assertJsonPath('data.lisensi_foto', 'CC BY-NC')
+            ->assertJsonPath('data.url_lisensi_foto', null)
+            ->assertJsonPath('data.wilayah_observasi', ['Kalimantan Barat'])
+            ->assertJsonPath('data.latitude', null)
+            ->assertJsonPath('data.longitude', null);
+    }
+
+    public function test_commons_photo_response_includes_source_creator_and_license(): void
+    {
+        $this->getJson('/api/fauna/aetobatus-flagellum')
+            ->assertOk()
+            ->assertJsonPath('data.url_sumber_foto', 'https://commons.wikimedia.org/wiki/File:Aetobatus_flagellum_fb1.png')
+            ->assertJsonPath('data.pencipta_foto', 'Hamid Badar Osmany')
+            ->assertJsonPath('data.lisensi_foto', 'CC BY 3.0')
+            ->assertJsonPath('data.url_lisensi_foto', 'https://creativecommons.org/licenses/by/3.0');
+    }
+
+    public function test_aonyx_commons_photo_returns_verified_attribution(): void
+    {
+        $this->getJson('/api/fauna/aonyx-cinereus')
+            ->assertOk()
+            ->assertJsonPath('data.gambar', 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Asian_small-clawed_otter_%28Aonyx_cinereus%29_in_Zooparc_de_Tr%C3%A9gomeur%2C_2025.jpg')
+            ->assertJsonPath('data.url_sumber_foto', 'https://commons.wikimedia.org/wiki/File:Asian_small-clawed_otter_(Aonyx_cinereus)_in_Zooparc_de_Tr%C3%A9gomeur,_2025.jpg')
+            ->assertJsonPath('data.pencipta_foto', 'Animalculum')
+            ->assertJsonPath('data.lisensi_foto', 'CC BY 4.0')
+            ->assertJsonPath('data.url_lisensi_foto', 'https://creativecommons.org/licenses/by/4.0');
+    }
+
+    public function test_unverified_species_photo_is_replaced_with_the_placeholder(): void
+    {
+        $response = $this->getJson('/api/fauna?query=Drepanosticta%20drusilla&per_page=1');
+
+        $response->assertOk()
+            ->assertJsonPath('data.0.gambar', '/images/fauna-placeholder.svg');
+    }
+
     public function test_knowledge_graph_default_is_varied_and_focus_filters_are_applied(): void
     {
         $defaultGraph = $this->getJson('/api/knowledge-graph?limit=50');
