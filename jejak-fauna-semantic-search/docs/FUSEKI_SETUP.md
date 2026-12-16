@@ -1,15 +1,20 @@
 # Apache Jena Fuseki — Jejak Fauna
 
-Status saat ini: **Fuseki 6.3.0 dan integrasi Laravel berhasil diuji lokal**.
+Status saat ini: **kode integrasi Fuseki tersedia; verifikasi terhadap server
+Fuseki nyata wajib dilakukan sebelum mengklaim runtime berhasil**.
 
-Fuseki diunduh dari sumber resmi Apache, checksum SHA-512 diverifikasi, dan diekstrak portable. TDB2 berhasil dibuat dan diisi dengan dataset asli. Laravel berhasil melakukan query ke endpoint Fuseki; fallback parser lokal tetap tersedia melalui feature flag.
+Laravel dapat mengirim query SPARQL read-only ke endpoint Fuseki melalui
+`SparqlService`. Jika `FUSEKI_ENABLED=true`, kegagalan endpoint menghasilkan
+HTTP `503` dan tidak berpindah ke parser Turtle lokal. Nilai `false` tetap
+menyediakan parser lokal untuk kompatibilitas pengembangan, tetapi bukan mode
+Fuseki.
 
 ## Tujuan
 
 Fuseki akan menjadi server SPARQL lokal untuk dataset `jejak-fauna`, dengan TDB2 sebagai penyimpanan persisten. Dataset sumber tetap:
 
 ```text
-dataset/fauna_kalimantan_final.ttl
+dataset/fauna_kalimantan.ttl
 ```
 
 Jangan mengubah atau mengganti file Turtle tersebut. Database TDB2 adalah runtime data dan tidak boleh disimpan ke Git.
@@ -48,14 +53,33 @@ $database = Join-Path $runtime 'databases\jejak-fauna'
 
 New-Item -ItemType Directory -Force -Path $database | Out-Null
 
-# Jalankan server read-only pada localhost menggunakan database TDB2 yang sudah dibuat.
+# Jalankan server sementara dengan update untuk memuat dataset awal.
 $locArg = '--loc="' + $database + '"'
+& $java -cp (Join-Path $fusekiHome 'fuseki-server.jar') `
+  org.apache.jena.fuseki.main.cmds.FusekiMainCmd `
+  --localhost --update $locArg /jejak-fauna
+```
+
+Dengan server sementara tersebut berjalan, unggah dataset Turtle dari
+direktori aplikasi:
+
+```powershell
+curl.exe --request POST `
+  --header "Content-Type: text/turtle;charset=utf-8" `
+  --data-binary "@D:\Kuliah\Semester 3\WS\web-semantik-kelompok8\jejak-fauna-semantic-search\dataset\fauna_kalimantan.ttl" `
+  "http://localhost:3030/jejak-fauna/data?default"
+```
+
+Setelah upload selesai, hentikan server sementara. Jalankan ulang dengan
+perintah yang sama tanpa `--update` untuk mode query read-only:
+
+```powershell
 & $java -cp (Join-Path $fusekiHome 'fuseki-server.jar') `
   org.apache.jena.fuseki.main.cmds.FusekiMainCmd `
   --localhost $locArg /jejak-fauna
 ```
 
-Loading awal dilakukan melalui endpoint Graph Store lokal sementara dengan `--update`, kemudian server dihentikan dan dijalankan ulang tanpa `--update`. Jangan mengaktifkan `--update` pada server yang dapat diakses publik.
+Jangan mengaktifkan `--update` pada server yang dapat diakses publik.
 
 Dengan server berjalan lokal, URL yang diharapkan:
 
@@ -98,15 +122,38 @@ Catatan: jumlah triple bukan jumlah fauna. Jumlah fauna harus dihitung berdasark
 
 ## Konfigurasi Laravel setelah Fuseki tersedia
 
-Jangan menambahkan nilai rahasia ke Git. Konfigurasi yang direncanakan:
+Jangan menambahkan nilai rahasia ke Git. Tambahkan konfigurasi berikut ke
+`.env` lokal jika nilai default tidak sesuai:
 
 ```dotenv
+FUSEKI_ENABLED=true
 FUSEKI_URL=http://localhost:3030
 FUSEKI_DATASET=jejak-fauna
 FUSEKI_QUERY_ENDPOINT=/query
+FUSEKI_TIMEOUT=10
 ```
 
-`SparqlService` sekarang membaca konfigurasi ini. `FUSEKI_ENABLED=true` mengaktifkan query HTTP read-only; `false` memakai fallback parser lokal. Jika Fuseki aktif tetapi gagal dihubungi, API mengembalikan HTTP `503` dan tidak diam-diam berpindah ke parser lokal. Endpoint update/upload tidak dipakai oleh API publik.
+`SparqlService` membaca konfigurasi tersebut. `FUSEKI_ENABLED=true`
+mengaktifkan query HTTP read-only; `false` memakai fallback parser lokal
+untuk pengembangan. Jika Fuseki aktif tetapi gagal dihubungi, API mengembalikan
+HTTP `503` dan tidak diam-diam berpindah ke parser lokal. Endpoint update/upload
+tidak dipakai oleh API publik.
+
+Health check Laravel tersedia tanpa menampilkan URL atau dataset:
+
+```text
+GET /api/fuseki/health
+```
+
+Response sukses:
+
+```json
+{"data":{"status":"ok"}}
+```
+
+Jika endpoint tidak dapat dihubungi, timeout, mengembalikan HTTP error, atau
+response SPARQL JSON tidak valid, API mengembalikan HTTP `503` dengan pesan
+umum. Detail teknis dicatat ke Laravel log tanpa dikirim ke frontend.
 
 ## Stop dan restart
 
@@ -117,7 +164,7 @@ Jangan menghapus direktori database untuk sekadar restart. Buat backup sebelum r
 ## Troubleshooting
 
 - Port 3030 sibuk: periksa `Get-NetTCPConnection -LocalPort 3030`; jangan menghentikan proses yang tidak dikenal.
-- Dataset kosong: pastikan loader memakai file `dataset/fauna_kalimantan_final.ttl` yang sama dan query diarahkan ke dataset `jejak-fauna`.
+- Dataset kosong: pastikan loader memakai file `dataset/fauna_kalimantan.ttl` yang sama dan query diarahkan ke dataset `jejak-fauna`.
 - Loader gagal: jalankan validasi RIOT dan periksa versi Java/Fuseki.
 - Database terkunci: pastikan tidak ada proses Fuseki/Jena lain yang sedang memakai direktori TDB2.
 - Laravel mendapat timeout: pastikan Fuseki aktif, URL dataset benar, dan endpoint query sesuai UI versi Fuseki.

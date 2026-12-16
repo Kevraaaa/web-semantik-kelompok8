@@ -200,28 +200,7 @@ export async function getFaunaDetail(slug) {
         throw new Error('Format respons detail fauna tidak valid.');
     }
 
-    // Detail dari API memakai `taksonomi`, sementara `kelompok` untuk kartu
-    // berasal dari dataset dummy (mis. "Mamalia · Primata") yang tidak ada di API.
-    const fixture = await getFaunaFixture().catch(() => null);
-    const fromFixture = fixture?.find((item) => item.slug === response.data.slug) || {};
-
-    return {
-        ...fromFixture,
-        ...normalizeAnimal(response.data),
-        kelompok: fromFixture.kelompok || response.data.kelompok,
-        ikon: fromFixture.ikon,
-        serupa: fromFixture.serupa || [],
-    };
-}
-
-let faunaFixture = null;
-
-async function getFaunaFixture() {
-    if (!faunaFixture) {
-        faunaFixture = (await readJson('fauna.json')).filter((item) => item?.slug);
-    }
-
-    return faunaFixture;
+    return normalizeAnimal(response.data);
 }
 
 export async function cariSemantik(kalimat) {

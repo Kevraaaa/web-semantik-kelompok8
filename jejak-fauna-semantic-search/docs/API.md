@@ -1,6 +1,6 @@
 # Jejak Fauna API
 
-Dokumentasi ini hanya mencakup route API yang benar-benar terdaftar pada aplikasi saat ini. Semua endpoint mengembalikan JSON dan menggunakan dataset `dataset/fauna_kalimantan.ttl` melalui `App\Services\SparqlService`. Endpoint fauna membaca data RDF lewat query SPARQL; Laravel memakai Fuseki (`FUSEKI_ENABLED=true`) atau parser Turtle lokal sebagai fallback, dan memanggil adapter `scripts/rdf_semantic.py` (RDFLib) untuk operasi yang membutuhkan RDFLib penuh. Validasi membaca `dataset/JejakFauna_Ontology_Final.owl` sebagai OWL/XML dengan XML parser, bukan parser RDF/XML.
+Dokumentasi ini hanya mencakup route API yang benar-benar terdaftar pada aplikasi saat ini. Semua endpoint mengembalikan JSON dan menggunakan dataset `dataset/fauna_kalimantan.ttl` melalui `App\Services\SparqlService`. Dengan `FUSEKI_ENABLED=true`, Laravel mengambil katalog dari Fuseki melalui query SPARQL HTTP read-only. Dengan `FUSEKI_ENABLED=false`, parser Turtle lokal tetap tersedia untuk pengembangan. Validasi membaca `dataset/JejakFauna_Ontology_Final.owl` sebagai OWL/XML dengan XML parser, bukan parser RDF/XML.
 
 ## Ringkasan endpoint
 
@@ -12,6 +12,7 @@ Dokumentasi ini hanya mencakup route API yang benar-benar terdaftar pada aplikas
 | `GET` | `/api/fauna/{slug}/rekomendasi` | Rekomendasi fauna serupa |
 | `POST` | `/api/pencarian-semantik` | Pencarian berdasarkan kalimat Bahasa Indonesia |
 | `GET` | `/api/ontology/validation` | Validasi vocabulary dan data RDF terhadap OWL/XML |
+| `GET` | `/api/fuseki/health` | Health check endpoint Fuseki tanpa detail konfigurasi |
 | `GET` | `/api/knowledge-graph` | Node dan edge knowledge graph |
 
 Validasi gagal menggunakan HTTP `422` dengan bentuk umum:
@@ -214,6 +215,24 @@ Response `200`:
 
 Payload kosong, terlalu pendek, atau terlalu panjang menghasilkan `422`.
 
+## `GET /api/fuseki/health`
+
+Mengirim query SPARQL minimal ke endpoint Fuseki yang dikonfigurasi.
+
+Response `200`:
+
+```json
+{
+  "data": {
+    "status": "ok"
+  }
+}
+```
+
+Health check tidak mengembalikan URL, dataset, atau detail konfigurasi lain.
+Koneksi gagal, timeout, HTTP error, atau JSON SPARQL tidak valid menghasilkan
+HTTP `503` dengan `error: fuseki_unavailable`.
+
 ## `GET /api/ontology/validation`
 
 Memvalidasi dataset Turtle terhadap ontology OWL/XML tanpa memodifikasi kedua file. Response memisahkan vocabulary yang belum didefinisikan dari vocabulary OWL yang sudah didefinisikan tetapi belum digunakan. Pemeriksaan mencakup namespace, datatype literal, dan integrity check project untuk domain/range serta hubungan fauna; endpoint ini bukan OWL reasoner.
@@ -377,11 +396,14 @@ Nilai relasi atau limit yang tidak valid menghasilkan `422`.
 - Dataset berisi 4.633 triple dan 193 individual bertipe `jf:Fauna`; validasi terkini melaporkan 19 class, 35 property, 3.257 triple valid, dan 0 error.
 - Foto asli dengan sumber dan label lisensi tercatat tersedia untuk 124 fauna (71 Wikimedia Commons dan 53 iNaturalist); nama pencipta tersedia pada 122 dan URL lisensi pada 55. Sebanyak 69 fauna masih memakai placeholder. Dari 53 fauna dengan bukti observasi provinsi, 48 memiliki foto.
 - Seluruh 193 fauna memiliki nama ilmiah, deskripsi, relasi taksonomi, habitat, wilayah katalog, status konservasi, makanan, dan ancaman. Namun, 92 belum memiliki `namaLokal`; hanya 74 relasi taksonomi menunjuk nama yang berakhiran `idae` (keluarga), sementara lainnya merujuk tingkat taksonomi yang lebih luas atau lebih spesifik. `rdfs:seeAlso` tercatat pada 193 fauna dan `owl:sameAs` Wikidata pada 186. Kelengkapan field tidak berarti setiap klaim telah diverifikasi ulang terhadap sumber terkini.
-- Operasi katalog, pencarian semantik, detail, rekomendasi, graph, dan filter dijalankan melalui query SPARQL terhadap Turtle. Laravel memakai parser Turtle lokal dan/atau Fuseki (`FUSEKI_ENABLED`), dan memanggil adapter RDFLib `7.6.0` (`scripts/rdf_semantic.py`) untuk operasi yang membutuhkan RDFLib penuh seperti validasi OWL/XML.
+- Dengan `FUSEKI_ENABLED=true`, katalog, detail, filter, dan data awal untuk operasi lain dibaca dari Fuseki melalui query SPARQL HTTP read-only. Jika Fuseki gagal, API mengembalikan `503` dan tidak berpindah ke parser lokal.
+- Dengan `FUSEKI_ENABLED=false`, parser Turtle lokal tetap tersedia untuk kompatibilitas pengembangan. Mode ini bukan integrasi Fuseki aktif.
+- Pencarian semantik, rekomendasi, dan graph saat ini tetap diproses di PHP setelah data RDF dimuat; perubahan query SPARQL per fitur berada pada tahap implementasi berikutnya.
+- Validasi OWL/XML memanggil adapter RDFLib `7.6.0` (`scripts/rdf_semantic.py`) untuk operasi yang membutuhkan RDFLib penuh.
 - OWL/XML hanya dipakai untuk validasi vocabulary dan constraint. Dataset tidak diubah atau dipaksakan menjadi RDF/XML.
 - Koordinat peta dibaca dari properti WGS84 `geo:lat` dan `geo:long`; koordinat kosong atau tidak valid menjadi `null`, bukan marker. Peta utama mengarsir provinsi berdasarkan `jf:wilayah_observasi`, yaitu catatan GBIF dengan kecocokan nama ilmiah yang diagregasi ke provinsi untuk 53 spesies. Arsiran adalah bukti observasi, bukan rentang sebaran. Data ini tidak menyimpan ID observasi atau koordinat presisi. Batas provinsi berasal dari geoBoundaries IDN ADM1 (ODbL 1.0).
 - `wilayah` adalah relasi katalog umum dan bukan bukti bahwa seluruh Kalimantan merupakan rentang sebaran setiap spesies. Detail dan peta menampilkan observasi tingkat provinsi secara terpisah; spesies tanpa catatan provinsi tidak dianggap tidak tersebar.
-- Cache file Laravel menyimpan hasil katalog SPARQL selama 1 jam; perubahan file dataset membentuk cache key baru.
+- Cache file Laravel menyimpan hasil parser Turtle lokal selama 1 jam; perubahan file dataset membentuk cache key baru. Hasil Fuseki tidak dicache.
 - Mode Fuseki menggunakan query SPARQL HTTP read-only pada endpoint yang dikonfigurasi; hasil tidak dicache agar kegagalan Fuseki segera terlihat sebagai `503`.
 - Mode fallback lokal menggunakan parser Turtle dan cache file Laravel selama 1 jam.
 - Jika Fuseki aktif tetapi tidak tersedia, API mengembalikan `503` dengan `error: fuseki_unavailable`, bukan diam-diam beralih ke parser lokal.

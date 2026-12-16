@@ -124,6 +124,7 @@ class RdfSemanticSearchTest extends TestCase
             'Kottelatlimia pristes' => ['181940022', 'jpg', 'CC BY-NC', 'Ganjar Cahyadi'],
             'Leptobrachella marmorata' => ['418428701', 'jpeg', 'CC BY-NC', 'Amaël Borzée'],
             'Petinomys setosus' => ['188705882', 'jpeg', 'CC BY-NC', 'BioM_Akekachoke.B'],
+            'Parosphromenus linkei' => ['771882478', 'jpg', 'CC BY-NC-SA', 'Aiman Azmi'],
             'Ramphiculus jambu' => ['12418309', 'jpg', 'CC BY-NC', 'David Tan'],
         ];
 
@@ -223,7 +224,7 @@ class RdfSemanticSearchTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertJsonPath('data.triple_count', 4633)
+            ->assertJsonPath('data.triple_count', 4637)
             ->assertJsonPath('data.vocabulary.namespace_matches', true);
         $this->assertNotEmpty($response->json('data.classes.used'));
         $this->assertNotEmpty($response->json('data.properties.used'));

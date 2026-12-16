@@ -43,6 +43,9 @@ Route::post('/pencarian-semantik', [FaunaController::class, 'pencarianSemantik']
 // GET /api/ontology/validation
 Route::get('/ontology/validation', [FaunaController::class, 'ontologyValidation'])->name('api.ontology.validation');
 
+// GET /api/fuseki/health
+Route::get('/fuseki/health', [FaunaController::class, 'fusekiHealth'])->name('api.fuseki.health');
+
 // ------------------------------------------------------------------
 // Knowledge Graph
 // ------------------------------------------------------------------

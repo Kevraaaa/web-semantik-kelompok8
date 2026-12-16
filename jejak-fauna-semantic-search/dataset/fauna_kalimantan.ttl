@@ -2532,7 +2532,11 @@ jf:ParosphromenusLinkei a jf:Ikan,
     jf:mempunyaiUpayaKonservasi jf:PerlindunganKawasanHabitatDanPemantauanPopulasi ;
     jf:namaIlmiah "Parosphromenus linkei"^^xsd:string ;
     jf:termasukTaksonomi jf:ParosphromenusGenus ;
-    jf:tersebarDi jf:WilayahKalimantan .
+    jf:tersebarDi jf:WilayahKalimantan ;
+    jf:urlGambar "https://inaturalist-open-data.s3.amazonaws.com/photos/771882478/medium.jpg"^^xsd:anyURI ;
+    jf:urlSumberFoto "https://www.inaturalist.org/photos/771882478"^^xsd:anyURI ;
+    jf:penciptaFoto "Aiman Azmi"^^xsd:string ;
+    jf:lisensiFoto "CC BY-NC-SA"^^xsd:string .
 
 jf:ParosphromenusOpallios a jf:Ikan,
         jf:Fauna ;

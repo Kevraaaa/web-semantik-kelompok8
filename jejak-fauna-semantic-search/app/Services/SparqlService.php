@@ -17,10 +17,11 @@ use Symfony\Component\Process\Process;
  *
  * Menyediakan query semantik terhadap dataset RDF/Turtle fauna Kalimantan.
  *
- * Strategi pengambilan data (berurutan):
+ * Strategi pengambilan data:
  *   1. FUSEKI_ENABLED=true  → query SPARQL HTTP read-only ke Apache Jena Fuseki
  *      (tanpa cache, agar kegagalan Fuseki langsung terlihat sebagai 503).
- *   2. Fallback lokal       → parser Turtle in-process + cache file Laravel 1 jam.
+ *   2. FUSEKI_ENABLED=false → parser Turtle in-process + cache file Laravel 1 jam
+ *      untuk kompatibilitas pengembangan; ini bukan mode Fuseki.
  *   3. Mesin Python RDFLib  → adapter `scripts/rdf_semantic.py`, dipakai untuk
  *      operasi yang butuh RDFLib penuh: validasi OWL/XML dan (bila parser lokal
  *      tidak dapat dipakai) operasi katalog.
@@ -58,6 +59,71 @@ class SparqlService
         'StatusKritis' => 'Kritis (CR)',
         'StatusTerancam' => 'Terancam (EN)',
         'StatusRentan' => 'Rentan (VU)',
+    ];
+
+    /** Sinonim query semantik untuk relasi habitat. */
+    protected const HABITAT_SYNONYMS = [
+        'hutan' => ['HutanHujanTropis', 'HutanLembapDanAliranSungaiKalimantan', 'Hutan', 'HutanRawaDanSungaiKalimantan'],
+        'tropis' => ['HutanHujanTropis'],
+        'sungai' => ['SungaiDanRawaAirTawarKalimantan', 'PerairanTawarDanSungaiKalimantan', 'HutanLembapDanAliranSungaiKalimantan'],
+        'rawa' => ['Rawa', 'HutanRawaDanSungaiKalimantan', 'SungaiDanRawaAirTawarKalimantan'],
+        'laut' => ['PerairanPesisirDanMuaraKalimantan', 'PerairanTerumbuKarangKalimantan'],
+        'pesisir' => ['PerairanPesisirDanMuaraKalimantan'],
+        'terumbu' => ['PerairanTerumbuKarangKalimantan'],
+        'karang' => ['PerairanTerumbuKarangKalimantan'],
+        'danau' => ['Danau'],
+        'perairan' => ['PerairanTawarDanSungaiKalimantan', 'PerairanTawarDanPayauKalimantan', 'PerairanPesisirDanMuaraKalimantan'],
+        'air' => ['PerairanTawarDanSungaiKalimantan', 'SungaiDanRawaAirTawarKalimantan', 'DasarSungaiAirTawarKalimantan'],
+        'tawar' => ['PerairanTawarDanSungaiKalimantan', 'PerairanTawarDanPayauKalimantan'],
+        'payau' => ['PerairanTawarDanPayauKalimantan'],
+        'dasar' => ['DasarSungaiAirTawarKalimantan'],
+        'perdu' => ['LahanPerdu'],
+    ];
+
+    /** Sinonim query semantik untuk relasi makanan. */
+    protected const FOOD_SYNONYMS = [
+        'buah' => ['BuahbuahanDaunDanSerangga', 'SeranggaDanBuahHutan'],
+        'daun' => ['BuahbuahanDaunDanSerangga', 'NektarDanDaun'],
+        'nektar' => ['NektarDanDaun'],
+        'ikan' => ['IkanDanKrustasea', 'PlanktonDanIkanKecil', 'IkanAmfibiDanMamaliaKecil'],
+        'krustasea' => ['IkanDanKrustasea'],
+        'udang' => ['IkanDanKrustasea'],
+        'serangga' => ['SeranggaKecil', 'SeranggaDanBuahHutan', 'BuahbuahanDaunDanSerangga', 'DetritusOrganikDanSeranggaAir'],
+        'plankton' => ['PlanktonDanIkanKecil', 'PlanktonDanPartikelOrganik'],
+        'alga' => ['AlgaDanMikroorganisme'],
+        'mikroba' => ['AlgaDanMikroorganisme'],
+        'detritus' => ['DetritusOrganikDanSeranggaAir', 'DetritusOrganikDasarLaut'],
+        'mamalia' => ['IkanAmfibiDanMamaliaKecil'],
+        'katak' => ['IkanAmfibiDanMamaliaKecil'],
+        'amfibi' => ['IkanAmfibiDanMamaliaKecil'],
+        'telur' => ['TelurBurung'],
+        'partikel' => ['PlanktonDanPartikelOrganik'],
+    ];
+
+    /** Sinonim query semantik untuk status konservasi. */
+    protected const STATUS_SYNONYMS = [
+        'kritis' => 'StatusKritis',
+        'cr' => 'StatusKritis',
+        'terancam' => 'StatusTerancam',
+        'en' => 'StatusTerancam',
+        'rentan' => 'StatusRentan',
+        'vu' => 'StatusRentan',
+        'langka' => null,
+    ];
+
+    /** Sinonim query semantik untuk kelompok fauna. */
+    protected const GROUP_SYNONYMS = [
+        'mamalia' => 'Mamalia',
+        'menyusui' => 'Mamalia',
+        'burung' => 'Burung',
+        'unggas' => 'Burung',
+        'reptil' => 'Reptil',
+        'melata' => 'Reptil',
+        'buaya' => 'Reptil',
+        'ular' => 'Reptil',
+        'amfibi' => 'Amfibi',
+        'kodok' => 'Amfibi',
+        'katak' => 'Amfibi',
     ];
 
     /** Kelompok fauna yang dikenali dari tipe RDF. */
@@ -132,6 +198,8 @@ class SparqlService
     public function listFauna(array $filters = [], int $page = 1, int $perPage = 12): array
     {
         $all = $this->getAllFauna();
+        $searchMode = 'none';
+        $suggestions = [];
 
         // Filter status konservasi (menerima key `StatusKritis` maupun label `Kritis (CR)`)
         if (! empty($filters['status'])) {
@@ -181,18 +249,50 @@ class SparqlService
             $all = array_filter($all, fn ($f) => $this->matchesRelation($f['ancaman_keys'], $f['ancaman'], $ancamanFilter));
         }
 
-        // Pencarian teks bebas (nama, nama ilmiah, deskripsi) + toleransi typo pada nama
+        // Pencarian teks bebas melalui Fuseki atau parser lokal kompatibilitas.
         if (! empty($filters['query'])) {
             $q = mb_strtolower(trim($filters['query']));
-            $all = array_filter($all, fn ($f) => str_contains(mb_strtolower($f['nama'] ?? ''), $q) ||
-                str_contains(mb_strtolower($f['nama_ilmiah'] ?? ''), $q) ||
-                str_contains(mb_strtolower($f['deskripsi'] ?? ''), $q)
-            );
 
-            // Bila tidak ada hasil persis, terima kemiripan kata nama >= 75%
-            // (mis. "oranutan" → "Orangutan") dari data RDF, bukan dari input pengguna.
-            if ($all === [] && mb_strlen($q) >= 4) {
-                $all = array_filter($this->getAllFauna(), fn ($f) => $this->similarToName($f, $q));
+            if (config('services.fuseki.enabled')) {
+                $search = $this->searchFromFuseki($q);
+                $searchMode = $search['mode'];
+                $subjects = array_fill_keys($search['subjects'], true);
+                $all = array_filter($all, fn ($f) => isset($subjects[$f['subject']]));
+
+                if ($searchMode === 'fuzzy') {
+                    $suggestions = array_values(array_map(
+                        fn ($f) => [
+                            'slug' => $f['slug'],
+                            'nama' => $f['nama'],
+                            'nama_ilmiah' => $f['nama_ilmiah'],
+                        ],
+                        array_filter($all, fn ($f) => isset($subjects[$f['subject']])),
+                    ));
+                }
+            } else {
+                $exact = array_filter($all, fn ($f) => mb_strtolower($f['nama'] ?? '') === $q
+                    || mb_strtolower($f['nama_ilmiah'] ?? '') === $q
+                );
+
+                if ($exact !== []) {
+                    $all = $exact;
+                    $searchMode = 'exact';
+                } else {
+                    $partial = array_filter($all, fn ($f) => str_contains(mb_strtolower($f['nama'] ?? ''), $q)
+                        || str_contains(mb_strtolower($f['nama_ilmiah'] ?? ''), $q)
+                        || str_contains(mb_strtolower($f['deskripsi'] ?? ''), $q)
+                    );
+
+                    if ($partial !== []) {
+                        $all = $partial;
+                        $searchMode = 'partial';
+                    } elseif (mb_strlen($q) >= 4) {
+                        $all = array_filter($all, fn ($f) => $this->similarToName($f, $q));
+                        $searchMode = 'fuzzy';
+                    } else {
+                        $all = [];
+                    }
+                }
             }
         }
 
@@ -208,6 +308,8 @@ class SparqlService
                 'page' => $page,
                 'per_page' => $perPage,
                 'total' => $total,
+                'search_mode' => $searchMode,
+                'suggestions' => array_slice($suggestions, 0, 5),
             ],
         ];
     }
@@ -242,8 +344,14 @@ class SparqlService
     {
         $tokens = $this->tokenize($kalimat);
         $results = [];
+        $all = $this->getAllFauna();
 
-        foreach ($this->getAllFauna() as $fauna) {
+        if (config('services.fuseki.enabled')) {
+            $candidateSubjects = $this->semanticCandidatesFromFuseki($tokens);
+            $all = array_filter($all, fn ($f) => isset($candidateSubjects[$f['subject']]));
+        }
+
+        foreach ($all as $fauna) {
             [$skor, $alasan] = $this->hitungSkor($fauna, $tokens);
             if ($skor > 0) {
                 $results[] = [
@@ -254,7 +362,19 @@ class SparqlService
             }
         }
 
-        usort($results, fn ($a, $b) => $b['skor'] <=> $a['skor']);
+        // Tie-breaker konsisten: skor total desc, lalu nama lokal desc,
+        // nama ilmiah desc, relasi semantik desc, deskripsi desc, lalu nama
+        // terpendek (token lebih spesifik) dan terakhir alfabetis.
+        usort($results, function (array $a, array $b): int {
+            return ($b['skor'] <=> $a['skor'])
+                ?: ($this->matchCount($b, 'nama:') <=> $this->matchCount($a, 'nama:'))
+                ?: ($this->matchCount($b, 'nama ilmiah:') <=> $this->matchCount($a, 'nama ilmiah:'))
+                ?: ($this->relationMatchCount($b) <=> $this->relationMatchCount($a))
+                ?: ($this->matchCount($b, 'deskripsi cocok') <=> $this->matchCount($a, 'deskripsi cocok'))
+                ?: (mb_strlen((string) $a['fauna']['nama']) <=> mb_strlen((string) $b['fauna']['nama']))
+                ?: (strcasecmp((string) $a['fauna']['nama'], (string) $b['fauna']['nama'])
+                    ?: strcasecmp((string) $a['fauna']['slug'], (string) $b['fauna']['slug']));
+        });
 
         return ['data' => array_values($results)];
     }
@@ -273,6 +393,10 @@ class SparqlService
 
         if (! $acuan) {
             return ['data' => []];
+        }
+
+        if (config('services.fuseki.enabled')) {
+            return $this->getFusekiRekomendasi($acuan, $all, $limit);
         }
 
         $scored = [];
@@ -311,6 +435,521 @@ class SparqlService
         );
 
         return ['data' => array_values($data)];
+    }
+
+    /**
+     * Cari nama dan deskripsi melalui SPARQL Fuseki.
+     *
+     * @return array{mode: string, subjects: string[]}
+     */
+    protected function searchFromFuseki(string $query): array
+    {
+        $bindings = $this->executeFusekiQuery($this->buildFusekiTextSearchQuery($query));
+        $matches = [];
+
+        foreach ($bindings as $binding) {
+            $subject = $this->bindingValue($binding, 'subject');
+            $name = $this->bindingValue($binding, 'name');
+
+            if ($subject !== null && $name !== null) {
+                $matches[$this->localName($subject)][] = mb_strtolower(trim($name));
+            }
+        }
+
+        $exact = [];
+        $partial = [];
+        foreach ($matches as $subject => $names) {
+            if (in_array($query, $names, true)) {
+                $exact[] = $subject;
+            } else {
+                $partial[] = $subject;
+            }
+        }
+
+        if ($exact !== []) {
+            return ['mode' => 'exact', 'subjects' => $exact];
+        }
+
+        if ($partial !== []) {
+            return ['mode' => 'partial', 'subjects' => $partial];
+        }
+
+        $nameBindings = $this->executeFusekiQuery($this->buildFusekiNameSearchQuery());
+        $fuzzy = [];
+
+        foreach ($nameBindings as $binding) {
+            $subject = $this->bindingValue($binding, 'subject');
+            $name = $this->bindingValue($binding, 'name');
+
+            if ($subject === null || $name === null) {
+                continue;
+            }
+
+            $percent = $this->nameSimilarity($query, $name);
+            if ($percent >= 75) {
+                $fuzzy[$this->localName($subject)] = max($fuzzy[$this->localName($subject)] ?? 0, $percent);
+            }
+        }
+
+        arsort($fuzzy);
+
+        return [
+            'mode' => 'fuzzy',
+            'subjects' => array_slice(array_keys($fuzzy), 0, 5),
+        ];
+    }
+
+    /**
+     * Bangun query pencarian teks dengan input pengguna yang telah di-escape.
+     */
+    protected function buildFusekiTextSearchQuery(string $query): string
+    {
+        $literal = $this->sparqlStringLiteral(mb_strtolower(trim($query)));
+
+        return <<<SPARQL
+PREFIX jf: <https://jejakfauna.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?subject ?name
+WHERE {
+    ?subject rdf:type jf:Fauna .
+    {
+        ?subject jf:namaLokal ?name .
+    } UNION {
+        ?subject jf:namaIlmiah ?name .
+    } UNION {
+        ?subject rdfs:label ?name .
+    } UNION {
+        ?subject jf:deskripsi ?name .
+    }
+    FILTER(CONTAINS(LCASE(STR(?name)), LCASE($literal)))
+}
+ORDER BY ?subject ?name
+SPARQL;
+    }
+
+    /**
+     * Ambil semua nama lokal, ilmiah, dan label untuk toleransi typo.
+     */
+    protected function buildFusekiNameSearchQuery(): string
+    {
+        return <<<'SPARQL'
+PREFIX jf: <https://jejakfauna.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?subject ?name
+WHERE {
+    ?subject rdf:type jf:Fauna .
+    {
+        ?subject jf:namaLokal ?name .
+    } UNION {
+        ?subject jf:namaIlmiah ?name .
+    } UNION {
+        ?subject rdfs:label ?name .
+    }
+}
+ORDER BY ?subject ?name
+SPARQL;
+    }
+
+    /**
+     * Pilih kandidat semantik melalui relasi RDF Fuseki.
+     *
+     * @param  string[]  $tokens
+     * @return array<string, true>
+     */
+    protected function semanticCandidatesFromFuseki(array $tokens): array
+    {
+        $relationValues = $this->semanticRelationValues($tokens);
+        $unions = [];
+
+        if ($relationValues['habitat'] !== []) {
+            $unions[] = $this->semanticRelationUnion(
+                'jf:mempunyaiHabitat',
+                $relationValues['habitat'],
+                'habitat',
+            );
+        }
+
+        if ($relationValues['makanan'] !== []) {
+            $unions[] = $this->semanticRelationUnion(
+                'jf:memakan',
+                $relationValues['makanan'],
+                'makanan',
+            );
+        }
+
+        if ($relationValues['status'] !== []) {
+            $unions[] = $this->semanticRelationUnion(
+                'jf:berstatusKonservasi',
+                $relationValues['status'],
+                'status',
+            );
+        }
+
+        if ($relationValues['kelompok'] !== []) {
+            $unions[] = $this->semanticRelationUnion(
+                'rdf:type',
+                $relationValues['kelompok'],
+                'kelompok',
+            );
+        }
+
+        if ($tokens !== []) {
+            // VALUES ?term diletakkan di dalam SETIAP cabang UNION. Menaruhnya
+            // di luar grup UNION (sebelum blok `{ ... } UNION { ... }`) membuat
+            // Fuseki 5.1.0 mengembalikan 0 binding sehingga token nama fauna
+            // (mis. "orangutan", "pongo") tidak pernah menghasilkan kandidat.
+            $termValues = implode(' ', array_map(
+                fn ($token) => $this->sparqlStringLiteral($token),
+                $tokens,
+            ));
+            $values = "VALUES ?term { {$termValues} }";
+            $unions[] = <<<SPARQL
+{
+    {$values}
+    ?fauna jf:namaLokal ?concept .
+    FILTER(CONTAINS(LCASE(STR(?concept)), LCASE(?term)))
+    BIND("nama" AS ?relation)
+} UNION {
+    {$values}
+    ?fauna jf:namaIlmiah ?concept .
+    FILTER(CONTAINS(LCASE(STR(?concept)), LCASE(?term)))
+    BIND("nama" AS ?relation)
+} UNION {
+    {$values}
+    ?fauna rdfs:label ?concept .
+    FILTER(CONTAINS(LCASE(STR(?concept)), LCASE(?term)))
+    BIND("nama" AS ?relation)
+} UNION {
+    {$values}
+    ?fauna jf:deskripsi ?concept .
+    FILTER(CONTAINS(LCASE(STR(?concept)), LCASE(?term)))
+    BIND("deskripsi" AS ?relation)
+}
+SPARQL;
+        } else {
+            $values = '';
+        }
+
+        if ($unions === []) {
+            return [];
+        }
+
+        $query = <<<SPARQL
+PREFIX jf: <https://jejakfauna.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?fauna ?relation ?concept
+WHERE {
+    ?fauna rdf:type jf:Fauna .
+    {
+        {$this->indentSparqlUnion($unions)}
+    }
+}
+SPARQL;
+
+        $candidateSubjects = [];
+        foreach ($this->executeFusekiQuery($query) as $binding) {
+            $fauna = $this->bindingValue($binding, 'fauna');
+
+            if ($fauna !== null) {
+                $candidateSubjects[$this->localName($fauna)] = true;
+            }
+        }
+
+        return $candidateSubjects;
+    }
+
+    /**
+     * @param  string[]  $values
+     */
+    protected function semanticRelationUnion(string $predicate, array $values, string $relation): string
+    {
+        $concepts = implode(' ', array_map(
+            fn ($value) => 'jf:'.$value,
+            $values,
+        ));
+
+        return <<<SPARQL
+{
+    ?fauna {$predicate} ?concept .
+    VALUES ?concept { {$concepts} }
+    BIND("{$relation}" AS ?relation)
+}
+SPARQL;
+    }
+
+    /**
+     * @param  string[]  $tokens
+     * @return array{habitat: string[], makanan: string[], status: string[], kelompok: string[]}
+     */
+    protected function semanticRelationValues(array $tokens): array
+    {
+        $values = [
+            'habitat' => [],
+            'makanan' => [],
+            'status' => [],
+            'kelompok' => [],
+        ];
+
+        foreach ($tokens as $token) {
+            foreach (self::HABITAT_SYNONYMS as $word => $keys) {
+                if ($token === $word) {
+                    $values['habitat'] = array_merge($values['habitat'], $keys);
+                }
+            }
+
+            foreach (self::FOOD_SYNONYMS as $word => $keys) {
+                if ($token === $word) {
+                    $values['makanan'] = array_merge($values['makanan'], $keys);
+                }
+            }
+
+            foreach (self::STATUS_SYNONYMS as $word => $key) {
+                if ($token === $word) {
+                    // `langka` (key null) berarti status konservasi yang diketahui
+                    // (Kritis/Terancam/Rentan), bukan fauna tanpa status.
+                    $values['status'] = array_merge($values['status'], $this->statusKeysFor($key));
+                }
+            }
+
+            foreach (self::GROUP_SYNONYMS as $word => $group) {
+                if ($token === $word) {
+                    $values['kelompok'][] = $group;
+                }
+            }
+        }
+
+        foreach ($values as &$relationValues) {
+            $relationValues = array_values(array_unique($relationValues));
+        }
+        unset($relationValues);
+
+        return $values;
+    }
+
+    /**
+     * Ambil rekomendasi relasi dari Fuseki.
+     *
+     * @param  array<string, mixed>  $acuan
+     * @param  array<int, array<string, mixed>>  $all
+     * @return array{data: array<int, array<string, mixed>>}
+     */
+    protected function getFusekiRekomendasi(array $acuan, array $all, int $limit): array
+    {
+        $matches = $this->recommendationMatchesFromFuseki($acuan['subject']);
+        $scored = [];
+
+        foreach ($all as $fauna) {
+            if ($fauna['slug'] === $acuan['slug'] || ! isset($matches[$fauna['subject']])) {
+                continue;
+            }
+
+            $score = 0;
+            $reasons = [];
+            $faunaMatches = $matches[$fauna['subject']];
+
+            if (isset($faunaMatches['kelompok'])) {
+                $score += 2;
+                $reasons[] = 'kelompok: '.$fauna['kelompok'];
+            }
+
+            if (isset($faunaMatches['status'])) {
+                $score += 1;
+                $reasons[] = 'status: '.($fauna['status_iucn'] ?? 'dilindungi');
+            }
+
+            foreach ($faunaMatches['habitat'] ?? [] as $concept) {
+                $score++;
+                $reasons[] = 'habitat: '.$this->humanize($concept);
+            }
+
+            foreach ($faunaMatches['makanan'] ?? [] as $concept) {
+                $score++;
+                $reasons[] = 'makanan: '.$this->humanize($concept);
+            }
+
+            if (isset($faunaMatches['famili'])) {
+                $score++;
+                $reasons[] = 'famili: '.($fauna['famili'] ?? 'taksonomi sama');
+            }
+
+            if ($score > 0) {
+                $scored[] = [
+                    'fauna' => $fauna,
+                    'skor' => $score,
+                    'alasan' => array_values(array_unique($reasons)),
+                ];
+            }
+        }
+
+        usort($scored, fn ($a, $b) => $b['skor'] <=> $a['skor']
+            ?: strcasecmp($a['fauna']['nama'], $b['fauna']['nama']));
+
+        $data = array_map(function ($item): array {
+            $fauna = $this->toPublicFauna($item['fauna']);
+            $fauna['alasan_rekomendasi'] = $item['alasan'];
+
+            return $fauna;
+        }, array_slice($scored, 0, max(1, min(20, $limit))));
+
+        return ['data' => array_values($data)];
+    }
+
+    /**
+     * @return array<string, array<string, string[]>>
+     */
+    protected function recommendationMatchesFromFuseki(string $subject): array
+    {
+        $query = $this->buildFusekiRecommendationQuery($subject);
+        $matches = [];
+
+        foreach ($this->executeFusekiQuery($query) as $binding) {
+            $candidate = $this->bindingValue($binding, 'candidate');
+            $relation = $this->bindingValue($binding, 'relation');
+            $concept = $this->bindingValue($binding, 'concept');
+
+            if ($candidate === null || $relation === null || $concept === null) {
+                continue;
+            }
+
+            $candidateSubject = $this->localName($candidate);
+            $conceptKey = $this->localName($concept);
+            $matches[$candidateSubject][$relation][] = $conceptKey;
+        }
+
+        foreach ($matches as &$candidateMatches) {
+            foreach ($candidateMatches as &$relationMatches) {
+                $relationMatches = array_values(array_unique($relationMatches));
+            }
+            unset($relationMatches);
+        }
+        unset($candidateMatches);
+
+        return $matches;
+    }
+
+    protected function buildFusekiRecommendationQuery(string $subject): string
+    {
+        $target = $this->sparqlIri($subject);
+
+        return <<<SPARQL
+PREFIX jf: <https://jejakfauna.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?candidate ?relation ?concept
+WHERE {
+    BIND({$target} AS ?target)
+    ?candidate rdf:type jf:Fauna .
+    {
+        ?target jf:mempunyaiHabitat ?concept .
+        ?candidate jf:mempunyaiHabitat ?concept .
+        BIND("habitat" AS ?relation)
+    } UNION {
+        ?target jf:memakan ?concept .
+        ?candidate jf:memakan ?concept .
+        BIND("makanan" AS ?relation)
+    } UNION {
+        ?target jf:berstatusKonservasi ?concept .
+        ?candidate jf:berstatusKonservasi ?concept .
+        BIND("status" AS ?relation)
+    } UNION {
+        ?target jf:termasukTaksonomi ?concept .
+        ?candidate jf:termasukTaksonomi ?concept .
+        BIND("famili" AS ?relation)
+    } UNION {
+        ?target rdf:type ?concept .
+        ?candidate rdf:type ?concept .
+        VALUES ?concept {
+            jf:Mamalia jf:Burung jf:Reptil jf:Amfibi jf:Ikan
+            jf:Krustasea jf:Serangga jf:Moluska jf:Echinodermata
+        }
+        BIND("kelompok" AS ?relation)
+    }
+    FILTER(?candidate != ?target)
+}
+SPARQL;
+    }
+
+    protected function sparqlStringLiteral(string $value): string
+    {
+        $escaped = str_replace(
+            ['\\', '"', "\n", "\r", "\t"],
+            ['\\\\', '\\"', '\\n', '\\r', '\\t'],
+            $value,
+        );
+
+        return '"'.$escaped.'"';
+    }
+
+    protected function sparqlIri(string $subject): string
+    {
+        return '<https://jejakfauna.org/ontology#'.$subject.'>';
+    }
+
+    /**
+     * @param  string[]  $unions
+     */
+    protected function indentSparqlUnion(array $unions): string
+    {
+        return implode(' UNION ', $unions);
+    }
+
+    /**
+     * Daftar key status konservasi yang dimaksud oleh sinonim status.
+     * Nilai `null` pada STATUS_SYNONYMS (mis. "langka") berarti semua status
+     * konservasi yang diketahui, bukan fauna tanpa status.
+     *
+     * @return string[]
+     */
+    protected function statusKeysFor(?string $key): array
+    {
+        return $key === null ? array_keys(self::STATUS_MAP) : [$key];
+    }
+
+    /**
+     * Jumlah alasan kecocokan yang diawali prefix tertentu.
+     */
+    protected function matchCount(array $result, string $prefix): int
+    {
+        return count(array_filter(
+            $result['alasan_kecocokan'] ?? [],
+            fn ($reason) => str_starts_with((string) $reason, $prefix),
+        ));
+    }
+
+    /**
+     * Jumlah alasan kecocokan yang berasal dari relasi semantik
+     * (habitat, makanan, status, kelompok).
+     */
+    protected function relationMatchCount(array $result): int
+    {
+        return count(array_filter(
+            $result['alasan_kecocokan'] ?? [],
+            fn ($reason) => (bool) preg_match('/^(habitat|makanan|status|kelompok):/', (string) $reason),
+        ));
+    }
+
+    protected function nameSimilarity(string $query, string $name): float
+    {
+        $query = mb_strtolower(trim($query));
+        $name = mb_strtolower(trim($name));
+        $queryWords = preg_split('/[^a-z0-9]+/', $query, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $nameWords = preg_split('/[^a-z0-9]+/', $name, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $best = 0.0;
+
+        foreach ($queryWords as $queryWord) {
+            foreach ($nameWords as $nameWord) {
+                similar_text($queryWord, $nameWord, $percent);
+                $best = max($best, $percent);
+            }
+        }
+
+        return $best;
     }
 
     /**
@@ -506,6 +1145,18 @@ class SparqlService
     }
 
     /**
+     * Periksa koneksi dan kemampuan query SPARQL Fuseki.
+     *
+     * @return array{status: string}
+     */
+    public function healthCheck(): array
+    {
+        $this->executeFusekiQuery('SELECT (1 AS ?health) WHERE {}');
+
+        return ['status' => 'ok'];
+    }
+
+    /**
      * Load fauna resources from Fuseki using a read-only SPARQL query.
      *
      * Hasil tidak dicache agar kegagalan Fuseki langsung terlihat sebagai 503
@@ -580,6 +1231,17 @@ SPARQL;
                 ->timeout((int) config('services.fuseki.timeout', 10))
                 ->post($endpoint, ['query' => $query]);
         } catch (ConnectionException $exception) {
+            $message = mb_strtolower($exception->getMessage());
+            $reason = str_contains($message, 'timed out') || str_contains($message, 'timeout')
+                ? 'timeout'
+                : 'connection';
+
+            Log::error('Fuseki SPARQL request failed.', [
+                'reason' => $reason,
+                'exception' => $exception::class,
+                'timeout_seconds' => (int) config('services.fuseki.timeout', 10),
+            ]);
+
             throw new SparqlUnavailableException(
                 'Tidak dapat terhubung ke Fuseki.',
                 previous: $exception,
@@ -587,6 +1249,10 @@ SPARQL;
         }
 
         if ($response->failed()) {
+            Log::error('Fuseki returned an HTTP error.', [
+                'status' => $response->status(),
+            ]);
+
             throw new SparqlUnavailableException(
                 'Fuseki mengembalikan HTTP '.$response->status().'.'
             );
@@ -595,6 +1261,10 @@ SPARQL;
         $bindings = $response->json('results.bindings');
 
         if (! is_array($bindings)) {
+            Log::error('Fuseki returned invalid SPARQL JSON.', [
+                'status' => $response->status(),
+            ]);
+
             throw new SparqlUnavailableException('Response Fuseki bukan hasil SPARQL JSON yang valid.');
         }
 
@@ -618,7 +1288,7 @@ SPARQL;
         } elseif ($property === 'deskripsi') {
             $item['deskripsi'] = $object;
         } elseif ($property === 'urlGambar') {
-            $item['url_gambar'] = $object;
+            $item['url_gambar'] = $this->validatedImageUrl($object);
         } elseif ($property === 'urlSumberFoto') {
             $item['url_sumber_foto'] = $object;
         } elseif ($property === 'penciptaFoto') {
@@ -1229,16 +1899,21 @@ SPARQL;
         ];
 
         foreach ($tokens as $token) {
-            // Cocokkan nama langsung (bobot tinggi)
-            if (
-                $this->containsWord($fauna['nama'] ?? '', $token) ||
-                $this->containsWord($fauna['nama_ilmiah'] ?? '', $token)
-            ) {
-                $skor += 3;
+            // Prioritas bobot: nama lokal (5) > nama ilmiah (4) > relasi
+            // semantik (1 per relasi) > deskripsi (1, deskripsi dataset
+            // cenderung generik seperti "species of fish").
+            if ($this->containsWord($fauna['nama'] ?? '', $token)) {
+                $skor += 5;
                 $alasan[] = 'nama: '.($fauna['nama'] ?? $fauna['subject']);
             }
 
-            // Deskripsi (bobot rendah)
+            if ($this->containsWord($fauna['nama_ilmiah'] ?? '', $token)) {
+                $skor += 4;
+                $alasan[] = 'nama ilmiah: '.($fauna['nama_ilmiah'] ?? $fauna['subject']);
+            }
+
+            // Deskripsi (bobot rendah): deskripsi di dataset cenderung generik
+            // ("species of fish", "spesies serangga") jadi sudah diturunkan.
             if ($this->containsWord($fauna['deskripsi'] ?? '', $token)) {
                 $skor += 1;
                 $alasan[] = 'deskripsi cocok';
@@ -1269,7 +1944,12 @@ SPARQL;
             // Status
             foreach ($statusSinonim as $kata => $key) {
                 if ($token === $kata) {
-                    if ($key === null || $fauna['status_iucn_key'] === $key) {
+                    $statusKeys = $this->statusKeysFor($key);
+                    $faunaStatus = $fauna['status_iucn_key'] ?? null;
+
+                    // Fauna tanpa status konservasi tidak boleh mendapat skor
+                    // dari kata seperti "langka".
+                    if ($faunaStatus !== null && in_array($faunaStatus, $statusKeys, true)) {
                         $skor++;
                         $alasan[] = 'status: '.($fauna['status_iucn'] ?? 'dilindungi');
                     }

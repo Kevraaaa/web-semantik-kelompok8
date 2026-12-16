@@ -5,7 +5,6 @@
     <section class="hero-image home-hero-image hero-grain relative flex min-h-[min(760px,88svh)] items-center overflow-hidden">
         <div class="container-page relative z-10 grid w-full grid-cols-1 gap-12 py-16 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
             <div class="hero-copy min-w-0 max-w-3xl" data-hero-copy>
-                <div class="hero-kicker mb-7 inline-flex items-center gap-2 rounded-full border border-fresh-grown/20 bg-black/20 px-3 py-1.5 text-xs text-fresh-grown backdrop-blur"><span aria-hidden="true">✦</span> Ensiklopedia satwa liar Borneo</div>
                 <p class="eyebrow">Jelajah · Kenali · Lestarikan</p>
                 <h1 class="font-display mt-5 text-5xl leading-[1.04] text-white sm:text-6xl lg:text-7xl">Jelajahi Keanekaragaman <span class="text-fresh-grown">Fauna Kalimantan</span></h1>
                 <p class="mt-6 max-w-xl text-base leading-7 text-white/75 sm:text-lg">Temukan, pelajari, dan lindungi kekayaan hayati Pulau Kalimantan melalui eksplorasi berbasis semantik.</p>

@@ -413,7 +413,10 @@ async function setupHome() {
     if (recommendations) {
         try {
             const items = await getRekomendasi('orangutan-kalimantan');
-            recommendations.innerHTML = items.slice(0, 4).map((animal) => `<a href="/eksplorasi/${encodeURIComponent(animal.slug)}" class="group grid min-w-20 shrink-0 justify-items-center gap-2 text-center"><span class="fauna-visual relative grid size-20 place-items-center overflow-hidden rounded-full border border-soft transition group-hover:-translate-y-1">${faunaPhotoMarkup(animal, { className: 'absolute inset-0 size-full object-cover', alt: '', placeholderClass: 'fauna-visual-placeholder-sm' })}</span><span class="text-xs text-muted group-hover:text-fresh-grown">${escapeHtml(animal.nama)}</span></a>`).join('');
+            recommendations.innerHTML = items.slice(0, 4).map((animal) => {
+                const reasons = (animal.alasan_rekomendasi || []).slice(0, 2).join(' · ');
+                return `<a href="/eksplorasi/${encodeURIComponent(animal.slug)}" class="group grid min-w-20 shrink-0 justify-items-center gap-2 text-center"><span class="fauna-visual relative grid size-20 place-items-center overflow-hidden rounded-full border border-soft transition group-hover:-translate-y-1">${faunaPhotoMarkup(animal, { className: 'absolute inset-0 size-full object-cover', alt: '', placeholderClass: 'fauna-visual-placeholder-sm' })}</span><span class="text-xs text-muted group-hover:text-fresh-grown">${escapeHtml(animal.nama)}</span>${reasons ? `<span class="max-w-32 text-[.65rem] leading-4 text-muted">${escapeHtml(reasons)}</span>` : ''}</a>`;
+            }).join('');
         } catch (error) {
             console.error(error);
         }
@@ -456,7 +459,10 @@ async function setupDetail() {
         }
         const suggestions = await getRekomendasi(slug);
         document.querySelector('[data-detail-recommendations]').innerHTML = suggestions.length
-            ? suggestions.map((item) => `<a class="grid min-w-16 shrink-0 justify-items-center gap-2 text-center" href="/eksplorasi/${encodeURIComponent(item.slug)}"><span class="fauna-visual relative grid size-16 place-items-center overflow-hidden rounded-full">${faunaPhotoMarkup(item, { className: 'absolute inset-0 size-full object-cover', alt: '', placeholderClass: 'fauna-visual-placeholder-sm' })}</span><span class="text-xs text-muted">${escapeHtml(item.nama)}</span></a>`).join('')
+            ? suggestions.map((item) => {
+                const reasons = (item.alasan_rekomendasi || []).slice(0, 2).join(' · ');
+                return `<a class="grid min-w-16 shrink-0 justify-items-center gap-2 text-center" href="/eksplorasi/${encodeURIComponent(item.slug)}"><span class="fauna-visual relative grid size-16 place-items-center overflow-hidden rounded-full">${faunaPhotoMarkup(item, { className: 'absolute inset-0 size-full object-cover', alt: '', placeholderClass: 'fauna-visual-placeholder-sm' })}</span><span class="text-xs text-muted">${escapeHtml(item.nama)}</span>${reasons ? `<span class="max-w-28 text-[.65rem] leading-4 text-muted">${escapeHtml(reasons)}</span>` : ''}</a>`;
+            }).join('')
             : '<p class="text-sm text-muted">Belum ada fauna terkait yang dapat ditampilkan.</p>';
         document.dispatchEvent(new CustomEvent('jf:results-rendered'));
     } catch (error) {

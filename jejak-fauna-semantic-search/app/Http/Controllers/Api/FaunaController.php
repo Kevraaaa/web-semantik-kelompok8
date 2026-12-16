@@ -181,6 +181,18 @@ class FaunaController extends Controller
         ]);
     }
 
+    /**
+     * Periksa apakah endpoint Fuseki dapat menerima query SPARQL.
+     *
+     * Response sengaja tidak menyertakan URL, dataset, atau detail konfigurasi.
+     */
+    public function fusekiHealth(): JsonResponse
+    {
+        return response()->json([
+            'data' => $this->sparql->healthCheck(),
+        ]);
+    }
+
     // ------------------------------------------------------------------
     // GET /api/knowledge-graph
     // ------------------------------------------------------------------
